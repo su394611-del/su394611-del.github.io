@@ -1,9 +1,19 @@
 {
-  "version": "20261124-consent2",
+  "version": "20261125-invite1",
   "owner": "Sudhanshu Shukla",
   "tagline": "AI Lab · GenAI Engineering",
   "about": "Sudhanshu Shukla's AI Lab: hands-on engineering and research on language models, retrieval, agents, training and inference.",
   "copyright": "© 2026 Sudhanshu Shukla. Source code is Apache-2.0 unless a repository says otherwise; see each repository for third-party notices.",
+  "invite": {
+    "label": "Open to collaboration",
+    "title": "Let’s build the next experiment together",
+    "text": "I invite researchers, engineers, and open-source contributors around the world to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade GPUs.",
+    "recruit": "I welcome inquiries about AI/ML engineering and research roles.",
+    "links": [
+      {"label": "Propose a collaboration", "href": "/contact.html"},
+      {"label": "Recruiter inquiries", "href": "/contact.html"}
+    ]
+  },
   "github": "https://github.com/su394611-del",
 
   "groups": ["Model training", "Retrieval & RAG", "Agents & MCP", "Inference & scale"],
@@ -33,8 +43,15 @@
      "href": "https://huggingface.co/sudhanshu42844/my-tiny-llm", "external": true}
   ],
 
+  "research_previews": [
+    {"key": "oncotrace", "name": "OncoTrace", "blurb": "Targeting around 11 December 2026", "href": "/oncotrace/"},
+    {"key": "codemind", "name": "CodeMind", "blurb": "Coding model", "href": "/codemind/"}
+  ],
+
   "header_links": [
     {"key": "research", "label": "Research", "href": "/research/"},
+    {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/", "mobile_note": "Around 11 Dec 2026"},
+    {"key": "codemind", "label": "CodeMind", "href": "/codemind/"},
     {"key": "playground", "label": "Playground", "href": "/playground/"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"}
   ],
@@ -44,6 +61,7 @@
     {"key": "research", "label": "Research", "href": "/research/"},
     {"key": "playground", "label": "Model playground", "href": "/playground/"},
     {"key": "codemind", "label": "CodeMind", "href": "/codemind/", "badge": "Soon"},
+    {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/", "badge": "Soon"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"},
     {"key": "privacy", "label": "Privacy", "href": "/privacy/"},
     {"key": "sitemap", "label": "Sitemap", "href": "/sitemap.xml"}
@@ -56,6 +74,7 @@
   ],
 
   "notes": {
+    "codemind": "Third-party notice. Cursor is a product of Anysphere. Codex is a product of OpenAI. Both names identify tools in the planned CodeMind evaluation. <strong>Fill-in-the-Middle (FIM) research paper</strong> · Bavarian et al. (2022). <cite><a href=\"https://arxiv.org/abs/2207.14255\">Efficient Training of Language Models to Fill in the Middle</a></cite>.",
     "medsparse": "<strong>Not medical advice</strong> or a clinically validated system. MedSparse Healthcare is a custom Mixtral-<em>inspired</em> sparse Mixture-of-Experts model, built and trained from scratch. It does not use or distribute official Mistral AI or Mixtral weights, and it is not affiliated with or endorsed by Mistral AI.",
     "market": "<strong>Simulation only.</strong> Fictional quotes, synthetic news and non-executing trade actions. Nothing here is investment advice or a live trading service."
   },
@@ -72,10 +91,11 @@
   },
 
   "pages": [
-    {"repo": "su394611-del.github.io", "file": "index.html", "kind": "home", "current": "home"},
+    {"repo": "su394611-del.github.io", "file": "index.html", "kind": "home", "current": "home", "show_preview_date": true},
     {"repo": "su394611-del.github.io", "file": "research/index.html", "kind": "page", "skip_to": "ailab-content", "current": "research", "simple": true},
     {"repo": "su394611-del.github.io", "file": "research/medsparse-healthcare-2026/index.html", "kind": "page", "skip_to": "ailab-content", "current": "research", "simple": true},
     {"repo": "su394611-del.github.io", "file": "codemind/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind", "simple": true},
+    {"repo": "su394611-del.github.io", "file": "oncotrace/index.html", "kind": "page", "skip_to": "ailab-content", "current": "oncotrace", "simple": true, "show_preview_date": true},
     {"repo": "su394611-del.github.io", "file": "privacy/index.html", "kind": "page", "skip_to": "ailab-content", "current": "privacy", "simple": true},
     {"repo": "su394611-del.github.io", "file": "playground/index.html", "kind": "page", "skip_to": "ailab-content", "current": "playground", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "contact.html", "kind": "page", "skip_to": "ailab-content", "current": "contact", "simple": true, "embeddable": true},

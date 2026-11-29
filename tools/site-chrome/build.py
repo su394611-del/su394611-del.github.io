@@ -82,6 +82,11 @@ def render_dropdown(site, current):
         items = "".join(f"<li>{project_link(p, current)}</li>" for p in groups[g])
         return f'<div class="ailab-dd-group"><p class="ailab-group-label">{esc(g)}</p><ul>{items}</ul></div>'
 
+    previews = site.get("research_previews", [])
+    if previews:
+        groups["Research previews"] = previews
+        rest = rest[:1] + ["Research previews"] + rest[1:]
+
     col2 = "".join(group(g) for g in rest)
     count = len(site["projects"])
     return ('<details class="ailab-dd"><summary class="ailab-link">Projects' + CHEVRON + '</summary>'
@@ -105,7 +110,8 @@ def render_header(site, page):
     gh = f'<a class="ailab-gh" {link_attrs(site["github"])}>{GH_ICON}<span>GitHub</span><span aria-hidden="true">↗</span></a>'
 
     menu_lab = "".join(
-        f'<a class="ailab-link" href="{esc(l["href"])}"' + (' aria-current="page"' if current == l["key"] else "") + f'>{esc(l["label"])}</a>'
+        f'<a class="ailab-link" href="{esc(l["href"])}"' + (' aria-current="page"' if current == l["key"] else "") + f'>{esc(l["label"])}'
+        + (f' <small>{esc(l["mobile_note"])}</small>' if page.get("show_preview_date") and l.get("mobile_note") else "") + "</a>"
         for l in ([{"key": "home", "label": "AI Lab home", "href": "/"},
                    {"key": "projects", "label": "All projects", "href": "/#projects"}] + site["header_links"]))
     menu_lab += f'<a class="ailab-link" {link_attrs(site["github"])}>GitHub{arrow(site["github"])}</a>'
@@ -170,11 +176,25 @@ def render_footer(site, page):
     other = "".join(li(l["label"], l["href"]) for l in site["elsewhere_links"])
     cols.append(f'<nav class="ailab-footer-col" aria-label="Elsewhere"><p class="ailab-group-label">Elsewhere</p><ul>{other}</ul></nav>')
 
-    note = site.get("notes", {}).get(pkey or "", "")
+    note = site.get("notes", {}).get(pkey or current or "", "")
     note_html = f'<p class="ailab-footer-note">{note}</p>' if note else ""
     small_cols = len(cols) - 1  # columns after "Projects"
+    inv = site.get("invite")
+    invite_html = ""
+    if inv:
+        ctas = "".join(f'<a class="ailab-invite-cta{" is-primary" if i == 0 else ""}" {link_attrs(l["href"])}>{esc(l["label"])} <span aria-hidden="true">→</span></a>'
+                       for i, l in enumerate(inv["links"]))
+        invite_html = (
+            '<section class="ailab-wrap ailab-invite" aria-labelledby="ailab-invite-title">'
+            '<div class="ailab-invite-copy">'
+            f'<p class="ailab-group-label">{esc(inv["label"])}</p>'
+            f'<h2 class="ailab-invite-title" id="ailab-invite-title">{esc(inv["title"])}</h2>'
+            f'<p class="ailab-invite-text">{esc(inv["text"])}</p>'
+            f'<p class="ailab-invite-text">{esc(inv["recruit"])}</p></div>'
+            f'<div class="ailab-invite-actions">{ctas}</div></section>')
     return (
         '<footer class="ailab-footer">'
+        f'{invite_html}'
         f'<div class="ailab-wrap ailab-footer-grid" data-columns="{small_cols}">'
         '<div class="ailab-footer-brand">'
         '<a class="ailab-wordmark" href="/" aria-label="AI Lab home">SS <span aria-hidden="true">✳</span></a>'

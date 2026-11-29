@@ -1,8 +1,16 @@
 (function () {
   'use strict';
   var MODELS = {
+    miriad: {
+      tab: 'MIRIAD SFT', sub: '38.8M params · new', repo: 'sudhanshu42844/medsparse-healthcare-miriad-sft', kind: 'mixtral', mode: 'sft', size: '155 MB',
+      title: 'MedSparse Healthcare LLM · MIRIAD SFT',
+      desc: 'The medical SFT model after full-parameter fine-tuning on MIRIAD, 5.8M Q&A pairs drawn from medical research papers. It answers on topic and fluently, but in a 15-question held-out test only about 3 answers were correct or mostly correct and 7 were wrong, so check everything. The five example questions are real MIRIAD questions from papers held out of training.',
+      label: 'Question', placeholder: 'What are the risk factors associated with coronary heart disease (CHD)?',
+      examples: ['What are the risk factors associated with coronary heart disease (CHD)?', 'How does neuropsychiatric SLE present in patients?', 'How does the sympathetic nervous system influence the renal-body fluid system?', 'What are the short-term and long-term outcomes for older patients who experience a hip fracture?', 'What are some oral infections that can be caused by Staphylococcus aureus?'],
+      defaults: { maxNew: 120, temperature: 0, topK: 40, penalty: 1.2 }
+    },
     sft: {
-      tab: 'Medical SFT', sub: 'MedSparse · 38.8M', repo: 'sudhanshu42844/medsparse-healthcare-medical-sft', kind: 'mixtral', mode: 'sft', size: '155 MB',
+      tab: 'Medical SFT', sub: 'MedSparse · 38.8M params', repo: 'sudhanshu42844/medsparse-healthcare-medical-sft', kind: 'mixtral', mode: 'sft', size: '155 MB',
       title: 'MedSparse Healthcare LLM · Medical SFT',
       desc: 'A 38.8M-parameter Mixtral-inspired sparse Mixture-of-Experts model (4 experts, top-2 routing), pretrained on biomedical text and then fully fine-tuned on medical Q&A. Ask an educational question.',
       label: 'Question', placeholder: 'What does randomized controlled trial mean?',
@@ -10,7 +18,7 @@
       defaults: { maxNew: 120, temperature: 0.7, topK: 40, penalty: 1.2 }
     },
     pretrained: {
-      tab: 'Pretrained', sub: 'MedSparse · 38.8M', repo: 'sudhanshu42844/medsparse-healthcare-pretrained-from-scratch', kind: 'mixtral', mode: 'raw', size: '155 MB',
+      tab: 'Pretrained', sub: 'MedSparse · 38.8M params', repo: 'sudhanshu42844/medsparse-healthcare-pretrained-from-scratch', kind: 'mixtral', mode: 'raw', size: '155 MB',
       title: 'MedSparse Healthcare LLM · Pretrained',
       desc: 'The same architecture after biomedical pretraining only, before medical fine-tuning. It continues text in the style of research papers.',
       label: 'Start of a passage', placeholder: 'Clinical research explores',
@@ -18,7 +26,7 @@
       defaults: { maxNew: 80, temperature: 0.7, topK: 40, penalty: 1.2 }
     },
     tiny: {
-      tab: 'Tiny GPT', sub: 'GPT-2 style · 1.06M', repo: 'sudhanshu42844/my-tiny-llm', kind: 'gpt2', mode: 'raw', size: '4 MB',
+      tab: 'Tiny GPT', sub: 'GPT-2 style · 1.06M params', repo: 'sudhanshu42844/my-tiny-llm', kind: 'gpt2', mode: 'raw', size: '4 MB',
       title: 'Tiny GPT-Style Language Model',
       desc: 'A 1.06M-parameter GPT-2-style model trained from random weights on a small TinyStories subset. Expect very simple, often broken stories: it shows the full train-to-inference pipeline at a tiny scale.',
       label: 'Start of a story', placeholder: 'Once upon a time',
@@ -26,7 +34,7 @@
       defaults: { maxNew: 60, temperature: 0.8, topK: 40, penalty: 1.2 }, maxNewLimit: 100
     }
   };
-  var ORDER = ['sft', 'pretrained', 'tiny'];
+  var ORDER = ['miriad', 'sft', 'pretrained', 'tiny'];
   var $ = function (id) { return document.getElementById(id); };
   var state = {};
   ORDER.forEach(function (k) { state[k] = { status: 'idle', prompt: '', settings: Object.assign({}, MODELS[k].defaults), output: null }; });
@@ -36,10 +44,41 @@
   var worker = null;
   function getWorker() {
     if (worker) return worker;
-    worker = new Worker('worker-src.js');
-    worker.onmessage = onWorkerMessage;
-    worker.onerror = function (e) { setStatus(current, 'Something went wrong: ' + (e.message || 'worker error'), 'err'); };
-    return worker;
+    var instance = new Worker('worker-src.js');
+    worker = instance;
+    instance.onmessage = function (e) { if (worker === instance) onWorkerMessage(e); };
+    instance.onerror = function (e) { if (worker === instance) recoverWorker(e.message); };
+    return instance;
+  }
+
+  function recoverWorker(detail) {
+    var message = 'The model worker stopped. ' + (detail ? detail + ' ' : '') + 'Try loading the model again.';
+    var wasBusy = busy;
+    if (worker) worker.terminate();
+    worker = null;
+    busy = false;
+    reqId += 1;
+    ORDER.forEach(function (key) {
+      var s = state[key];
+      if (s.status === 'loading' || (wasBusy && key === current)) {
+        s.status = 'error';
+        s.message = message;
+      } else if (s.status === 'ready') {
+        s.status = 'idle';
+        s.message = 'Load the model again from your browser cache.';
+      }
+    });
+    renderLoader();
+    renderRun();
+    if (wasBusy) {
+      $('speed').textContent = message;
+      renderOutput(state[current].output, false);
+    }
+  }
+
+  function sendToWorker(message) {
+    try { getWorker().postMessage(message); }
+    catch (error) { recoverWorker(error.message); }
   }
 
   function mb(n) { return (n / 1e6).toFixed(0); }
@@ -167,7 +206,7 @@
     var s = state[current], m = MODELS[current];
     s.status = 'loading'; s.progress = 0; s.message = 'Starting download…';
     renderLoader(); renderRun();
-    getWorker().postMessage({ type: 'load', key: current, repo: m.repo, kind: m.kind });
+    sendToWorker({ type: 'load', key: current, repo: m.repo, kind: m.kind });
   }
 
   function run() {
@@ -178,7 +217,7 @@
     s.lastPrompt = text; s.output = '';
     renderOutput('', true); renderRun();
     $('speed').textContent = 'Reading the prompt…';
-    getWorker().postMessage({ type: 'generate', reqId: reqId, key: current, mode: m.mode, text: text,
+    sendToWorker({ type: 'generate', reqId: reqId, key: current, mode: m.mode, text: text,
       maxNew: s.settings.maxNew, temperature: s.settings.temperature, topK: s.settings.topK, penalty: s.settings.penalty });
   }
 
@@ -210,10 +249,10 @@
   bindSlider('penalty', 'penalty', function (v) { return v.toFixed(2); });
   $('load-btn').addEventListener('click', load);
   $('run').addEventListener('click', run);
-  $('stop').addEventListener('click', function () { if (worker) worker.postMessage({ type: 'stop' }); });
+  $('stop').addEventListener('click', function () { if (worker) sendToWorker({ type: 'stop' }); });
   $('prompt').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !$('run').disabled) run(); });
 
-  var initial = 'sft';
+  var initial = 'miriad';
   try { var q = new URLSearchParams(location.search).get('model'); if (Object.hasOwn(MODELS, q)) initial = q; } catch (e) {}
   select(initial);
 
