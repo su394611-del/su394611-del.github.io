@@ -38,6 +38,7 @@
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
   label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .required-mark { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--dim); }
   input, textarea {
     width: 100%; font: inherit; font-size: 15px; color: var(--text);
     background: rgba(7, 14, 28, .72); border: 1px solid var(--edge); border-radius: 12px;
