@@ -50,17 +50,17 @@
   </ul>
   <div class="panel" role="status">
     <span aria-hidden="true" class="dot"></span>
-    <p><strong>Benchmarks running.</strong> HumanEval, MBPP and fill-in-the-middle results will be posted here when the evaluation finishes. Model weights and a live demo follow.</p>
+    <p><strong>Local GPU evaluation.</strong> I evaluated CodeMind locally using a GPU and tested its Python answers on 18 coding tasks. Model weights and a live demo follow.</p>
   </div>
   <section aria-labelledby="cm-results" class="model-eval cm-eval" id="results">
-    <div class="me-head"><div><p class="me-kicker">Model evaluation · 2026-12-01</p><h2 id="cm-results">Training results</h2></div><p>Measured during full fine-tuning on a held-out validation split of the fill-in-the-middle data, over the missing-span tokens only. Lower perplexity is better. HumanEval, MBPP and fill-in-the-middle benchmarks are running on a consumer-grade GPU and will be added here.</p></div>
+    <div class="me-head"><div><p class="me-kicker">Model evaluation · 2026-12-01</p><h2 id="cm-results">Training results</h2></div><p>Measured during full fine-tuning on a held-out validation split of the fill-in-the-middle data, over the missing-span tokens only. Lower perplexity is better. The code-generation scores below cover a local sample of 18 tasks.</p></div>
     <div class="me-cards">
       <article class="me-model"><div class="me-model-top"><span>CodeMind</span><span>1.54B · MoE</span></div><h3>Fill-in-the-middle validation</h3><p class="me-size">Held-out validation split, missing-span tokens</p><p class="me-big"><b>10.7</b><span>perplexity</span></p>
       <ul><li>At step 2,000<strong>13.1 <span class="me-up">−18%</span></strong></li><li>Validation loss<strong>2.571 → 2.370</strong></li><li>Final step<strong>31,250</strong></li></ul></article>
-      <article class="me-model"><div class="me-model-top"><span>Training run</span><span>8 × TPU v6e</span></div><h3>Full fine-tuning</h3><p class="me-size">Fill-in-the-middle examples, 512-token context</p><p class="me-big"><b>2M</b><span>examples</span></p>
+      <article class="me-model"><div class="me-model-top"><span>Training run</span><span>31,250 steps</span></div><h3>Full fine-tuning</h3><p class="me-size">Fill-in-the-middle examples, 512-token context</p><p class="me-big"><b>2M</b><span>examples</span></p>
       <ul><li>Steps<strong>31,250 × 64</strong></li><li>Throughput<strong>~122 examples/s</strong></li><li>Training time<strong>≈4.6 hours</strong></li></ul></article>
-      <article class="me-model"><div class="me-model-top"><span>vs. Qwen 1.5B Base</span><span>Benchmarks</span></div><h3>Code generation and FIM</h3><p class="me-size">HumanEval+, MBPP+ and HumanEval single-line FIM</p><p class="me-big"><b>Running</b><span>full benchmark</span></p>
-      <ul><li>HumanEval / HumanEval+<strong>Coming soon</strong></li><li>MBPP / MBPP+<strong>Coming soon</strong></li><li>FIM (Python, Java, JavaScript)<strong>Coming soon</strong></li></ul></article>
+      <article class="me-model"><div class="me-model-top"><span>CodeMind</span><span>Local GPU evaluation</span></div><h3>Python code generation</h3><p class="me-size">10 HumanEval tasks and 8 MBPP tasks</p><p class="me-big"><b>18</b><span>tasks tested</span></p>
+      <ul><li>HumanEval / HumanEval+<strong>4/10 · 4/10</strong></li><li>MBPP / MBPP+<strong>2/8 · 1/8</strong></li><li>FIM (Python, Java, JavaScript)<strong>Coming soon</strong></li></ul></article>
     </div>
     <p class="me-foot"><a href="/Code-Mind/">Local benchmark results ↗</a><a href="#method">Evaluation method</a><span>Research preview: model weights not yet released.</span></p>
   </section>
