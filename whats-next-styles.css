@@ -17,3 +17,4 @@
 .next-title-link:hover,.next-title-link:focus-visible{color:var(--cyan,#7be2f0)}
 @media (max-width:880px){.whats-next{grid-template-columns:1fr;gap:12px}.whats-next-label{padding-top:0}}
 @media (max-width:620px){.whats-next-grid{grid-template-columns:1fr}}
+.next-card p a{color:var(--cyan,#7be2f0);font-weight:700;text-underline-offset:3px}
