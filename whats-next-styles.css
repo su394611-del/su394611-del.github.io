@@ -18,3 +18,7 @@
 @media (max-width:880px){.whats-next{grid-template-columns:1fr;gap:12px}.whats-next-label{padding-top:0}}
 @media (max-width:620px){.whats-next-grid{grid-template-columns:1fr}}
 .next-card p a{color:var(--cyan,#7be2f0);font-weight:700;text-underline-offset:3px}
+.next-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:4px}
+.next-links .next-link{margin-top:0;padding-top:0}
+.next-gh{display:inline-flex;align-items:center;gap:6px}
+.next-gh svg{flex:none}

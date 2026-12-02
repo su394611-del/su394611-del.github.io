@@ -82,3 +82,7 @@
 .cm-docs .me-log p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
 .cm-docs .me-log iframe.cm-doc-iframe { height: 760px; }
 @media (max-width: 640px) { .cm-docs .me-log iframe.cm-doc-iframe { height: 620px; } }
+
+/* GitHub buttons (2026-12-02) */
+.cm-top-actions { margin: -8px 0 28px; }
+.btn svg { flex: none; }
