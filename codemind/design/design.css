@@ -1,0 +1,33 @@
+/* CodeMind HLD / LLD page (2026-12-02). Builds on /codemind/page.css. */
+.dz-toc { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 30px; padding: 0; list-style: none; }
+.dz-toc a { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 12px; border: 1px solid #3c5975; border-radius: 999px; background: #122338; color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+.dz-toc a:hover { border-color: var(--cyan); }
+.dz h2 { margin: 2.6rem 0 .3rem; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.02em; }
+.dz h3 { margin: 1.8rem 0 .4rem; font-size: 18px; color: var(--cyan); }
+.dz p { color: var(--muted); }
+.dz .dz-kicker { margin: 2.8rem 0 0; font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; color: var(--violet); }
+.dz-fig { margin: 18px 0 8px; padding: 18px; border: 1px solid #2b4360; border-radius: 16px; background: linear-gradient(140deg, #152a43, #0e1c31 90%); }
+.dz-fig svg { display: block; width: 100%; height: auto; }
+.dz-fig .cm-flow { display: none; margin: 0; }
+.dz-fig figcaption { margin-top: 12px; font-size: 13px; color: var(--dim); }
+.dz-table { width: 100%; overflow-x: auto; margin: 12px 0 6px; border: 1px solid #2b4360; border-radius: 12px; }
+.dz-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dz-table th, .dz-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #22384f; }
+.dz-table tr:last-child td { border-bottom: 0; }
+.dz-table th { color: var(--dim); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: #102136; }
+.dz-table td { color: var(--muted); }
+.dz-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+.dz code, .dz pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.dz code { padding: 1px 5px; border-radius: 5px; background: #122338; color: #d7e6f7; }
+.dz pre { margin: 12px 0; padding: 14px 16px; overflow-x: auto; border: 1px solid #2b4360; border-radius: 12px; background: #0b1628; color: #d7e6f7; line-height: 1.55; }
+.dz pre code { padding: 0; background: none; }
+.dz ul.dz-list { padding-left: 1.2rem; color: var(--muted); }
+.dz ul.dz-list li { margin: .35rem 0; }
+.dz ul.dz-list strong { color: var(--text); }
+@media (max-width: 640px) {
+  .dz-fig svg { display: none; }
+  .dz-fig .cm-flow { display: grid; }
+}
+body.dz-embed { padding: 26px 20px 34px; min-height: 0; }
+.dz .dz-h1 { font-size: clamp(28px, 4.6vw, 40px); }
+.dz .lede { margin-bottom: 18px; }

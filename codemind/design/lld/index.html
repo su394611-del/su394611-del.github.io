@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; frame-src 'none'; worker-src 'self'; form-action 'none'">
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#070e1c" name="theme-color"/>
+<meta content="noindex, follow" name="robots"/>
+<link href="https://su394611-del.github.io/codemind/" rel="canonical"/>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>CodeMind low-level design (LLD) | Sudhanshu Shukla's AI Lab</title>
+<link rel="stylesheet" href="/codemind/page.css">
+<link rel="stylesheet" href="/codemind/design/design.css">
+</head>
+<body class="dz-embed">
+<main class="page dz">
+  <div class="meta"><span class="badge">LLD · v1.0</span><span class="tag">Updated 2 December 2026</span></div>
+  <h1 class="dz-h1">CodeMind low-level design</h1>
+  <p class="lede">Module-level detail of the model, the training stages and the RLHF pipeline, including the TPU-specific engineering. For the overview see the <a href="/codemind/design/hld/" target="_top">high-level design</a>.</p>
+
+  <h2>1. Model</h2>
+  <div class="dz-table"><table>
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Base</td><td>Qwen2.5-Coder-1.5B Base, all 1.54B parameters trained</td></tr>
+      <tr><td>Decoder</td><td>28 layers, hidden size 1,536</td></tr>
+      <tr><td>Attention</td><td>96-token sliding window in three of every four layers; full causal attention in every fourth</td></tr>
+      <tr><td>Experts</td><td>Final two decoder layers: each token routed to the top 2 of 4 low-rank adapters</td></tr>
+      <tr><td>Tokenizer</td><td>Qwen2.5 tokenizer with its native fill-in-the-middle tokens</td></tr>
+      <tr><td>Precision</td><td>SFT and release in bfloat16; DPO trains the weights in float32</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>2. Prompt format</h2>
+  <p>Every training example and every completion request uses the same fill-in-the-middle layout. The model writes the middle span and stops at the first stop token.</p>
+<pre><code>&lt;|fim_prefix|&gt;{code before the cursor}&lt;|fim_suffix|&gt;{code after the cursor}&lt;|fim_middle|&gt;
+→ generated middle span, ended by &lt;|endoftext|&gt; or another stop token</code></pre>
+  <p>Stop tokens: <code>&lt;|endoftext|&gt;</code>, <code>&lt;|fim_pad|&gt;</code>, <code>&lt;|file_sep|&gt;</code>, <code>&lt;|repo_name|&gt;</code>, <code>&lt;|im_end|&gt;</code> and the three FIM markers.</p>
+
+  <h2>3. Supervised fine-tuning</h2>
+  <div class="dz-table"><table>
+    <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Data</td><td>2,000,000 fill-in-the-middle examples in four languages</td></tr>
+      <tr><td>Context</td><td>512 tokens</td></tr>
+      <tr><td>Schedule</td><td>31,250 steps × 64 examples, about 122 examples/s, about 4.6 hours</td></tr>
+      <tr><td>Result</td><td>Validation loss 2.571 → 2.370; perplexity 10.7 on the missing-span tokens</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>4. RLHF pipeline modules</h2>
+  <div class="dz-table"><table>
+    <thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>multipl_e.py</code></td><td>Builds Java, JavaScript and TypeScript problems from MultiPL-E</td></tr>
+      <tr><td><code>data.py</code></td><td>FIM record schema and loaders</td></tr>
+      <tr><td><code>generate.py</code>, <code>xla_gen.py</code></td><td>Candidate sampling; fixed-shape decoding on TPU</td></tr>
+      <tr><td><code>pairs_8chip.sh</code></td><td>Launches one sampling process per TPU chip and merges their output</td></tr>
+      <tr><td><code>reward.py</code></td><td>Execution reward: runs each completion against its unit tests</td></tr>
+      <tr><td><code>pairs.py</code></td><td>Builds chosen/rejected pairs from the rewards</td></tr>
+      <tr><td><code>train_dpo.py</code></td><td>DPO training on one TPU chip</td></tr>
+      <tr><td><code>eval.py</code></td><td>Evaluation harness</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.1 Problems</h3>
+  <div class="dz-table"><table>
+    <thead><tr><th>Language</th><th>Source</th><th>Problems used</th><th>Pairs</th></tr></thead>
+    <tbody>
+      <tr><td>Python</td><td>HumanEval+ (EvalPlus)</td><td>164</td><td>34</td></tr>
+      <tr><td>JavaScript</td><td>MultiPL-E HumanEval + MBPP (558)</td><td>500</td><td>154</td></tr>
+      <tr><td>TypeScript</td><td>MultiPL-E HumanEval + MBPP (549)</td><td>500</td><td>146</td></tr>
+      <tr><td>Java</td><td>MultiPL-E HumanEval + MBPP (544)</td><td>500</td><td>68</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each problem becomes a FIM record: the prefix is the function signature and documentation, the suffix is the closing brace (empty for Python), and the model fills the body.</p>
+
+  <h3>4.2 Candidate sampling on TPU</h3>
+  <ul class="dz-list">
+    <li><strong>Sharding:</strong> 8 processes, each pinned to one chip; process <em>i</em> takes problems <em>i</em>, <em>i</em>+8, <em>i</em>+16 and so on.</li>
+    <li><strong>Sampling:</strong> 8 completions per problem, temperature 0.9, top-p 0.95 within the top 512 tokens, up to 256 new tokens.</li>
+    <li><strong>Fixed shapes:</strong> prompts are left-padded to 256-token buckets (up to 1,536 tokens) and rows are processed in fixed chunks of 32, so each bucket compiles once.</li>
+    <li><strong>Decoding:</strong> each step reruns the model over the full fixed-length buffer, with future positions masked, and writes the new token through a device-side index. Recomputing costs more FLOPs than a KV cache but avoids a recompile per token.</li>
+    <li><strong>Early stop:</strong> every 32 tokens the sampler checks whether all rows have produced a stop token.</li>
+  </ul>
+
+  <h3>4.3 Execution reward</h3>
+  <div class="dz-table"><table>
+    <thead><tr><th>Language</th><th>Program that is run</th><th>Command</th></tr></thead>
+    <tbody>
+      <tr><td>Python</td><td>prompt + completion + tests</td><td><code>python</code></td></tr>
+      <tr><td>JavaScript</td><td>prompt + completion + closing brace + tests</td><td><code>node</code></td></tr>
+      <tr><td>TypeScript</td><td>prompt + completion + closing brace + tests</td><td><code>tsc --target esnext</code>, then <code>node</code></td></tr>
+      <tr><td>Java</td><td>prompt + completion + tests (which close the class)</td><td><code>javac</code>, then <code>java -ea</code></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="dz-list">
+    <li><strong>Sandbox:</strong> one temporary directory per problem, a 20-second timeout per run, exit code 0 means pass.</li>
+    <li><strong>Scores:</strong> 1.0 if the tests pass, 0.1 if they fail, 0.0 if the code does not parse.</li>
+    <li><strong>Pairs:</strong> one pair per problem, the highest against the lowest score, only when at least one completion passes and the two texts differ. Problems where all 8 completions pass, or all fail, give no pair.</li>
+  </ul>
+
+  <h3>4.4 DPO training</h3>
+  <div class="dz-table"><table>
+    <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Trainer</td><td>TRL DPOTrainer on PyTorch/XLA, one TPU v6e chip</td></tr>
+      <tr><td>Policy</td><td>All weights in float32</td></tr>
+      <tr><td>Reference</td><td>The SFT model, frozen, in bfloat16</td></tr>
+      <tr><td>Objective</td><td>Sigmoid DPO loss, β = 0.1</td></tr>
+      <tr><td>Optimiser</td><td>Adafactor, learning rate 5e-6</td></tr>
+      <tr><td>Batching</td><td>1 pair per micro-batch, 16 micro-batches per update</td></tr>
+      <tr><td>Sequence length</td><td>768 tokens, every batch padded to exactly 768</td></tr>
+      <tr><td>Data split</td><td>381 training pairs, 21 held out (5%), 1 epoch</td></tr>
+      <tr><td>Result</td><td>Held-out DPO loss 0.693 → 0.456; preference accuracy 81%; reward margin 0.82</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>5. TPU engineering notes</h2>
+  <p>Issues found while moving the pipeline to Cloud TPU, and how each was resolved.</p>
+  <div class="dz-table"><table>
+    <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Sampling stalled</td><td>Standard generation grows the attention mask every token, so XLA recompiled every step</td><td>Fixed-shape decoding (section 4.2)</td></tr>
+      <tr><td>Training hung at start</td><td>With all 8 chips visible, a synchronisation step waited for 8 processes that never existed</td><td>Pin training to one chip</td></tr>
+      <tr><td>Crash in the forward pass</td><td>PyTorch gradient checkpointing does not support the XLA device</td><td>Checkpointing off on TPU</td></tr>
+      <tr><td>Updates lost to rounding</td><td>The bf16 training flag switched the whole TPU to 16-bit, including the float32 policy</td><td>bf16 flag off on TPU</td></tr>
+      <tr><td>Out of memory, 10-minute compiles</td><td>All 16 accumulated micro-batches were traced into one graph</td><td>Cut the graph after every micro-batch</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>6. Artifacts</h2>
+  <div class="dz-table"><table>
+    <thead><tr><th>Artifact</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>SFT checkpoint</td><td>bfloat16 weights, 2.9 GB</td></tr>
+      <tr><td>DPO checkpoint</td><td>float32 weights, 6.6 GB; converted to bfloat16 (about 3.5 GB) for release</td></tr>
+      <tr><td>Preference pairs</td><td>402 test-verified pairs as JSON Lines, per language and merged</td></tr>
+      <tr><td>Run bundle</td><td>Code, configs, datasets and logs for reproducing the run</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>7. Open items</h2>
+  <ul class="dz-list">
+    <li><strong>pass@1 comparison:</strong> preference accuracy measures ranking, not generation; a before-and-after pass@1 run of the SFT and DPO models is next.</li>
+    <li><strong>Adapter experts in DPO:</strong> this DPO run updated the dense transformer weights; the SFT adapter experts were not part of DPO training.</li>
+    <li><strong>More Python problems:</strong> MBPP-style Python problems need function signatures before they can join the test-based pipeline.</li>
+    <li><strong>Java yield:</strong> Java gave the fewest pairs (68 from 500 problems); compile errors are the first thing to investigate.</li>
+  </ul>
+</main>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <link rel="preconnect" href="https://huggingface.co">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; frame-src 'none'; worker-src 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; frame-src 'self'; worker-src 'self'; form-action 'none'">
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#070e1c" name="theme-color"/>
 <meta content="Sudhanshu Shukla" name="author"/>
@@ -32,7 +32,7 @@
 <main id="ailab-content" tabindex="-1" class="page">
   <div class="meta"><span class="badge">SFT + DPO complete</span><span class="tag">Coding model</span></div>
   <h1>CodeMind</h1>
-  <p>Full fine-tuning finished on <time datetime="2026-12-01">1 December 2026</time>; the RLHF stage with DPO finished on <time datetime="2026-12-02">2 December 2026</time>. <a href="#rlhf">See the RLHF results</a>.</p>
+  <p>Full fine-tuning finished on <time datetime="2026-12-01">1 December 2026</time>; the RLHF stage with DPO finished on <time datetime="2026-12-02">2 December 2026</time>. <a href="#rlhf">See the RLHF results</a> or the <a href="#design">HLD and LLD</a>.</p>
   <p class="watch">Code completion that never leaves your laptop</p>
   <p class="lede">CodeMind is an offline coding model from this independent AI lab, built for inline fill-in-the-middle completion in Python, Java, JavaScript and TypeScript. Cloud coding assistants send your code to remote servers. CodeMind runs entirely on your own machine, on a consumer-grade GPU, so your code, your keys and your company's IP stay local.</p>
   <ul class="cm-features">
@@ -164,6 +164,15 @@
       <li><strong>Same settings</strong><span>Greedy decoding, one sample per task, the same prompts and stop words as Qwen's own evaluation.</span></li>
       <li><strong>Checked scoring</strong><span>The scorer reproduces Qwen's published HumanEval results for the original model task by task (43.9 / 36.6).</span></li>
     </ol>
+  </section>
+  <section aria-labelledby="cm-design" class="model-eval cm-docs" id="design">
+    <div class="me-head"><div><p class="me-kicker">Design documents · v1.0</p><h2 id="cm-design">High- and low-level design</h2></div><p>The system design behind CodeMind, from training in the cloud to offline completion on a laptop. Each document loads only when you scroll to it.</p></div>
+    <div class="me-log"><div class="me-log-head"><h3>High-level design (HLD)</h3><a href="/codemind/design/hld/" target="_blank" rel="noopener">Open full page ↗</a></div>
+      <p>Goals and constraints, the architecture diagram, components, data flow and key design decisions.</p>
+      <iframe class="me-iframe cm-doc-iframe" src="/codemind/design/hld/" title="CodeMind high-level design" loading="lazy"></iframe></div>
+    <div class="me-log"><div class="me-log-head"><h3>Low-level design (LLD)</h3><a href="/codemind/design/lld/" target="_blank" rel="noopener">Open full page ↗</a></div>
+      <p>Model configuration, prompt format, the RLHF pipeline modules, execution reward, DPO settings and TPU engineering notes.</p>
+      <iframe class="me-iframe cm-doc-iframe" src="/codemind/design/lld/" title="CodeMind low-level design" loading="lazy"></iframe></div>
   </section>
   <div class="actions">
     <a class="btn btn-primary" href="/#projects">Explore current projects</a>
