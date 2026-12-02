@@ -88,3 +88,9 @@
     .tab small .sep { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* CodeMind live demo (2026-12-02) */
+  .cm-demo { margin: 6px 0 20px; }
+  .cm-notice { margin: 0 0 12px; }
+  .cm-gap { margin-top: 12px; }
+  .cm-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.55; tab-size: 4; }
+  .cm-mid { color: var(--green); background: rgba(135, 228, 199, .10); border-radius: 3px; }

@@ -36,7 +36,7 @@
   <header class="standalone-only">
     <p class="kicker">MODEL PLAYGROUND</p>
     <h1>Run my models <span class="grad">in your browser.</span></h1>
-    <p class="lede">Run three checkpoints of the MedSparse model or the separate Tiny GPT model in your browser. The MedSparse checkpoints cover pretraining, medical fine-tuning, and MIRIAD medical Q&amp;A fine-tuning. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind">try CodeMind in Colab</a>.</p>
+    <p class="lede">Run three checkpoints of the MedSparse model or the separate Tiny GPT model in your browser. The MedSparse checkpoints cover pretraining, medical fine-tuning, and MIRIAD medical Q&amp;A fine-tuning. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind">try CodeMind</a> live on a demo server or in Colab.</p>
   </header>
 <section class="standalone-only" aria-labelledby="playground-install-title" id="playground-install">
   <h2 id="playground-install-title">Run the playground on your computer</h2>
@@ -87,8 +87,27 @@ medsparse-playground</code></pre>
   <section class="card panel" id="codemind" aria-labelledby="codemind-title">
     <div class="model-head">
       <div><h2 id="codemind-title">CodeMind 1.5B · Code completion</h2>
-        <p>Give CodeMind the code before and after your cursor. Run the notebook to generate the missing lines using the published FP32 checkpoint. The weights download to your Colab runtime.</p></div>
+        <p>Give CodeMind the code before and after your cursor and it fills in the middle. Try it live below, or run the notebook in Colab to use the published FP32 checkpoint on your own runtime.</p></div>
       <a class="model-card" href="https://huggingface.co/sudhanshu42844/codemind-1.5b-fp32" target="_blank" rel="noopener noreferrer">Model weights ↗</a>
+    </div>
+    <div class="cm-demo" id="cm-demo" data-api="https://sudhanshu42844-codemind-demo.hf.space">
+      <p class="notice cm-notice" role="note"><strong>Live demo on a server.</strong> CodeMind has 1.54B parameters (7.1 GB), too large for a browser tab, so this demo runs it on a free Hugging Face CPU Space. The code you enter here is sent to that server; downloaded, the model runs fully offline.</p>
+      <div class="loader"><span aria-live="polite" class="status" id="cm-status" role="status">The demo connects when you scroll here.</span></div>
+      <div aria-label="Example code" class="examples" id="cm-examples"></div>
+      <label class="field" for="cm-prefix">Code before the cursor</label>
+      <textarea class="cm-code" id="cm-prefix" maxlength="6000" rows="6" spellcheck="false"></textarea>
+      <label class="field cm-gap" for="cm-suffix">Code after the cursor</label>
+      <textarea class="cm-code" id="cm-suffix" maxlength="6000" rows="4" spellcheck="false"></textarea>
+      <details class="settings cm-gap">
+        <summary>Generation settings</summary>
+        <div class="grid">
+          <div><div class="setting-label"><label for="cm-max">Max new tokens</label><output for="cm-max" id="cm-max-out"></output></div><input id="cm-max" max="128" min="16" step="16" type="range" value="64"/></div>
+          <div><div class="setting-label"><label for="cm-temp">Temperature</label><output for="cm-temp" id="cm-temp-out"></output></div><input id="cm-temp" max="1" min="0" step="0.05" type="range" value="0"/></div>
+          <p class="hint">Temperature 0 always picks the most likely token (greedy), which is best for code. Generation stops early when CodeMind finishes the gap.</p>
+        </div>
+      </details>
+      <div class="actions"><button class="btn" disabled id="cm-run" type="button">Complete</button><button class="btn secondary" hidden id="cm-stop" type="button">Stop</button><span class="speed" id="cm-time"></span></div>
+      <div aria-live="polite" class="output cm-code" id="cm-output"><span class="placeholder">The completion appears here, highlighted between your code.</span></div>
     </div>
     <p><a class="btn" href="https://colab.research.google.com/github/su394611-del/su394611-del.github.io/blob/main/playground/codemind-completion.ipynb" target="_blank" rel="noopener noreferrer">Run CodeMind in Colab ↗</a></p>
     <details class="settings"><summary>Preview results and usage</summary>
@@ -102,6 +121,7 @@ medsparse-playground</code></pre>
 
 
 <script src="page-behavior.js?v=20261127-worker1" defer></script>
+<script src="codemind-demo.js?v=20261202-demo1" defer></script>
 
 </body>
 </html>
