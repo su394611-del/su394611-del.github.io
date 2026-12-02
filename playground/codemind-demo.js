@@ -12,6 +12,13 @@
   var statusEl = $("cm-status"), out = $("cm-output"), timeEl = $("cm-time");
   var maxEl = $("cm-max"), maxOut = $("cm-max-out"), tempEl = $("cm-temp"), tempOut = $("cm-temp-out");
 
+  if (!API) {   // no backend configured yet: show a short notice instead of a dead form
+    root.classList.add("cm-offline");
+    var st = document.getElementById("cm-status");
+    if (st) st.textContent = "The live demo server is not online yet. In the meantime, run CodeMind in Colab below.";
+    return;
+  }
+
   var EXAMPLES = {
     Python: ["def is_palindrome(s: str) -> bool:\n    \"\"\"Return True if s reads the same forwards and backwards.\"\"\"\n    ",
              "\n\n\nprint(is_palindrome(\"racecar\"))\n"],
@@ -50,7 +57,7 @@
       .then(function (h) {
         if (h.status === "ready") {
           ready = true; updateRun();
-          setStatus("Ready. CodeMind is running on a free Hugging Face CPU.", "ok");
+          setStatus("Ready. CodeMind is running on the demo server.", "ok");
         } else if (h.status === "error") {
           setStatus("The demo server could not load the model. Try the Colab notebook below.", "err");
         } else {
