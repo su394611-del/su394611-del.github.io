@@ -7,7 +7,7 @@
   "invite": {
     "label": "Open to collaboration",
     "title": "Let’s build the next experiment together",
-    "text": "I invite researchers, engineers, and open-source contributors around the world to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade GPUs.",
+    "text": "I invite researchers, engineers, and open-source contributors around the world to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade GPUs and cloud GPUs.",
     "recruit": "I welcome inquiries about AI/ML engineering and research roles.",
     "links": [
       {"label": "Propose a collaboration", "href": "/contact.html"},
