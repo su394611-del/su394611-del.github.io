@@ -7,10 +7,10 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#070e1c" name="theme-color"/>
 <meta content="Sudhanshu Shukla" name="author"/>
-<meta content="CodeMind: offline code completion that never leaves your laptop. A 1.5B-parameter model fully fine-tuned on 2 million fill-in-the-middle examples for Python, Java, JavaScript and TypeScript, then aligned with DPO on 402 test-verified preference pairs." name="description"/>
+<meta content="CodeMind: offline code completion that never leaves your laptop. A 1.5B-parameter model fully fine-tuned on 2 million fill-in-the-middle examples for Python, Java, JavaScript and TypeScript, then aligned with DPO on 381 of 402 test-verified preference pairs." name="description"/>
 <link href="https://su394611-del.github.io/codemind/" rel="canonical"/>
 <meta content="CodeMind — offline code completion, training complete | Sudhanshu Shukla's AI Lab" property="og:title"/>
-<meta content="CodeMind: offline code completion that never leaves your laptop. A 1.5B-parameter model fully fine-tuned on 2 million fill-in-the-middle examples for Python, Java, JavaScript and TypeScript, then aligned with DPO on 402 test-verified preference pairs." property="og:description"/>
+<meta content="CodeMind: offline code completion that never leaves your laptop. A 1.5B-parameter model fully fine-tuned on 2 million fill-in-the-middle examples for Python, Java, JavaScript and TypeScript, then aligned with DPO on 381 of 402 test-verified preference pairs." property="og:description"/>
 <meta content="https://su394611-del.github.io/codemind/" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" property="og:image"/>
@@ -18,7 +18,7 @@
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="CodeMind — offline code completion, training complete | Sudhanshu Shukla's AI Lab" name="twitter:title"/>
-<meta content="CodeMind: offline code completion that never leaves your laptop. A 1.5B-parameter model fully fine-tuned on 2 million fill-in-the-middle examples for Python, Java, JavaScript and TypeScript, then aligned with DPO on 402 test-verified preference pairs." name="twitter:description"/>
+<meta content="CodeMind: offline code completion that never leaves your laptop. A 1.5B-parameter model fully fine-tuned on 2 million fill-in-the-middle examples for Python, Java, JavaScript and TypeScript, then aligned with DPO on 381 of 402 test-verified preference pairs." name="twitter:description"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
 <title>CodeMind — offline code completion, training complete | Sudhanshu Shukla's AI Lab</title>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -32,47 +32,47 @@
 <main id="ailab-content" tabindex="-1" class="page">
   <div class="meta"><span class="badge">SFT + DPO complete</span><span class="tag">Coding model</span></div>
   <h1>CodeMind</h1>
-  <p>Full fine-tuning finished on <time datetime="2026-12-01">1 December 2026</time>; the RLHF stage with DPO finished on <time datetime="2026-12-02">2 December 2026</time>. <a href="#rlhf">See the RLHF results</a> or the <a href="#design">HLD and LLD</a>.</p>
-  <p class="watch">Code completion that never leaves your laptop</p>
-  <p class="lede">CodeMind is an offline coding model from this independent AI lab, built for inline fill-in-the-middle completion in Python, Java, JavaScript and TypeScript. Cloud coding assistants send your code to remote servers. CodeMind runs entirely on your own machine, on a consumer-grade GPU, so your code, your keys and your company's IP stay local.</p>
+  <p>Supervised fine-tuning (SFT) finished on <time datetime="2026-12-01">1 December 2026</time>. Direct preference optimization (DPO) finished on <time datetime="2026-12-02">2 December 2026</time>. <a href="#rlhf">See the preference evaluation</a> or the <a href="#design">design documents</a>.</p>
+  <p class="watch">Offline code completion</p>
+  <p class="lede">CodeMind is an offline coding model from this independent AI lab, built for inline fill-in-the-middle completion in Python, Java, JavaScript and TypeScript. During local inference, a consumer GPU generates suggestions using the code on either side of the cursor.</p>
   <div class="actions cm-top-actions"><a class="btn btn-primary" href="https://github.com/su394611-del/Code-Mind" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9C5.86.9.9 5.88.9 12.03c0 4.92 3.19 9.1 7.62 10.57.56.1.76-.24.76-.54v-2.11c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.72-1.52-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.44-2.19 1.15-2.96-.12-.28-.5-1.4.11-2.91 0 0 .94-.3 3.06 1.13a10.67 10.67 0 0 1 5.58 0c2.12-1.44 3.05-1.13 3.05-1.13.61 1.51.23 2.63.11 2.91.72.77 1.15 1.75 1.15 2.97 0 4.26-2.6 5.21-5.08 5.49.4.35.75 1.04.75 2.1v3.12c0 .3.2.65.77.54 4.42-1.48 7.6-5.65 7.6-10.56C23.1 5.88 18.14.9 12 .9Z"/></svg>View the code on GitHub ↗</a><a class="btn btn-outline" href="https://github.com/su394611-del/Code-Mind/wiki" rel="noopener noreferrer" target="_blank">Docs and diagrams (wiki) ↗</a></div>
   <ul class="cm-features">
     <li><strong>Private by design</strong><span>Works fully offline. Nothing is uploaded and no account is needed.</span></li>
-    <li><strong>Built for the cursor</strong><span>Trained to fill in the code between what comes before and after it: the completion you use most while typing.</span></li>
+    <li><strong>Built for the cursor</strong><span>The model uses both the prefix and the suffix to predict the missing code.</span></li>
     <li><strong>Trained at scale</strong><span>Full fine-tuning of all 1.54 billion parameters on 2,000,000 fill-in-the-middle examples.</span></li>
-    <li><strong>Efficient architecture</strong><span>Hybrid attention plus a sparse mixture-of-experts layer keep it fast on modest hardware.</span></li>
+    <li><strong>Efficient architecture</strong><span>The model combines local and full attention with sparse adapter experts in its final two layers.</span></li>
   </ul>
-  <div class="panel" role="status">
+  <div class="panel">
     <span aria-hidden="true" class="dot"></span>
-    <p><strong>Local GPU evaluation.</strong> I evaluated CodeMind locally using a GPU and tested its Python answers on 18 coding tasks. Explore the <a href="/playground/#codemind">CodeMind Playground demo</a>.</p>
+    <p><strong>Local GPU evaluation.</strong> I tested CodeMind’s Python completions on 18 tasks using a local GPU. Explore the <a href="/playground/#codemind">CodeMind Playground demo</a>.</p>
   </div>
   <section aria-labelledby="cm-results" class="model-eval cm-eval" id="results">
     <div class="me-head"><div><p class="me-kicker">Model evaluation · 2026-12-01</p><h2 id="cm-results">Training results</h2></div><p>Measured during full fine-tuning on a held-out validation split of the fill-in-the-middle data, over the missing-span tokens only. Lower perplexity is better. The code-generation scores below cover a local sample of 18 tasks.</p></div>
     <div class="me-cards">
       <article class="me-model"><div class="me-model-top"><span>CodeMind</span><span>1.54B · MoE</span></div><h3>Fill-in-the-middle validation</h3><p class="me-size">Held-out validation split, missing-span tokens</p><p class="me-big"><b>10.7</b><span>perplexity</span></p>
-      <ul><li>At step 2,000<strong>13.1 <span class="me-up">−18%</span></strong></li><li>Validation loss<strong>2.571 → 2.370</strong></li><li>Final step<strong>31,250</strong></li></ul></article>
+      <ul><li>Perplexity at step 2,000<strong>13.1</strong></li><li>Decrease by final step<strong>18%</strong></li><li>Validation loss<strong>2.571 → 2.370</strong></li><li>Final step<strong>31,250</strong></li></ul></article>
       <article class="me-model"><div class="me-model-top"><span>Training run</span><span>31,250 steps</span></div><h3>Full fine-tuning</h3><p class="me-size">Fill-in-the-middle examples, 512-token context</p><p class="me-big"><b>2M</b><span>examples</span></p>
-      <ul><li>Steps<strong>31,250 × 64</strong></li><li>Throughput<strong>~122 examples/s</strong></li><li>Training time<strong>≈4.6 hours</strong></li></ul></article>
+      <ul><li>Examples per step<strong>64</strong></li><li>Throughput<strong>~122 examples/s</strong></li><li>Training time<strong>≈4.6 hours</strong></li></ul></article>
       <article class="me-model"><div class="me-model-top"><span>CodeMind</span><span>Local GPU evaluation</span></div><h3>Python code generation</h3><p class="me-size">10 HumanEval tasks and 8 MBPP tasks</p><p class="me-big"><b>18</b><span>tasks tested</span></p>
       <ul><li>HumanEval / HumanEval+<strong>4/10 · 4/10</strong></li><li>MBPP / MBPP+<strong>2/8 · 1/8</strong></li><li>FIM (Python, Java, JavaScript)<strong>Results pending</strong></li></ul></article>
     </div>
     <p class="me-foot"><a href="/Code-Mind/">Local benchmark results ↗</a><a href="#method">Evaluation method</a><a href="https://huggingface.co/sudhanshu42844/codemind-1.5b-fp32">Published model weights ↗</a></p>
   </section>
   <section aria-labelledby="cm-rlhf" class="model-eval cm-eval" id="rlhf">
-    <div class="me-head"><div><p class="me-kicker">RLHF stage · 2026-12-02</p><h2 id="cm-rlhf">After RLHF with DPO</h2></div><p>The fine-tuned model was aligned with Direct Preference Optimization (DPO). Every preference comes from running real unit tests: the chosen completion passed and the rejected one failed. Scores are measured on preference pairs held out from training.</p></div>
+    <div class="me-head"><div><p class="me-kicker">Preference evaluation · 2026-12-02</p><h2 id="cm-rlhf">Preference accuracy after DPO</h2></div><p>The fine-tuned model was aligned with Direct Preference Optimization (DPO). Unit tests supplied each preference. The chosen completion passed and the rejected completion failed. Scores are measured on preference pairs held out from training.</p></div>
     <div class="me-cards">
       <article class="me-model"><div class="me-model-top"><span>CodeMind + DPO</span><span>Held-out</span></div><h3>Preference accuracy</h3><p class="me-size">Prefers the passing code over the failing code</p><p class="me-big"><b>81%</b><span>17 of 21 pairs</span></p>
       <ul><li>DPO loss<strong>0.693 → 0.456</strong></li><li>Reward margin<strong>0.82</strong></li><li>Chance level<strong>50%</strong></li></ul></article>
       <article class="me-model"><div class="me-model-top"><span>Preference data</span><span>4 languages</span></div><h3>Test-verified pairs</h3><p class="me-size">8 sampled completions per problem</p><p class="me-big"><b>402</b><span>pairs</span></p>
       <ul><li>JavaScript<strong>154</strong></li><li>TypeScript<strong>146</strong></li><li>Java<strong>68</strong></li><li>Python<strong>34</strong></li></ul></article>
-      <article class="me-model"><div class="me-model-top"><span>Training run</span><span>Cloud TPU v6e</span></div><h3>Full 32-bit DPO</h3><p class="me-size">All 1.54B weights trained in FP32</p><p class="me-big"><b>27</b><span>minutes</span></p>
+      <article class="me-model"><div class="me-model-top"><span>Training run</span><span>Cloud TPU v6e</span></div><h3>Full 32-bit DPO</h3><p class="me-size">Dense transformer weights updated in FP32</p><p class="me-big"><b>27</b><span>minutes</span></p>
       <ul><li>Training pairs<strong>381 · 1 epoch</strong></li><li>β · learning rate<strong>0.1 · 5e-6</strong></li><li>Reference model<strong>Frozen SFT</strong></li></ul></article>
     </div>
     <div class="cm-dpo-flow">
-      <h3 class="cm-dpo-title">How the RLHF stage works</h3>
+      <h3 class="cm-dpo-title">How CodeMind learns from unit tests</h3>
       <svg class="cm-dpo-svg" role="img" aria-labelledby="cm-dpo-svg-title cm-dpo-svg-desc" viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg">
-        <title id="cm-dpo-svg-title">CodeMind RLHF flow with Direct Preference Optimization</title>
-        <desc id="cm-dpo-svg-desc">Six steps. 1, the fine-tuned CodeMind model. 2, sample 8 completions per coding problem. 3, run each completion against its unit tests. 4, build preference pairs where the chosen completion passed and the rejected one failed, 402 pairs. 5, DPO training of all weights in 32-bit against the frozen fine-tuned model. 6, CodeMind with DPO, 81 percent held-out preference accuracy.</desc>
+        <title id="cm-dpo-svg-title">CodeMind training with test-derived preferences</title>
+        <desc id="cm-dpo-svg-desc">Six steps. 1, the fine-tuned CodeMind model. 2, sample 8 completions per coding problem. 3, run each completion against its unit tests. 4, build preference pairs where the chosen completion passed and the rejected one failed, 402 pairs. 5, DPO training of dense weights in FP32 against the frozen fine-tuned model. 6, CodeMind with DPO, 81 percent held-out preference accuracy.</desc>
         <defs>
           <marker id="cm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7be2f0"/></marker>
           <linearGradient id="cm-final" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7be2f0"/><stop offset="1" stop-color="#b3a9ff"/></linearGradient>
@@ -102,14 +102,14 @@
           <g>
             <rect x="540" y="250" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/>
             <text x="558" y="284" fill="#7be2f0" font-size="15" font-weight="800">4 · Preference pairs</text>
-            <text x="558" y="314" fill="#aabed5" font-size="13">Chosen passed its tests,</text>
-            <text x="558" y="336" fill="#aabed5" font-size="13">rejected failed them</text>
+            <text x="558" y="314" fill="#aabed5" font-size="13">Chosen completion passed.</text>
+            <text x="558" y="336" fill="#aabed5" font-size="13">Rejected completion failed.</text>
             <text x="558" y="358" fill="#eef5ff" font-size="13" font-weight="700">402 pairs</text>
           </g>
           <g>
             <rect x="270" y="250" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/>
             <text x="288" y="284" fill="#7be2f0" font-size="15" font-weight="800">5 · DPO training</text>
-            <text x="288" y="314" fill="#aabed5" font-size="13">All weights in 32-bit (FP32)</text>
+            <text x="288" y="314" fill="#aabed5" font-size="13">Dense weights in FP32</text>
             <text x="288" y="336" fill="#aabed5" font-size="13">Frozen SFT reference</text>
             <text x="288" y="358" fill="#aabed5" font-size="13">β = 0.1, 1 epoch</text>
           </g>
@@ -131,9 +131,9 @@
       <ol class="cm-flow cm-dpo-list">
         <li><strong>1 · Fine-tuned model</strong><span>CodeMind after SFT on 2M fill-in-the-middle examples.</span></li>
         <li><strong>2 · Sample candidates</strong><span>8 completions per problem in Python, Java, JavaScript and TypeScript.</span></li>
-        <li><strong>3 · Run the unit tests</strong><span>python, node, tsc and javac decide pass or fail; no judge model.</span></li>
-        <li><strong>4 · Preference pairs</strong><span>Chosen passed its tests, rejected failed them: 402 pairs.</span></li>
-        <li><strong>5 · DPO training</strong><span>All weights in 32-bit, against the frozen SFT model (β = 0.1).</span></li>
+        <li><strong>3 · Run the unit tests</strong><span>Run the tests for each language and record whether each completion passes.</span></li>
+        <li><strong>4 · Preference pairs</strong><span>Each pair contains a passing and a failing completion. The dataset contains 402 pairs.</span></li>
+        <li><strong>5 · DPO training</strong><span>Dense weights in FP32, against the frozen SFT model (β = 0.1).</span></li>
         <li><strong>6 · CodeMind + DPO</strong><span>81% preference accuracy on held-out pairs.</span></li>
       </ol>
     </div>
@@ -141,7 +141,7 @@
   </section>
   <section class="cm-section">
     <h2>Architecture</h2>
-    <p>CodeMind extends Qwen2.5-Coder-1.5B Base with two changes, to keep completion fast in long files while retaining broader context.</p>
+    <p>CodeMind extends Qwen2.5-Coder-1.5B Base with hybrid attention and sparse adapter experts.</p>
     <ol class="cm-flow">
       <li><strong>Base model</strong><span>Qwen2.5-Coder-1.5B Base, with all 1.54 billion parameters fine-tuned.</span></li>
       <li><strong>Hybrid self-attention</strong><span>A 96-token sliding window in three of every four layers covers nearby code; full causal attention in every fourth layer draws on the whole input.</span></li>
@@ -159,20 +159,20 @@
   </section>
   <section class="cm-section" id="method">
     <h2>How it is evaluated</h2>
-    <p>CodeMind and the original Qwen2.5-Coder-1.5B Base run on the same tests, on the same consumer-grade GPU, so the results show exactly what training changed.</p>
+    <p>The evaluation uses the same prompts and decoding settings for CodeMind and Qwen2.5-Coder-1.5B Base. The Python results above cover 18 tasks.</p>
     <ol class="cm-flow">
       <li><strong>Standard benchmarks</strong><span>HumanEval/HumanEval+ and MBPP/MBPP+ (write a function), plus HumanEval single-line fill-in-the-middle in Python, Java and JavaScript.</span></li>
       <li><strong>Same settings</strong><span>Greedy decoding, one sample per task, the same prompts and stop words as Qwen's own evaluation.</span></li>
-      <li><strong>Checked scoring</strong><span>The scorer reproduces Qwen's published HumanEval results for the original model task by task (43.9 / 36.6).</span></li>
+      <li><strong>Checked scoring</strong><span>The reported baseline scores for the original model are 43.9% on HumanEval and 36.6% on HumanEval+.</span></li>
     </ol>
   </section>
   <section aria-labelledby="cm-design" class="model-eval cm-docs" id="design">
-    <div class="me-head"><div><p class="me-kicker">Design documents · v1.0</p><h2 id="cm-design">High- and low-level design</h2></div><p>The system design behind CodeMind, from training in the cloud to offline completion on a laptop. Each document loads only when you scroll to it.</p></div>
-    <div class="me-log"><div class="me-log-head"><h3>High-level design (HLD)</h3><a href="/codemind/design/hld/" target="_blank" rel="noopener">Open full page ↗</a></div>
+    <div class="me-head"><div><p class="me-kicker">Design documents · v1.0</p><h2 id="cm-design">High- and low-level design</h2></div><p>The system design behind CodeMind, from training in the cloud to offline completion on a laptop.</p></div>
+    <div class="me-log"><div class="me-log-head"><h3>High-level design (HLD)</h3><a href="/codemind/design/hld/" target="_blank" rel="noopener">Read the high-level design ↗</a></div>
       <p>Goals and constraints, the architecture diagram, components, data flow and key design decisions.</p>
       <iframe class="me-iframe cm-doc-iframe" src="/codemind/design/hld/" title="CodeMind high-level design" loading="lazy"></iframe></div>
-    <div class="me-log"><div class="me-log-head"><h3>Low-level design (LLD)</h3><a href="/codemind/design/lld/" target="_blank" rel="noopener">Open full page ↗</a></div>
-      <p>Model configuration, prompt format, the RLHF pipeline modules, execution reward, DPO settings and TPU engineering notes.</p>
+    <div class="me-log"><div class="me-log-head"><h3>Low-level design (LLD)</h3><a href="/codemind/design/lld/" target="_blank" rel="noopener">Read the low-level design ↗</a></div>
+      <p>Model configuration, prompt format, the preference-training pipeline, execution reward, DPO settings and TPU engineering notes.</p>
       <iframe class="me-iframe cm-doc-iframe" src="/codemind/design/lld/" title="CodeMind low-level design" loading="lazy"></iframe></div>
   </section>
   <div class="actions">
