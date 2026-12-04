@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; frame-src 'none'; worker-src 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <title>AI Lab CDN demo (v2)</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 46rem; margin: 3rem auto; padding: 0 1.25rem; }
+    h1 { line-height: 1.1; }
+    li { margin-block: .75rem; overflow-wrap: anywhere; }
+    button { padding: .55rem .9rem; font: inherit; cursor: pointer; }
+    img { vertical-align: middle; margin-inline-end: .5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI Lab CDN demo <small>v2</small></h1>
+    <p>This page loads a sample of AI Lab assets through jsDelivr. The main site and project pages still use their existing asset URLs. Looking for the earlier pin? See <a href="../v1/">v1</a>.</p>
+    <div id="demo">
+      <p>The Vue demo is loading. You can also open the <a href="./assets.js">asset catalog</a>.</p>
+    </div>
+    <noscript><p>Enable JavaScript to run the asset checks.</p></noscript>
+  </main>
+  <script src="/assets/vue-3.5.13.global.prod.js"></script>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
