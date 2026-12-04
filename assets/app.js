@@ -64,12 +64,10 @@
     const suggestionsEl=document.getElementById('project-suggestions');
     const previewSection=document.getElementById('live-preview');
     let previewTrigger=null;
-    const empty=document.createElement('div');
-    empty.className='zero-results'; empty.hidden=true;
-    empty.innerHTML='<strong>No matching projects</strong><p>Try a different search, or clear the filters.</p>';
-    document.getElementById('projects-grid')?.insertAdjacentElement('afterend',empty);
-    const reset=document.createElement('button');reset.type='button';reset.textContent='Clear filters';reset.className='reset-control native-reset';
-    document.querySelector('.results-line')?.appendChild(reset);
+    const empty=document.getElementById('zero-results');
+    document.getElementById('zero-show-all')?.addEventListener('click',()=>{category='all';query='';if(input)input.value='';render();});
+    let reset=document.querySelector('.results-line .native-reset');
+    if(!reset){reset=document.createElement('button');reset.type='button';reset.textContent='Clear filters';reset.className='reset-control native-reset';document.querySelector('.results-line')?.appendChild(reset);}
     function render() {
       let visible=0;
       records.forEach(item => {
@@ -155,24 +153,24 @@
         previewTrigger=btn;
         btn.setAttribute('aria-expanded','true');
         previewSection.style.display='block';
-        previewSection.querySelector('.preview-description').textContent=item.title;
-        previewSection.querySelector('.chrome-url').textContent=item.url;
-        const link=previewSection.querySelector('.preview-actions a');link.href=item.url;
-        const iframe=previewSection.querySelector('iframe');if(iframe){iframe.src=item.url;iframe.title='Website preview: '+item.title;}
+        previewSection.querySelector('#preview-title').textContent=item.title;
+        previewSection.querySelector('#preview-url').textContent=item.url;
+        const link=previewSection.querySelector('#preview-open');link.href=item.url;
+        const iframe=previewSection.querySelector('#preview-frame');if(iframe){iframe.src=item.url;iframe.title='Website preview: '+item.title;}
         previewSection.querySelector('#preview-heading')?.focus({preventScroll:true});
         scrollToPreview();
       });
     });
     function closePreview() {
       previewSection.style.display='none';
-      previewSection.querySelector('iframe')?.removeAttribute('src');
+      previewSection.querySelector('#preview-frame')?.removeAttribute('src');
       previewTrigger?.setAttribute('aria-expanded','false');
       const previous=previewTrigger;
       previewTrigger=null;
       if (previous && !previous.closest('.project-card')?.hidden) previous.focus();
       else input?.focus();
     }
-    previewSection?.querySelector('.preview-actions button')?.addEventListener('click',closePreview);
+    previewSection?.querySelector('#preview-close')?.addEventListener('click',closePreview);
     previewSection?.addEventListener('keydown',e=>{
       if(e.key==='Escape'){e.preventDefault();closePreview();}
     });
