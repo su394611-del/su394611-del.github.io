@@ -62,7 +62,7 @@ medsparse-playground</code></pre>
       </div>
       <label class="field" for="prompt" id="prompt-label">Prompt</label>
       <textarea id="prompt" maxlength="2000" rows="3"></textarea>
-      <div aria-label="Example prompts" class="examples" id="examples"></div>
+      <div aria-label="Example prompts" class="examples" id="examples" role="group"></div>
       <details class="settings">
         <summary>Generation settings</summary>
         <div class="grid">
@@ -91,9 +91,9 @@ medsparse-playground</code></pre>
       <a class="model-card" href="https://huggingface.co/sudhanshu42844/codemind-1.5b-fp32" target="_blank" rel="noopener noreferrer">Model weights ↗</a>
     </div>
     <div class="cm-demo" id="cm-demo" data-api="">
-      <p class="notice cm-notice" role="note"><strong>Live demo on a server.</strong> CodeMind has 1.54B parameters (7.1 GB), too large for a browser tab, so the live demo runs it on a server. The code you enter here is sent to that server; downloaded, the model runs fully offline.</p>
+      <p class="notice cm-notice" role="note"><strong>Live demo on a server.</strong> CodeMind has 1.54B parameters (7.1 GB), too large for a browser tab, so the live demo runs it on a server. The code you enter here is sent to that server; once downloaded, the model runs fully offline.</p>
       <div class="loader"><span aria-live="polite" class="status" id="cm-status" role="status">The demo connects when you scroll here.</span></div>
-      <div aria-label="Example code" class="examples" id="cm-examples"></div>
+      <div aria-label="Example code" class="examples" id="cm-examples" role="group"></div>
       <label class="field" for="cm-prefix">Code before the cursor</label>
       <textarea class="cm-code" id="cm-prefix" maxlength="6000" rows="6" spellcheck="false"></textarea>
       <label class="field cm-gap" for="cm-suffix">Code after the cursor</label>
@@ -111,7 +111,7 @@ medsparse-playground</code></pre>
     </div>
     <p><a class="btn" href="https://colab.research.google.com/github/su394611-del/su394611-del.github.io/blob/main/playground/codemind-completion.ipynb" target="_blank" rel="noopener noreferrer">Run CodeMind in Colab ↗</a></p>
     <details class="settings"><summary>Preview results and usage</summary>
-      <iframe title="CodeMind results and usage on Hugging Face" loading="lazy" width="100%" height="500" src="https://sudhanshu42844-codemind.static.hf.space/index.html"></iframe>
+      <iframe title="CodeMind results and usage on Hugging Face" loading="lazy" style="width:100%" height="500" src="https://sudhanshu42844-codemind.static.hf.space/index.html"></iframe>
       <a href="https://huggingface.co/spaces/sudhanshu42844/codemind" target="_blank" rel="noopener noreferrer">Open the full Space ↗</a>
     </details>
   </section>

@@ -92,3 +92,9 @@
 /* GitHub buttons (2026-12-02) */
 .cm-top-actions { margin: -8px 0 28px; }
 .btn svg { flex: none; }
+
+/* CodeMind V2 roadmap callout (used on /Code-Mind/). */
+.cm-roadmap { margin: 2rem 0 2.5rem; padding: 20px 22px; border: 1px solid #2d4663; border-left: 3px solid var(--ailab-cyan, #7be2f0); border-radius: 16px; background: linear-gradient(130deg, #14283f, #0c1b30); }
+.cm-roadmap .cm-roadmap-kicker { margin: 0 0 6px; font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; color: #87e4c7; }
+.cm-roadmap h2 { margin: 0 0 8px; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.25; letter-spacing: -.02em; }
+.cm-roadmap p:last-child { margin: 0; color: var(--muted, #aabed5); line-height: 1.65; }

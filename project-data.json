@@ -12,7 +12,7 @@
     "title": "Multi-Tenant Retrieval & RAG Service",
     "url": "https://su394611-del.github.io/RAG-service/",
     "category": "retrieval",
-    "description": "Qdrant, FastAPI, tenant-scoped retrieval and semantic caching; retrieval responses rather than unverified generated answers.",
+    "description": "Qdrant, FastAPI, tenant-scoped retrieval and semantic caching; returns retrieved passages rather than unverified generated answers.",
     "keywords": "Python Qdrant FastAPI"
   },
   {
@@ -84,7 +84,7 @@
     "title": "Tiny GPT-Style Language Model from Scratch",
     "url": "https://huggingface.co/sudhanshu42844/my-tiny-llm",
     "category": "training",
-    "description": "1.06M-parameter decoder-only GPT-style model from scratch trained from random weights on a TinyStories subset, with a custom BPE tokenizer, CUDA training and Hugging Face-compatible checkpoint export.",
+    "description": "1.06M-parameter decoder-only GPT-style model trained from random weights on a TinyStories subset, with a custom BPE tokenizer, CUDA training and Hugging Face-compatible checkpoint export.",
     "keywords": "PyTorch GPT-style Hugging Face"
   }
 ]

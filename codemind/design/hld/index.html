@@ -113,7 +113,7 @@
       <tr><td>1.5B base model</td><td>Large enough for useful code, small enough for a laptop GPU with low latency.</td></tr>
       <tr><td>Hybrid attention</td><td>A 96-token sliding window in three of every four layers keeps long files fast; full attention every fourth layer keeps global context.</td></tr>
       <tr><td>Sparse adapter experts</td><td>Top-2 of 4 low-rank adapters in the final two layers add capacity at little inference cost.</td></tr>
-      <tr><td>Unit tests as the reward</td><td>Pass or fail is objective and cheap to compute; no learned reward model or human labelling is needed. DPO uses these test results as preference labels.</td></tr>
+      <tr><td>Unit tests as the reward</td><td>Pass or fail is objective and cheap to compute; no learned reward model or human labeling is needed. DPO uses these test results as preference labels.</td></tr>
       <tr><td>DPO rather than PPO</td><td>DPO learns directly from preference pairs, with no reward model or online rollouts, so it fits a single accelerator.</td></tr>
       <tr><td>32-bit DPO weights</td><td>DPO learning rates are tiny (5e-6); in 16-bit most updates would round away. The release is converted to 16-bit afterwards.</td></tr>
       <tr><td>Sampling on 8 chips</td><td>Sampling is the expensive step; one process per TPU chip divides it eight ways.</td></tr>
@@ -123,7 +123,7 @@
   <h2>6. Current status</h2>
   <ul class="dz-list">
     <li><strong>1 December 2026:</strong> supervised fine-tuning complete (validation perplexity 10.7).</li>
-    <li><strong>2 December 2026:</strong> Test-based DPO complete: 81% preference accuracy on held-out pairs (17 of 21).</li>
+    <li><strong>2 December 2026:</strong> test-based DPO complete: 81% preference accuracy on held-out pairs (17 of 21).</li>
     <li><strong>Next:</strong> a before-and-after pass@1 comparison of the SFT and DPO models.</li>
   </ul>
 </main>

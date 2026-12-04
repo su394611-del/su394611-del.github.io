@@ -110,7 +110,7 @@
       <tr><td>Policy</td><td>Dense transformer weights in float32. The SFT adapter experts were excluded from this stage.</td></tr>
       <tr><td>Reference</td><td>The SFT model, frozen, in bfloat16</td></tr>
       <tr><td>Objective</td><td>Sigmoid DPO loss, β = 0.1</td></tr>
-      <tr><td>Optimiser</td><td>Adafactor, learning rate 5e-6</td></tr>
+      <tr><td>Optimizer</td><td>Adafactor, learning rate 5e-6</td></tr>
       <tr><td>Batching</td><td>1 pair per micro-batch, 16 micro-batches per update</td></tr>
       <tr><td>Sequence length</td><td>768 tokens, every batch padded to exactly 768</td></tr>
       <tr><td>Data split</td><td>381 training pairs, 21 held out (5%), 1 epoch</td></tr>
@@ -124,7 +124,7 @@
     <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
     <tbody>
       <tr><td>Sampling stalled</td><td>Standard generation grows the attention mask every token, so XLA recompiled every step</td><td>Fixed-shape decoding (section 4.2)</td></tr>
-      <tr><td>Training hung at start</td><td>With all 8 chips visible, a synchronisation step waited for 8 processes that never existed</td><td>Pin training to one chip</td></tr>
+      <tr><td>Training hung at start</td><td>With all 8 chips visible, a synchronization step waited for 8 processes that never existed</td><td>Pin training to one chip</td></tr>
       <tr><td>Crash in the forward pass</td><td>The run’s gradient-checkpointing configuration failed on XLA</td><td>Checkpointing off on TPU</td></tr>
       <tr><td>Updates lost to rounding</td><td>The bf16 training flag switched the whole TPU to 16-bit, including the float32 policy</td><td>bf16 flag off on TPU</td></tr>
       <tr><td>Out of memory, 10-minute compiles</td><td>All 16 accumulated micro-batches were traced into one graph</td><td>Cut the graph after every micro-batch</td></tr>
@@ -136,7 +136,7 @@
     <thead><tr><th>Artifact</th><th>Content</th></tr></thead>
     <tbody>
       <tr><td>SFT checkpoint</td><td>bfloat16 weights, 2.9 GB</td></tr>
-      <tr><td>DPO checkpoint</td><td>float32 weights, 6.6 GB; converted to bfloat16 (about 3.5 GB) for release</td></tr>
+      <tr><td>DPO checkpoint</td><td>float32 weights, 7.1 GB; converted to bfloat16 (about 3.5 GB) for release</td></tr>
       <tr><td>Preference pairs</td><td>402 test-verified pairs as JSON Lines, per language and merged</td></tr>
       <tr><td>Run bundle</td><td>Code, configs, datasets and logs for reproducing the run</td></tr>
     </tbody>
