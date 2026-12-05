@@ -88,7 +88,7 @@ def render_dropdown(site, current):
         rest = rest[:1] + ["Research previews"] + rest[1:]
 
     col2 = "".join(group(g) for g in rest)
-    count = len(site["projects"])
+    count = site["directory_project_count"]
     return ('<details class="ailab-dd"><summary class="ailab-link">Projects' + CHEVRON + '</summary>'
             '<div class="ailab-dd-panel"><div class="ailab-dd-grid">'
             f'<div>{group(first)}</div><div>{col2}</div></div>'

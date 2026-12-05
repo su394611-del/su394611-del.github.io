@@ -18,6 +18,7 @@
 
   "groups": ["Model training", "Retrieval & RAG", "Agents & MCP", "Inference & scale"],
 
+  "directory_project_count": 14,
   "projects": [
     {"key": "medsparse", "name": "MedSparse Healthcare LLM", "blurb": "38.8M sparse MoE, trained from scratch", "group": "Model training",
      "href": "/MedSparse-Healthcare-LLM-From-Scratch/", "repo": "https://github.com/su394611-del/MedSparse-Healthcare-LLM-From-Scratch"},
