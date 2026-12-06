@@ -202,6 +202,7 @@ def render_footer(site, page):
         f'{"".join(cols)}</div>'
         f'<div class="ailab-wrap ailab-footer-bottom"><p>{esc(site["copyright"])}</p>'
         '<div class="ailab-footer-actions"><span class="ailab-privacy-slot" data-privacy-settings></span>'
+        '<a class="ailab-top-link" href="/feed.xml" type="application/rss+xml"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M3 10a11 11 0 0 1 11 11M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> RSS Feed</a>'
         f'<a class="ailab-top-link" href="#{esc(top_id)}">Back to top <span aria-hidden="true">↑</span></a></div></div>'
         '</footer>')
 
