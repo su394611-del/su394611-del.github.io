@@ -67,6 +67,7 @@ def render_head(site, page):
              f'<link rel="stylesheet" href="/assets/ailab-chrome.css?v={v}">',
              f'<script src="/assets/ailab-chrome.js?v={v}" defer></script>']
     parts.append('<script defer src="/assets/privacy.js?v=20261124-consent2"></script>')
+    parts.append('<link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml">')
     if page.get("embeddable"):
         parts.insert(0, '<script src="/assets/embed-mode.js"></script>')
     return "".join(parts)
