@@ -5,8 +5,15 @@
     <link>https://su394611-del.github.io/</link>
     <description>Research notes, model releases, and project updates from Sudhanshu Shukla’s AI Lab.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 18:36:23 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 19:00:00 GMT</lastBuildDate>
     <atom:link href="https://su394611-del.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>OncoTrace technical report: a sparse MoE language model built from scratch</title>
+      <link>https://su394611-del.github.io/oncotrace/report/</link>
+      <guid isPermaLink="true">https://su394611-del.github.io/oncotrace/report/</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 GMT</pubDate>
+      <description>Architecture, data, training, DPO alignment, held-out evaluation and cost reports for MedSparse OncoTrace, a 40.6M-parameter sparse Mixture-of-Experts model you can run in the browser.</description>
+    </item>
     <item>
       <title>CodeMind preference optimization results</title>
       <link>https://su394611-del.github.io/codemind/#rlhf</link>
