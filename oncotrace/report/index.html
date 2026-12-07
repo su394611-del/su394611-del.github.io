@@ -67,7 +67,7 @@
   <section class="abstract" aria-labelledby="abstract">
     <h2 id="abstract">Abstract</h2>
     <p>MedSparse OncoTrace is a 40.6M-parameter sparse Mixture-of-Experts (MoE) language model for questions about cancer vaccines and tumour immunology. Its starting point, the 38.8M-parameter MedSparse v1, was trained from random initialization and fine-tuned on MIRIAD 5.8M. We upcycle v1 to a wider MoE without changing its outputs: grouped-query attention, hybrid sliding-window and global attention with sinks, and 16 fine-grained experts plus a shared expert. We then continue pre-training on 2.1B tokens of PubMed abstracts weighted toward oncology, fine-tune on a 617k-row cancer-vaccine curriculum drawn from MIRIAD, and align with Direct Preference Optimization (DPO).</p>
-    <p>On questions from papers held out of every stage, PubMed pre-training lowered reference-answer perplexity from 11.53 to 9.10. The released DPO v2 checkpoint keeps that accuracy (token F1 0.353 vs 0.354) and repeats itself 14% less. A first DPO attempt failed because penalising the end-of-sequence token in rejected answers taught the model not to stop. At this size, exam-style benchmarks stay at chance. The whole pipeline ran on one NVIDIA L40S for about ₹2,100 of compute, and the model runs in a web browser.</p>
+    <p>On questions from papers held out of every stage, PubMed pre-training lowered reference-answer perplexity from 11.53 to 9.10. The released DPO v2 checkpoint keeps that accuracy (token F1 0.353 vs 0.354) and repeats itself 14% less. A first DPO attempt failed because penalising the end-of-sequence token in rejected answers taught the model not to stop. At this size, exam-style benchmarks stay at chance. The whole pipeline ran on one NVIDIA L40S for about $18 of compute, and the model runs in a web browser.</p>
   </section>
 
   <section aria-labelledby="key">
@@ -138,9 +138,9 @@
 
   <section aria-labelledby="cost">
     <h2 id="cost">6. Compute and cost report</h2>
-    <p>Everything ran on one AWS <code>g6e.xlarge</code> (NVIDIA L40S, 48 GB) On-Demand in us-east-1, at $1.861 per hour (about ₹212 with 18% GST).</p>
-    <div class="table-wrap"><table class=""><thead><tr><th scope="col">Job</th><th scope="col">Time</th><th scope="col">Approximate cost (with GST)</th></tr></thead><tbody><tr><td>PubMed tokenization (6.96B tokens)</td><td>About 1 h</td><td>Included below</td></tr><tr><td>PubMed pre-training (2.1B tokens)</td><td>7.1 h</td><td>₹1,700 (with tokenization)</td></tr><tr><td>Curriculum SFT (1 epoch, 605k examples)</td><td>About 36 min</td><td>₹130</td></tr><tr><td>DPO v2 (pairs, training and quality gate)</td><td>About 40 min</td><td>₹150</td></tr><tr><td>Benchmarks (6 checkpoints)</td><td>About 25 min</td><td>₹100</td></tr><tr><td><strong>Total GPU compute</strong></td><td><strong>About 10 h</strong></td><td><strong>About ₹2,100</strong></td></tr></tbody></table></div>
-    <p class="small">A 2 TB gp3 data volume adds about ₹15,400 a month while it exists, so it was deleted after the run. The superseded DPO v1 run is not included.</p>
+    <p>Everything ran on one AWS <code>g6e.xlarge</code> (NVIDIA L40S, 48 GB) On-Demand in us-east-1, at $1.861 per hour. Costs are On-Demand prices in US dollars, before taxes.</p>
+    <div class="table-wrap"><table class=""><thead><tr><th scope="col">Job</th><th scope="col">Time</th><th scope="col">Approximate cost (USD)</th></tr></thead><tbody><tr><td>PubMed tokenization (6.96B tokens)</td><td>About 1 h</td><td>Included below</td></tr><tr><td>PubMed pre-training (2.1B tokens)</td><td>7.1 h</td><td>$15.10 (with tokenization)</td></tr><tr><td>Curriculum SFT (1 epoch, 605k examples)</td><td>About 36 min</td><td>$1.10</td></tr><tr><td>DPO v2 (pairs, training and quality gate)</td><td>About 40 min</td><td>$1.20</td></tr><tr><td>Benchmarks (6 checkpoints)</td><td>About 25 min</td><td>$0.80</td></tr><tr><td><strong>Total GPU compute</strong></td><td><strong>About 10 h</strong></td><td><strong>About $18</strong></td></tr></tbody></table></div>
+    <p class="small">A 2 TB gp3 data volume adds about $160 a month while it exists, so it was deleted after the run. The superseded DPO v1 run is not included.</p>
   </section>
 
   <section aria-labelledby="limitations">
