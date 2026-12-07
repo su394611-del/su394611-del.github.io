@@ -85,8 +85,8 @@ def render_dropdown(site, current):
 
     previews = site.get("research_previews", [])
     if previews:
-        groups["Research previews"] = previews
-        rest = rest[:1] + ["Research previews"] + rest[1:]
+        groups["Research projects"] = previews
+        rest = rest[:1] + ["Research projects"] + rest[1:]
 
     col2 = "".join(group(g) for g in rest)
     count = site["directory_project_count"]
