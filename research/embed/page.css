@@ -26,3 +26,5 @@
   .btn-outline:hover{border-color:#74e3ea}
   a{color:#74e3ea} a:focus-visible{outline:3px solid #95eaff;outline-offset:2px;border-radius:6px}
   @media(max-width:720px){.report{grid-template-columns:minmax(0,1fr)}.thumb-wrap{max-width:220px}}
+
+  .report + .report{margin-top:30px;padding-top:28px;border-top:1px solid #274057}
