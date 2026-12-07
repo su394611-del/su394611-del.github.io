@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; worker-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#070e1c">
+<meta name="author" content="Sudhanshu Shukla">
+<meta name="description" content="Ask MedSparse OncoTrace, a 40.6M-parameter sparse Mixture-of-Experts model aligned with DPO, cancer-vaccine and tumour-immunology questions. It runs entirely in your browser.">
+<link rel="canonical" href="https://su394611-del.github.io/oncotrace/playground/">
+<link rel="preconnect" href="https://huggingface.co">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>OncoTrace Playground | Sudhanshu Shukla</title>
+<link rel="stylesheet" href="/playground/page.css">
+<link rel="stylesheet" href="/oncotrace/playground/page.css?v=20261207">
+</head>
+<body>
+<main class="page onco-play" id="top">
+  <nav class="home-nav standalone-only" aria-label="Back">
+    <a class="home-pill" href="/oncotrace/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>OncoTrace</a>
+  </nav>
+  <header class="standalone-only">
+    <p class="kicker">ONCOTRACE PLAYGROUND</p>
+    <h1>Ask MedSparse OncoTrace <span class="grad">in your browser.</span></h1>
+    <p class="lede">A 40.6M-parameter sparse Mixture-of-Experts model, pre-trained on PubMed and aligned with DPO, answers questions about cancer vaccines and tumour immunology. It runs locally in JavaScript, so your questions never leave this device.</p>
+  </header>
+
+  <p class="notice" role="note"><strong>Research demo. Not medical advice.</strong> This small model writes fluent answers that are often wrong, and it can state the opposite of what a paper found. Never use it for diagnosis, treatment or trial decisions. Check every claim against the published source.</p>
+
+  <div class="card">
+    <section class="panel" aria-labelledby="model-title">
+      <div class="model-head">
+        <div>
+          <h2 id="model-title">MedSparse OncoTrace · DPO v2</h2>
+          <p>4 layers, grouped-query attention with sliding-window and global layers, 16 routed experts plus a shared expert. On held-out MIRIAD questions it matches the PubMed pre-trained model's accuracy with 14% less repetition. The examples are real questions from papers held out of training: pick one to compare the model's answer with the published one.</p>
+        </div>
+        <a class="model-card" href="https://huggingface.co/sudhanshu42844/medsparse-oncotrace-dpo-v2" rel="noopener noreferrer" target="_blank">Model card ↗</a>
+      </div>
+      <div class="loader">
+        <button class="btn secondary" id="load-btn" type="button">Load model</button>
+        <div class="progress" hidden id="progress"><div id="progress-bar"></div></div>
+        <span aria-live="polite" class="status" id="load-status" role="status"></span>
+      </div>
+      <label class="field" for="prompt">Question</label>
+      <textarea id="prompt" maxlength="2000" rows="3"></textarea>
+      <div aria-label="Example questions from held-out papers" class="examples" id="examples" role="group"></div>
+      <details class="settings">
+        <summary>Generation settings</summary>
+        <div class="grid">
+          <div><div class="setting-label"><label for="max-new">Max new tokens</label><output id="max-new-out" for="max-new"></output></div><input id="max-new" max="300" min="20" step="10" type="range"></div>
+          <div><div class="setting-label"><label for="temperature">Temperature</label><output id="temperature-out" for="temperature"></output></div><input id="temperature" max="1.5" min="0" step="0.05" type="range"></div>
+          <div><div class="setting-label"><label for="top-k">Top-k</label><output id="top-k-out" for="top-k"></output></div><input id="top-k" max="100" min="1" step="1" type="range"></div>
+          <div><div class="setting-label"><label for="penalty">Repetition penalty</label><output id="penalty-out" for="penalty"></output></div><input id="penalty" max="2" min="1" step="0.05" type="range"></div>
+          <p class="hint">Temperature 0 always picks the most likely token (greedy), as in the evaluation. The repetition penalty makes already-generated tokens less likely; 1 turns it off.</p>
+        </div>
+      </details>
+      <div class="actions">
+        <button class="btn" disabled id="run" type="button">Ask</button>
+        <button class="btn secondary" hidden id="stop" type="button">Stop</button>
+        <span class="speed" id="speed" aria-live="polite"></span>
+      </div>
+      <div class="answers">
+        <div>
+          <p class="answer-label">Model answer</p>
+          <div aria-live="polite" class="output" id="output"></div>
+        </div>
+        <div class="reference" id="reference" hidden>
+          <p class="answer-label">Published reference answer <span>(MIRIAD, held-out paper)</span></p>
+          <div class="output reference-text" id="reference-text"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">Weights (162 MB) download once from Hugging Face and are then cached by your browser. Works best in a desktop browser.
+    <span class="standalone-only">· <a href="https://github.com/su394611-del/OncoTrace" rel="noopener noreferrer" target="_blank">OncoTrace code ↗</a> · <a href="https://github.com/su394611-del/OncoTrace/wiki" rel="noopener noreferrer" target="_blank">Design wiki ↗</a></span>
+    · Reference answers: <a href="https://huggingface.co/datasets/miriad/miriad-5.8M" rel="noopener noreferrer" target="_blank">MIRIAD</a> (ODC-By).</p>
+</main>
+<script src="app.js?v=20261207" defer></script>
+</body>
+</html>

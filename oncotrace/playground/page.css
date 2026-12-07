@@ -1,0 +1,9 @@
+/* OncoTrace playground: additions on top of /playground/page.css. */
+.onco-play .answers { display: grid; gap: 14px; margin-top: 14px; }
+.onco-play .answers:has(.reference:not([hidden])) { grid-template-columns: 1fr 1fr; }
+@media (max-width: 720px) { .onco-play .answers:has(.reference:not([hidden])) { grid-template-columns: 1fr; } }
+.onco-play .answer-label { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.onco-play .answer-label span { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--dim); }
+.onco-play .answers .output { margin-top: 0; min-height: 7.5rem; }
+.onco-play .reference-text { border-color: rgba(135, 228, 199, .35); background: rgba(135, 228, 199, .05); white-space: pre-wrap; }
+.onco-play .foot { margin-top: 16px; font-size: 13px; color: var(--dim); }
