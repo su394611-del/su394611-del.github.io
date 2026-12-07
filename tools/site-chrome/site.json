@@ -45,7 +45,7 @@
   ],
 
   "research_previews": [
-    {"key": "oncotrace", "name": "OncoTrace", "blurb": "Coming on 14 December 2026", "href": "/oncotrace/"},
+    {"key": "oncotrace", "name": "OncoTrace", "blurb": "Launched 7 December 2026", "href": "/oncotrace/"},
     {"key": "codemind", "name": "CodeMind", "blurb": "Coding model", "href": "/codemind/"}
   ],
 
