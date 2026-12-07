@@ -1,0 +1,111 @@
+:root {
+    --bg: #070e1c; --panel: #0e1e33; --panel-2: #132841; --edge: #29415d;
+    --text: #eef5ff; --muted: #aabed5; --dim: #829bb6;
+    --cyan: #7be2f0; --violet: #b3a9ff; --green: #87e4c7; --focus: #95eaff;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.65;
+    -webkit-font-smoothing: antialiased; padding: clamp(32px, 6vw, 72px) 20px;
+  }
+  .page { max-width: 900px; margin: 0 auto; }
+  a { color: var(--cyan); }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .back-link { display: inline-block; margin-bottom: 28px; font-size: 13px; color: var(--muted); text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  /* AI Lab home button: the same on every subproject page */
+  .home-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 28px}
+  .home-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 15px 8px 12px;border:1px solid #3c5975;border-radius:999px;background:#122338;color:#eef5ff;font:800 13px/1.2 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;text-decoration:none;transition:border-color .15s,background-color .15s}
+  .home-pill:hover{border-color:#7be2f0;background:#163049;color:#eef5ff}
+  .home-pill:focus-visible{outline:3px solid #95eaff;outline-offset:2px}
+  .home-pill svg{display:block;flex:none;width:16px;height:16px;max-width:none;color:#7be2f0}
+  .is-embedded .home-nav,.is-embedded .home-pill{display:none}
+  .home-nav .back-link{margin:0}
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 14px; }
+  .badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+           color: #06111f; background: linear-gradient(135deg, var(--cyan), var(--violet)); }
+  .tag { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  h1 { margin: 0 0 12px; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.18; letter-spacing: -.02em; }
+  .byline { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+  .byline strong { color: var(--text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 800; text-decoration: none; }
+  .btn-primary { color: #06111f; background: linear-gradient(110deg, var(--cyan), var(--violet)); }
+  .btn-outline { color: var(--text); border: 1px solid #3c5975; background: #122338; }
+  section { padding: 24px 0; border-top: 1px solid rgba(117, 167, 211, .17); }
+  h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: -.01em; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  p strong { color: var(--text); }
+  .abstract p { color: #c6d6e8; font-size: 16px; }
+  .note { padding: 14px 18px; border: 1px dashed #3e6585; border-radius: 14px; background: linear-gradient(130deg, #14283f, #0c1b30); }
+  .note p { margin: 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+  th { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); font-weight: 800; }
+  td { color: var(--muted); }
+  td:first-child { color: var(--text); }
+  .small { font-size: 13px; color: var(--dim); }
+  pre { margin: 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; background: var(--panel);
+        font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+  .copy { margin-top: 10px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #3c5975; background: #122338; color: var(--text); font-weight: 700; cursor: pointer; }
+  ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  li { margin: 0 0 6px; }
+  footer { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(117, 167, 211, .17); font-size: 13px; color: var(--dim); }
+
+
+  /* OncoTrace report additions */
+  h3 { margin: 18px 0 8px; font-size: 15px; }
+  code { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+  section ul + p, section .table-wrap + p, section figure + p, section figure + .table-wrap, section p + .table-wrap { margin-top: 14px; }
+  .toc { margin: 0 0 8px; padding: 16px 20px; border: 1px solid var(--edge); border-radius: 14px; background: var(--panel); }
+  .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; color: var(--muted); }
+  .toc li { margin: 0 0 4px; break-inside: avoid; }
+  section[aria-labelledby] { scroll-margin-top: 80px; }
+  figure { margin: 18px 0; padding: 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--panel); }
+  figcaption { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+  figcaption strong { color: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 4px; font-size: 12.5px; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+  .multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .chart { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .grid { stroke: #29415d; stroke-width: 1; opacity: .55; }
+  .chart .axis { stroke: #5a7896; stroke-width: 1; }
+  .chart .tick { fill: var(--dim); font-size: 11.5px; }
+  .chart .axlab { fill: var(--dim); font-size: 11.5px; font-weight: 700; }
+  .chart .ptitle { fill: var(--text); font-size: 12.5px; font-weight: 800; }
+  .chart .dlab { fill: var(--text); font-size: 12px; font-weight: 700; }
+  .chart .dlab.strong { font-weight: 800; }
+  .chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .hit { fill: transparent; }
+  .chart .hit:hover { fill: rgba(238, 245, 255, .18); }
+  .chart .marker { stroke: #829bb6; stroke-width: 1; stroke-dasharray: 3 3; }
+  .chart .mlab { fill: var(--dim); font-size: 11px; font-weight: 700; }
+  details.data { margin-top: 10px; font-size: 13px; }
+  details.data summary { cursor: pointer; color: var(--cyan); font-weight: 700; }
+  details.data table { margin-top: 8px; font-size: 12.5px; }
+  table.bench { font-size: 12.5px; }
+  table.bench th, table.bench td { padding: 7px 6px; white-space: nowrap; }
+  td strong { color: var(--text); }
+  @media (max-width: 600px) { .toc ol { columns: 1; } }
+
+  @media print {
+    :root { --text: #0b1726; --muted: #26384d; --dim: #4b5f75; --edge: #c5d1de; --panel: #ffffff; --cyan: #0b5f9e; }
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .ailab-header, .ailab-footer, .ailab-skip, .home-nav, .actions, .copy, details.data, .toc { display: none !important; }
+    section { padding: 14px 0; }
+    figure, tr, h2, h3 { break-inside: avoid-page; }
+    h2, h3 { break-after: avoid-page; }
+    .abstract p { color: var(--text); }
+    .multiples { grid-template-columns: 1fr 1fr; }
+    .table-wrap { overflow: visible; }
+    table.bench { font-size: 9.5px; }
+    table.bench th, table.bench td { white-space: normal; padding: 5px 3px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .badge { color: #fff; background: #0b5f9e; }
+    .chart .hit:hover { fill: transparent; }
+    a { color: var(--cyan); text-decoration: none; }
+  }

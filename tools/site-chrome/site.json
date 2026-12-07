@@ -51,7 +51,7 @@
 
   "header_links": [
     {"key": "research", "label": "Research", "href": "/research/"},
-    {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/", "mobile_note": "14 Dec 2026"},
+    {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/", "mobile_note": "Launched"},
     {"key": "codemind", "label": "CodeMind", "href": "/codemind/"},
     {"key": "playground", "label": "Playground", "href": "/playground/"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"}
