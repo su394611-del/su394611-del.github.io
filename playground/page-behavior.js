@@ -1,8 +1,16 @@
 (function () {
   'use strict';
   var MODELS = {
+    oncotrace: {
+      tab: 'OncoTrace', sub: '40.6M params · new', repo: 'sudhanshu42844/medsparse-oncotrace-dpo-v2', kind: 'medsparse-v2', mode: 'sft', size: '162 MB',
+      title: 'MedSparse OncoTrace · DPO v2',
+      desc: 'A 40.6M-parameter sparse Mixture-of-Experts model (16 routed experts plus a shared expert, sliding-window and global attention), pre-trained on PubMed, fine-tuned on MIRIAD and aligned with DPO for cancer-vaccine and tumour-immunology questions. On held-out MIRIAD questions it matches the PubMed model\'s accuracy with 14% less repetition, but its answers are often wrong. The examples are real questions from papers held out of training; the OncoTrace page shows the published answer next to the model\'s.',
+      label: 'Question', placeholder: "What role do dendritic cells (DCs) play in the immune response to tumors?",
+      examples: ["What role do dendritic cells (DCs) play in the immune response to tumors?", "How can radiation therapy act as an in vivo vaccination event and stimulate the immune system?", "How do anti-PD-1 and anti-CTLA-4 agents work in immunotherapy?", "What is the role of PD-L1 in lung adenocarcinoma with EGFR mutations?", "How does the combination treatment of DAC and Quis affect CD8-positive T cells in the 5T33MM model?"],
+      defaults: { maxNew: 160, temperature: 0, topK: 40, penalty: 1.2 }
+    },
     miriad: {
-      tab: 'MIRIAD SFT', sub: '38.8M params · new', repo: 'sudhanshu42844/medsparse-healthcare-miriad-sft', kind: 'mixtral', mode: 'sft', size: '155 MB',
+      tab: 'MIRIAD SFT', sub: 'MIRIAD 5.8M · 38.8M params', repo: 'sudhanshu42844/medsparse-healthcare-miriad-sft', kind: 'mixtral', mode: 'sft', size: '155 MB',
       title: 'MedSparse Healthcare LLM · MIRIAD SFT',
       desc: 'The medical SFT model after full-parameter fine-tuning on MIRIAD, 5.8M Q&A pairs drawn from medical research papers. It answers on topic and fluently, but in a 15-question held-out test only about 3 answers were correct or mostly correct and 7 were wrong, so check everything. The five example questions are real MIRIAD questions from papers held out of training.',
       label: 'Question', placeholder: 'What are the risk factors associated with coronary heart disease (CHD)?',
@@ -34,7 +42,7 @@
       defaults: { maxNew: 60, temperature: 0.8, topK: 40, penalty: 1.2 }, maxNewLimit: 100
     }
   };
-  var ORDER = ['miriad', 'sft', 'pretrained', 'tiny'];
+  var ORDER = ['oncotrace', 'miriad', 'sft', 'pretrained', 'tiny'];
   var $ = function (id) { return document.getElementById(id); };
   var state = {};
   ORDER.forEach(function (k) { state[k] = { status: 'idle', prompt: '', settings: Object.assign({}, MODELS[k].defaults), output: null }; });
@@ -44,7 +52,7 @@
   var worker = null;
   function getWorker() {
     if (worker) return worker;
-    var instance = new Worker('worker-src.js');
+    var instance = new Worker('worker-src.js?v=20261208-onco1');
     worker = instance;
     instance.onmessage = function (e) { if (worker === instance) onWorkerMessage(e); };
     instance.onerror = function (e) { if (worker === instance) recoverWorker(e.message); };
@@ -252,7 +260,7 @@
   $('stop').addEventListener('click', function () { if (worker) sendToWorker({ type: 'stop' }); });
   $('prompt').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !$('run').disabled) run(); });
 
-  var initial = 'miriad';
+  var initial = 'oncotrace';
   try { var q = new URLSearchParams(location.search).get('model'); if (Object.hasOwn(MODELS, q)) initial = q; } catch (e) {}
   select(initial);
 

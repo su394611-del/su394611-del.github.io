@@ -1,3 +1,6 @@
+// The OncoTrace engine adds MedSparse v2 (sliding-window attention with sinks, shared expert); the other models keep engine-src.js.
+importScripts('/oncotrace/playground/engine.js');
+const E2 = self.PlaygroundEngine;
 importScripts('engine-src.js');
 
 /* Playground worker: downloads models from Hugging Face, caches them, and generates text. */
@@ -57,9 +60,9 @@ async function fetchCached(url, onProgress, cacheable) {
 
 async function load({ key, repo, kind }) {
   if (models.has(key)) { const m = models.get(key); post({ type: 'ready', key, ctx: m.model.maxLen, cached: true }); return; }
-  if (kind === 'mixtral') {
-    // Keep at most one 155 MB Mixtral model in memory.
-    for (const [k, m] of models) if (m.kind === 'mixtral') { models.delete(k); post({ type: 'unloaded', key: k }); }
+  if (kind !== 'gpt2') {
+    // Keep at most one 155-162 MB MedSparse model in memory.
+    for (const [k, m] of models) if (m.kind !== 'gpt2') { models.delete(k); post({ type: 'unloaded', key: k }); }
   }
   const rev = await resolveRevision(repo);
   const cacheable = rev !== 'main';
@@ -77,7 +80,8 @@ async function load({ key, repo, kind }) {
   }, cacheable);
   post({ type: 'progress', key, got: weights.byteLength, total: weights.byteLength, cached: fromCache, preparing: true });
   const tensors = E.parseSafetensors(weights);
-  const model = kind === 'mixtral' ? new E.MixtralModel(cfg, tensors) : new E.GPT2Model(cfg, tensors);
+  const model = kind === 'medsparse-v2' ? new E2.MixtralModel(cfg, tensors)
+    : kind === 'mixtral' ? new E.MixtralModel(cfg, tensors) : new E.GPT2Model(cfg, tensors);
   if (tok.size !== model.V) throw new Error(`Tokenizer has ${tok.size} tokens but the model expects ${model.V}`);
   models.set(key, { kind, model, tok, cfg, rev });
   post({ type: 'ready', key, ctx: model.maxLen, cached: fromCache, rev });
@@ -97,7 +101,7 @@ async function generate(msg) {
   const { model, tok, kind } = entry;
   let text = String(msg.text || '').replace(/\t/g, ' ');
   if (msg.mode === 'sft') text = `### System:\n${SFT_SYSTEM}\n\n### User:\n${text}\n\n### Assistant:\n`;
-  const bos = kind === 'mixtral' ? tok.tokenToId('<bos>') : null;  // same as the published load_model.py
+  const bos = kind !== 'gpt2' ? tok.tokenToId('<bos>') : null;  // same as the published load_model.py
   let ids = (bos != null ? [bos] : []).concat(tok.encode(text));
   if (!ids.length) { post({ type: 'error', reqId: msg.reqId, message: 'Type something first.' }); return; }
   const maxNew = Math.max(1, Math.min(msg.maxNew | 0, model.maxLen - 1));
