@@ -18,6 +18,38 @@
 </head>
 <body>
 <main>
+  <article class="report" aria-labelledby="r0-title">
+    <div class="thumb-wrap">
+      <a class="thumb" href="/oncotrace/report/oncotrace-technical-report.pdf" target="_top" aria-label="Open the PDF of the MedSparse OncoTrace technical report">
+        <img src="/oncotrace/report/page-1.jpg" width="560" height="792" alt="First page of the MedSparse OncoTrace technical report" loading="lazy"/>
+      </a>
+      <p class="thumb-cap">PDF · 9 pages</p>
+    </div>
+    <div>
+      <p class="kicker">Technical report · Version 1.0 · 8 December 2026 · New</p>
+      <h1 id="r0-title">MedSparse OncoTrace: A 40.6M-Parameter Sparse Mixture-of-Experts Language Model for Cancer-Vaccine Literature, Built from Scratch</h1>
+      <p class="byline"><b>Sudhanshu Shukla</b> · Independent researcher, Bengaluru, India</p>
+      <p class="summary">MedSparse v1 is upcycled, without changing its outputs, to a 40.6M-parameter sparse Mixture-of-Experts model with hybrid sliding-window attention, 16 fine-grained experts and a shared expert. It is then pre-trained on 2.1B tokens of PubMed, fine-tuned on a cancer-vaccine curriculum from MIRIAD and aligned with DPO. The report covers architecture, data, training, alignment, held-out evaluation of six checkpoints and the full compute cost, about $18 on one NVIDIA L40S.</p>
+      <h2>Key results (held-out MIRIAD)</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>v1 MIRIAD SFT</th><th>PubMed pre-trained</th><th>DPO v2 (released)</th></tr></thead>
+        <tbody>
+          <tr><td>Reference-answer perplexity</td><td>11.53</td><td><b>9.10</b></td><td>9.28</td></tr>
+          <tr><td>Token F1 vs published answer</td><td>0.350</td><td>0.354</td><td>0.353</td></tr>
+          <tr><td>Repeated 4-grams</td><td>0.132</td><td>0.226</td><td>0.194 <span class="good">−14%</span></td></tr>
+          <tr><td>MedMCQA accuracy <span data-presentation="color-87a3c1">(chance 25%)</span></td><td>27.6%</td><td>28.0%</td><td>28.1%</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Lesson:</b> the first DPO run taught the model not to stop, because rejected answers that were cut off still had their end token penalised. DPO v2 never scores that token and keeps the PubMed model's accuracy with less repetition.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/oncotrace/report/" target="_top">Read the report</a>
+        <a class="btn btn-outline" href="/oncotrace/report/oncotrace-technical-report.pdf" target="_top">Download PDF</a>
+        <a class="btn btn-outline" href="/oncotrace/report/#reproduce" target="_top">Cite</a>
+        <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.24949583" target="_blank" rel="noopener noreferrer">DOI · 10.5281/zenodo.24949583 ↗</a>
+        <a class="btn btn-outline" href="/oncotrace/#playground" target="_top">Try the model</a>
+      </div>
+    </div>
+  </article>
   <article class="report" aria-labelledby="r1-title">
     <div class="thumb-wrap">
       <a class="thumb" href="/research/medsparse-healthcare-2026/medsparse-healthcare-technical-report.pdf" target="_top" aria-label="Open the PDF of the MedSparse Healthcare technical report">
