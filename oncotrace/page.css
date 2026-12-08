@@ -67,3 +67,10 @@
 .onco-report-card span{color:#aabed5;font-size:.9rem;line-height:1.5}
 .onco-report-card em{margin-top:auto;padding-top:.3rem;color:#93ebf0;font-style:normal;font-weight:700;font-size:.88rem}
 .onco-report-grid li:first-child .onco-report-card{border-color:#5a86a8;background:linear-gradient(130deg,#14283f,#0c1b30)}
+
+/* Design preview on the shared site chrome (2026-12-08). */
+.onco-preview-back{display:inline-flex;align-items:center;min-height:36px;margin-bottom:.4rem;font-size:.9rem;font-weight:650;text-decoration:none}
+.onco-preview-jump a{display:inline-flex;align-items:center;min-height:32px}
+.onco-preview-note{margin:1.5rem 0 0;padding:1rem 1.1rem;border:1px solid #34516c;border-radius:.6rem;background:#0d1a2d;color:#c9d9ea}
+html.is-embedded .onco-preview-back{display:none}
+@media (max-width:900px){.onco-preview-jump a,.onco-preview-back{min-height:44px}}

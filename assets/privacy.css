@@ -35,3 +35,23 @@ button:disabled{opacity:.6;cursor:default}
 :host([data-privacy-settings]) .settings{display:inline-flex;align-items:center;margin:0;min-height:36px;padding:6px 14px;font:700 12px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;color:#a5c2d8;background:transparent;border-color:#2c4663}
 :host([data-privacy-settings]) .settings:hover{color:#fff;border-color:#7be2f0}
 @media (max-width:900px){:host([data-privacy-settings]) .settings{min-height:44px}}
+
+/* Bottom bar (2026-12-08): the floating card covered page content and main buttons on first load.
+ * The notice is now a slim full-width bar, and privacy.js adds a matching spacer at the end of the
+ * page so nothing stays hidden behind it. */
+.card:not(.inline){left:0;right:0;bottom:0;width:auto;max-height:none;overflow:visible;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;
+  padding:10px max(20px,calc((100vw - 1200px) / 2)) calc(10px + env(safe-area-inset-bottom));
+  border-width:1px 0 0;border-radius:0;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.card:not(.inline) .head{margin:0;flex:none}
+.card:not(.inline) p{margin:0;flex:1 1 260px}
+.card:not(.inline) .row{flex:none}
+.card:not(.inline) .note{flex-basis:100%;margin:0}
+@media (max-width:520px){
+  .card:not(.inline){left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:4px 12px}
+  .card:not(.inline) .head{flex-basis:100%}
+  .card:not(.inline) p{flex-basis:100%;font-size:13px;line-height:1.45}
+  .card:not(.inline) .row{flex-basis:100%;gap:6px}
+  .card:not(.inline) .row button{flex:1 1 0;padding:7px 10px}
+  .card:not(.inline) .row a{flex:1 1 auto;justify-content:center}
+}
