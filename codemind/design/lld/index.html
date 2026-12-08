@@ -27,7 +27,7 @@
       <tr><td>Base</td><td>Qwen2.5-Coder-1.5B Base, all 1.54B parameters trained</td></tr>
       <tr><td>Decoder</td><td>28 layers, hidden size 1,536</td></tr>
       <tr><td>Attention</td><td>96-token sliding window in three of every four layers; full causal attention in every fourth</td></tr>
-      <tr><td>Experts</td><td>Final two decoder layers: each token routed to the top 2 of 4 low-rank adapters</td></tr>
+      <tr><td>Experts</td><td>SFT model, final two decoder layers: each token routed to the top 2 of 4 low-rank adapters (not in the DPO model)</td></tr>
       <tr><td>Tokenizer</td><td>Qwen2.5 tokenizer with its native fill-in-the-middle tokens</td></tr>
       <tr><td>Precision</td><td>SFT and release in bfloat16; DPO updates the dense weights in float32</td></tr>
     </tbody>
@@ -136,7 +136,7 @@
     <thead><tr><th>Artifact</th><th>Content</th></tr></thead>
     <tbody>
       <tr><td>SFT checkpoint</td><td>bfloat16 weights, 2.9 GB</td></tr>
-      <tr><td>DPO checkpoint</td><td>float32 weights, 7.1 GB; converted to bfloat16 (about 3.5 GB) for release</td></tr>
+      <tr><td>DPO checkpoint</td><td>float32 weights, 7.1 GB, published as codemind-1.5b-fp32; the editor loads them in 16-bit (about 3.5 GB of GPU memory)</td></tr>
       <tr><td>Preference pairs</td><td>402 test-verified pairs as JSON Lines, per language and merged</td></tr>
       <tr><td>Run bundle</td><td>Code, configs, datasets and logs for reproducing the run</td></tr>
     </tbody>
@@ -145,6 +145,8 @@
   <h2>7. Open items</h2>
   <ul class="dz-list">
     <li><strong>pass@1 comparison:</strong> preference accuracy measures ranking, not generation; a before-and-after pass@1 run of the SFT and DPO models is next.</li>
+    <li><strong>Benchmark overlap:</strong> the preference pairs come from HumanEval+ and MultiPL-E HumanEval/MBPP, so the DPO model’s scores on those benchmarks are not held-out. The pass@1 comparison needs problems not used to build pairs.</li>
+    <li><strong>Baseline:</strong> the base model’s fill-in-the-middle loss on the same validation split has not been measured, so the SFT gain over Qwen2.5-Coder-1.5B Base is not yet known.</li>
     <li><strong>Adapter experts in DPO:</strong> this DPO run updated the dense transformer weights; the SFT adapter experts were not part of DPO training.</li>
     <li><strong>More Python problems:</strong> MBPP-style Python problems need function signatures before they can join the test-based pipeline.</li>
     <li><strong>Java yield:</strong> Java produced 68 pairs from 500 problems (13.6%). Compilation errors are a candidate for investigation.</li>

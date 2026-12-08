@@ -41,7 +41,7 @@
     <li><strong>Private by design</strong><span>Works fully offline. Nothing is uploaded and no account is needed.</span></li>
     <li><strong>Built for the cursor</strong><span>The model uses both the prefix and the suffix to predict the missing code.</span></li>
     <li><strong>Trained at scale</strong><span>Full fine-tuning of all 1.54 billion parameters on 2,000,000 fill-in-the-middle examples.</span></li>
-    <li><strong>Efficient architecture</strong><span>The model combines local and full attention with sparse adapter experts in its final two layers.</span></li>
+    <li><strong>Hybrid architecture</strong><span>Local attention in three of every four layers and full attention in the rest; the SFT model adds sparse adapter experts in its last two layers. Speed and memory gains have not been measured yet.</span></li>
   </ul>
   <div class="panel">
     <span aria-hidden="true" class="dot"></span>
@@ -51,7 +51,7 @@
     <div class="me-head"><div><p class="me-kicker">Model evaluation · 2026-12-01</p><h2 id="cm-results">Training results</h2></div><p>Measured during full fine-tuning on a held-out validation split of the fill-in-the-middle data, over the missing-span tokens only. Lower perplexity is better. The code-generation scores below cover a local sample of 18 tasks.</p></div>
     <div class="me-cards">
       <article class="me-model"><div class="me-model-top"><span>CodeMind</span><span>1.54B · MoE</span></div><h3>Fill-in-the-middle validation</h3><p class="me-size">Held-out validation split, missing-span tokens</p><p class="me-big"><b>10.7</b><span>perplexity</span></p>
-      <ul><li>Perplexity at step 2,000<strong>13.1</strong></li><li>Decrease by final step<strong>18%</strong></li><li>Validation loss<strong>2.571 → 2.370</strong></li><li>Final step<strong>31,250</strong></li></ul></article>
+      <ul><li>Perplexity at step 2,000<strong>13.1</strong></li><li>Drop, step 2,000 → final<strong>18%</strong></li><li>Validation loss<strong>2.571 → 2.370</strong></li><li>Final step<strong>31,250</strong></li><li>Base model, same split<strong>Not measured</strong></li></ul></article>
       <article class="me-model"><div class="me-model-top"><span>Training run</span><span>31,250 steps</span></div><h3>Full fine-tuning</h3><p class="me-size">Fill-in-the-middle examples, 512-token context</p><p class="me-big"><b>2M</b><span>examples</span></p>
       <ul><li>Examples per step<strong>64</strong></li><li>Throughput<strong>~122 examples/s</strong></li><li>Training time<strong>≈4.6 hours</strong></li></ul></article>
       <article class="me-model"><div class="me-model-top"><span>CodeMind</span><span>Local GPU evaluation</span></div><h3>Python code generation</h3><p class="me-size">10 HumanEval tasks and 8 MBPP tasks</p><p class="me-big"><b>18</b><span>tasks tested</span></p>
@@ -138,15 +138,15 @@
         <li><strong>6 · CodeMind + DPO</strong><span>81% preference accuracy on held-out pairs.</span></li>
       </ol>
     </div>
-    <p class="cm-note">Preference accuracy shows how often the model ranks the passing completion above the failing one on pairs it never trained on. It is not a pass@1 score: a before-and-after pass@1 comparison of the SFT and DPO models is next. Problems: HumanEval+ (EvalPlus) for Python and MultiPL-E (HumanEval and MBPP translations, MIT license) for Java, JavaScript and TypeScript.</p>
+    <p class="cm-note">Preference accuracy shows how often the model ranks the passing completion above the failing one on pairs it never trained on. It is not a pass@1 score. Problems: HumanEval+ (EvalPlus) for Python and MultiPL-E (HumanEval and MBPP translations, MIT license) for Java, JavaScript and TypeScript. Because the pairs come from these benchmarks, the DPO model’s scores on them are not a held-out test, so the next step, a before-and-after pass@1 comparison of the SFT and DPO models, needs coding problems that were not used to build pairs.</p>
   </section>
   <section class="cm-section">
     <h2>Architecture</h2>
     <p>CodeMind extends Qwen2.5-Coder-1.5B Base with hybrid attention and sparse adapter experts.</p>
     <ol class="cm-flow">
       <li><strong>Base model</strong><span>Qwen2.5-Coder-1.5B Base, with all 1.54 billion parameters fine-tuned.</span></li>
-      <li><strong>Hybrid self-attention</strong><span>A 96-token sliding window in three of every four layers covers nearby code; full causal attention in every fourth layer draws on the whole input.</span></li>
-      <li><strong>Sparse mixture of experts</strong><span>In the final two decoder layers, each token is routed to the top 2 of 4 low-rank adapters.</span></li>
+      <li><strong>Hybrid self-attention</strong><span>A 96-token sliding window in three of every four layers covers nearby code; full causal attention in every fourth layer draws on the whole input. Its effect on accuracy and speed has not been measured separately.</span></li>
+      <li><strong>Sparse mixture of experts</strong><span>In the SFT model’s final two decoder layers, each token is routed to the top 2 of 4 low-rank adapters. DPO updated only the dense weights, so the published DPO model has no adapter experts.</span></li>
     </ol>
   </section>
   <section class="cm-section">
@@ -164,8 +164,9 @@
     <ol class="cm-flow">
       <li><strong>Standard benchmarks</strong><span>HumanEval/HumanEval+ and MBPP/MBPP+ (write a function), plus HumanEval single-line fill-in-the-middle in Python, Java and JavaScript.</span></li>
       <li><strong>Same settings</strong><span>Greedy decoding, one sample per task, the same prompts and stop words as Qwen's own evaluation.</span></li>
-      <li><strong>Checked scoring</strong><span>The reported baseline scores for the original model are 43.9% on HumanEval and 36.6% on HumanEval+.</span></li>
+      <li><strong>Checked scoring</strong><span>Qwen reports 43.9% on HumanEval and 36.6% on HumanEval+ for the original model on the full suites. CodeMind’s 10-task sample can’t be compared with those figures; the full-suite run scores both models with the same harness.</span></li>
     </ol>
+    <p class="cm-note"><strong>Benchmark overlap.</strong> The DPO preference pairs come from HumanEval+ and from MultiPL-E translations of HumanEval and MBPP, so the DPO model’s scores on those benchmarks are not a held-out test. Comparing the SFT and DPO models fairly needs coding problems that were not used to build pairs.</p>
   </section>
   <section aria-labelledby="cm-design" class="model-eval cm-docs" id="design">
     <div class="me-head"><div><p class="me-kicker">Design documents · v1.0</p><h2 id="cm-design">High- and low-level design</h2></div><p>The system design behind CodeMind, from training in the cloud to offline completion on a laptop.</p></div>

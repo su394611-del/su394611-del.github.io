@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070e1c">
 <meta name="author" content="Sudhanshu Shukla">
-<meta name="description" content="OncoTrace is an AI Lab project for source-traced summaries of published evidence on cancer vaccines and emerging therapies. Launched on 7 December 2026.">
+<meta name="description" content="OncoTrace is an AI Lab research project on cancer-vaccine evidence. Its first release, launched on 7 December 2026, is MedSparse OncoTrace, a 40.6M-parameter model that runs in your browser. Source-traced summaries are in development.">
 <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; frame-src 'self'; form-action 'none'">
 <link rel="canonical" href="https://su394611-del.github.io/oncotrace/">
 <meta property="og:title" content="OncoTrace | Launched on 7 December 2026">
-<meta property="og:description" content="Source-traced summaries of published cancer-vaccine and emerging-therapy research.">
+<meta property="og:description" content="A cancer-vaccine research model that runs in your browser, with source-traced evidence summaries in development.">
 <meta property="og:url" content="https://su394611-del.github.io/oncotrace/">
 <meta property="og:type" content="website">
 <meta content="https://su394611-del.github.io/assets/social-preview.png" property="og:image"/>
@@ -18,7 +18,7 @@
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="OncoTrace | Launched on 7 December 2026" name="twitter:title"/>
-<meta content="Source-traced summaries of published cancer-vaccine and emerging-therapy research." name="twitter:description"/>
+<meta content="A cancer-vaccine research model that runs in your browser, with source-traced evidence summaries in development." name="twitter:description"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
 <title>OncoTrace | Launched on 7 December 2026</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Sudhanshu Shukla's AI Lab — AI and Generative AI engineering and research">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OncoTrace | Launched on 7 December 2026">
-<meta name="twitter:description" content="OncoTrace is an AI Lab project for source-traced summaries of published evidence on cancer vaccines and emerging therapies. Launched on 7 December 2026.">
+<meta name="twitter:description" content="OncoTrace is an AI Lab research project on cancer-vaccine evidence. Its first release, launched on 7 December 2026, is MedSparse OncoTrace, a 40.6M-parameter model that runs in your browser. Source-traced summaries are in development.">
 <meta name="twitter:image" content="https://su394611-del.github.io/assets/social-preview.png">
 <meta name="twitter:image:alt" content="Sudhanshu Shukla's AI Lab — AI and Generative AI engineering and research">
 </head>
@@ -39,13 +39,13 @@
   <div class="meta"><span class="badge">Pre-training + SFT + DPO complete</span><span class="tag">Biomedical language model</span></div>
   <h1>OncoTrace</h1>
   <p>Launched on <time datetime="2026-12-07">7 December 2026</time>, together with its model, MedSparse OncoTrace (DPO v2). <a href="#results">See the evaluation</a>, <a href="#playground">try the model</a> or read the <a href="#reports">reports</a>.</p>
-  <p class="watch">Cancer-vaccine evidence, traced</p>
-  <p class="lede">OncoTrace is a research project from this independent AI lab for reviewing published evidence on cancer vaccines and emerging therapies. Its model, MedSparse OncoTrace, is a 40.6M-parameter sparse Mixture-of-Experts language model built from scratch and trained on PubMed and MIRIAD. It runs entirely in your browser.</p>
+  <p class="watch">Toward cancer-vaccine evidence you can trace</p>
+  <p class="lede">OncoTrace is a research project from this independent AI lab for reviewing published evidence on cancer vaccines and emerging therapies. Its model, MedSparse OncoTrace, is a 40.6M-parameter sparse Mixture-of-Experts language model built from scratch and trained on PubMed and MIRIAD. It runs entirely in your browser. For now the model answers without citations: retrieval and claim checking, the parts that trace each claim to its source, are in development (see the <a href="#preview">design preview</a>).</p>
   <div class="actions oc-top-actions"><a class="btn btn-primary" href="https://github.com/su394611-del/OncoTrace" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9C5.86.9.9 5.88.9 12.03c0 4.92 3.19 9.1 7.62 10.57.56.1.76-.24.76-.54v-2.11c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.72-1.52-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.44-2.19 1.15-2.96-.12-.28-.5-1.4.11-2.91 0 0 .94-.3 3.06 1.13a10.67 10.67 0 0 1 5.58 0c2.12-1.44 3.05-1.13 3.05-1.13.61 1.51.23 2.63.11 2.91.72.77 1.15 1.75 1.15 2.97 0 4.26-2.6 5.21-5.08 5.49.4.35.75 1.04.75 2.1v3.12c0 .3.2.65.77.54 4.42-1.48 7.6-5.65 7.6-10.56C23.1 5.88 18.14.9 12 .9Z"/></svg>View the code on GitHub ↗</a><a class="btn btn-outline" href="/oncotrace/report/">Technical report</a><a class="btn btn-outline" href="https://huggingface.co/sudhanshu42844/medsparse-oncotrace-dpo-v2" rel="noopener noreferrer" target="_blank">Model card ↗</a></div>
   <ul class="oc-features">
     <li><strong>Built from scratch</strong><span>No pretrained weights from another model: a 40.6M-parameter sparse MoE grown from a model trained from random initialization.</span></li>
     <li><strong>Runs in your browser</strong><span>A one-time 162 MB download, then answers are generated locally. Your questions never leave the device.</span></li>
-    <li><strong>Trained on the literature</strong><span>2.1B tokens of PubMed abstracts weighted toward oncology, then 617k cancer-vaccine Q&amp;A pairs from MIRIAD.</span></li>
+    <li><strong>Trained on the literature</strong><span>1.87B tokens of PubMed abstracts weighted toward oncology, mixed with 0.23B tokens of MIRIAD Q&amp;A replay, then 617k cancer-vaccine Q&amp;A pairs from MIRIAD.</span></li>
     <li><strong>Efficient architecture</strong><span>Hybrid sliding-window and global attention with sinks, and 16 fine-grained experts plus a shared expert, 33.5M active per token.</span></li>
   </ul>
   <div class="panel">
@@ -56,7 +56,7 @@
   <section aria-labelledby="oc-results" class="model-eval oc-eval" id="results">
     <div class="me-head"><div><p class="me-kicker">Model evaluation · 2026-12-07</p><h2 id="oc-results">Training results</h2></div><p>Measured on papers held out of every training stage. Lower perplexity and cross-entropy are better. Answers are generated greedily for 200 held-out MIRIAD questions.</p></div>
     <div class="me-cards">
-      <article class="me-model"><div class="me-model-top"><span>PubMed pre-training</span><span>2.1B tokens</span></div><h3>Held-out oncology abstracts</h3><p class="me-size">Cross-entropy on PubMed papers never trained on</p><p class="me-big"><b>2.66</b><span>nats / token</span></p>
+      <article class="me-model"><div class="me-model-top"><span>PubMed pre-training</span><span>2.1B tokens incl. Q&amp;A</span></div><h3>Held-out oncology abstracts</h3><p class="me-size">Cross-entropy on PubMed papers never trained on</p><p class="me-big"><b>2.66</b><span>nats / token</span></p>
       <ul><li>Before pre-training<strong>6.45</strong></li><li>All PubMed tiers<strong>6.57 → 2.80</strong></li><li>MIRIAD Q&amp;A (replay)<strong>2.47 → 2.23</strong></li></ul></article>
       <article class="me-model"><div class="me-model-top"><span>OncoTrace DPO v2</span><span>40.6M · MoE</span></div><h3>Held-out MIRIAD answers</h3><p class="me-size">Reference-answer perplexity</p><p class="me-big"><b>9.28</b><span>perplexity</span></p>
       <ul><li>v1 MIRIAD SFT (38.8M)<strong>11.53</strong></li><li>Answer F1<strong>0.353</strong></li><li>Answers that end<strong>91.5%</strong></li></ul></article>
@@ -80,20 +80,20 @@
       <h3 class="oc-flow-title">How OncoTrace was built</h3>
       <svg class="oc-flow-svg" role="img" aria-labelledby="oc-svg-title oc-svg-desc" viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg">
         <title id="oc-svg-title">How MedSparse OncoTrace was built</title>
-        <desc id="oc-svg-desc">Six steps. 1, MedSparse v1, a 38.8M-parameter model trained from random weights and fine-tuned on MIRIAD. 2, upcycle to the v2 sparse mixture-of-experts architecture with identical outputs. 3, PubMed pre-training on 2.1 billion tokens. 4, curriculum fine-tuning on 617 thousand cancer-vaccine questions. 5, DPO with 58,872 preference pairs. 6, OncoTrace DPO v2, 40.6M parameters, running in the browser.</desc>
+        <desc id="oc-svg-desc">Six steps. 1, MedSparse v1, a 38.8M-parameter model trained from random weights and fine-tuned on MIRIAD. 2, upcycle to the v2 sparse mixture-of-experts architecture with identical outputs on inputs up to 512 tokens. 3, continued pre-training on 2.1 billion tokens: 1.87 billion of PubMed and 0.23 billion of question-answer replay. 4, curriculum fine-tuning on 617 thousand cancer-vaccine questions. 5, DPO with 58,872 preference pairs. 6, OncoTrace DPO v2, 40.6M parameters, running in the browser.</desc>
         <defs><marker id="oc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7be2f0"/></marker><linearGradient id="oc-final" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7be2f0"/><stop offset="1" stop-color="#b3a9ff"/></linearGradient></defs>
         <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
         <g><rect x="0" y="10" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/><text x="18" y="44" fill="#7be2f0" font-size="15" font-weight="800">1 · Base model</text><text x="18" y="74" fill="#aabed5" font-size="13">MedSparse v1, 38.8M params,</text><text x="18" y="96" fill="#aabed5" font-size="13">trained from random weights,</text><text x="18" y="118" fill="#aabed5" font-size="13">then SFT on MIRIAD 5.8M</text></g>
-        <g><rect x="270" y="10" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/><text x="288" y="44" fill="#7be2f0" font-size="15" font-weight="800">2 · Upcycle to v2</text><text x="288" y="74" fill="#aabed5" font-size="13">16 experts + shared expert,</text><text x="288" y="96" fill="#aabed5" font-size="13">sliding-window attention,</text><text x="288" y="118" fill="#eef5ff" font-weight="700" font-size="13">identical outputs (1.8e-5)</text></g>
-        <g><rect x="540" y="10" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/><text x="558" y="44" fill="#7be2f0" font-size="15" font-weight="800">3 · PubMed pre-training</text><text x="558" y="74" fill="#aabed5" font-size="13">2.1B tokens, oncology-</text><text x="558" y="96" fill="#aabed5" font-size="13">weighted, with Q&amp;A replay</text><text x="558" y="118" fill="#eef5ff" font-weight="700" font-size="13">7.1 h on one L40S</text></g>
+        <g><rect x="270" y="10" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/><text x="288" y="44" fill="#7be2f0" font-size="15" font-weight="800">2 · Upcycle to v2</text><text x="288" y="74" fill="#aabed5" font-size="13">16 experts + shared expert,</text><text x="288" y="96" fill="#aabed5" font-size="13">sliding-window attention,</text><text x="288" y="118" fill="#eef5ff" font-weight="700" font-size="13">same outputs ≤512 tokens</text></g>
+        <g><rect x="540" y="10" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/><text x="558" y="44" fill="#7be2f0" font-size="15" font-weight="800">3 · PubMed pre-training</text><text x="558" y="74" fill="#aabed5" font-size="13">2.1B tokens: 1.87B PubMed</text><text x="558" y="96" fill="#aabed5" font-size="13">plus 0.23B Q&amp;A replay</text><text x="558" y="118" fill="#eef5ff" font-weight="700" font-size="13">7.1 h on one L40S</text></g>
         <g><rect x="540" y="250" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/><text x="558" y="284" fill="#7be2f0" font-size="15" font-weight="800">4 · Curriculum SFT</text><text x="558" y="314" fill="#aabed5" font-size="13">617k cancer-vaccine rows</text><text x="558" y="336" fill="#aabed5" font-size="13">from MIRIAD, 5 tiers,</text><text x="558" y="358" fill="#aabed5" font-size="13">1 epoch</text></g>
         <g><rect x="270" y="250" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/><text x="288" y="284" fill="#7be2f0" font-size="15" font-weight="800">5 · DPO v2</text><text x="288" y="314" fill="#aabed5" font-size="13">Published answer chosen,</text><text x="288" y="336" fill="#aabed5" font-size="13">model's own answer rejected,</text><text x="288" y="358" fill="#eef5ff" font-weight="700" font-size="13">58,872 pairs</text></g>
         <g><rect x="0" y="250" width="220" height="130" rx="12" fill="#14283f" stroke="url(#oc-final)" stroke-width="2"/><text x="18" y="284" fill="#87e4c7" font-size="15" font-weight="800">6 · OncoTrace (DPO v2)</text><text x="18" y="340" fill="#eef5ff" font-size="40" font-weight="800">40.6M</text><text x="18" y="364" fill="#aabed5" font-size="13">parameters, runs in your browser</text></g>
         <g stroke="#7be2f0" stroke-width="2" fill="none" marker-end="url(#oc-arrow)"><path d="M222 75H266"/><path d="M492 75H536"/><path d="M650 142V246"/><path d="M538 315H494"/><path d="M268 315H224"/></g></g></svg>
       <ol class="oc-flow oc-flow-list">
         <li><strong>1 · Base model</strong><span>MedSparse v1, 38.8M parameters, trained from random weights and fine-tuned on MIRIAD 5.8M.</span></li>
-        <li><strong>2 · Upcycle to v2</strong><span>16 experts plus a shared expert and sliding-window attention, with identical outputs.</span></li>
-        <li><strong>3 · PubMed pre-training</strong><span>2.1B oncology-weighted tokens with Q&amp;A replay, 7.1 hours on one L40S.</span></li>
+        <li><strong>2 · Upcycle to v2</strong><span>16 experts plus a shared expert and sliding-window attention, with the same outputs as v1 on inputs up to 512 tokens (max. logit difference 1.8e-5).</span></li>
+        <li><strong>3 · PubMed pre-training</strong><span>2.1B tokens: 1.87B oncology-weighted PubMed plus 0.23B Q&amp;A replay, 7.1 hours on one L40S.</span></li>
         <li><strong>4 · Curriculum SFT</strong><span>617k cancer-vaccine rows from MIRIAD in five tiers, one epoch.</span></li>
         <li><strong>5 · DPO v2</strong><span>58,872 pairs: published answer chosen, the model's own answer rejected.</span></li>
         <li><strong>6 · OncoTrace (DPO v2)</strong><span>40.6M parameters, running in your browser.</span></li>

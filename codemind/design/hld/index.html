@@ -76,8 +76,8 @@
       <li><strong>Supervised fine-tuning</strong><span>All 1.54B weights, 31,250 steps, 512-token context, about 4.6 hours.</span></li>
       <li><strong>Test-based DPO</strong><span>Sample completions, run the unit tests, update the dense weights in FP32 on 381 pairs and evaluate on 21 held-out pairs.</span></li>
       <li><strong>Cloud Storage</strong><span>SFT and DPO checkpoints, pairs, configs and logs in one bucket.</span></li>
-      <li><strong>Evaluation harness</strong><span>HumanEval(+), MBPP(+), FIM and held-out preference accuracy.</span></li>
-      <li><strong>Release build</strong><span>Converted to 16-bit, about 3.5 GB, downloaded once.</span></li>
+      <li><strong>Evaluation harness</strong><span>HumanEval(+), MBPP(+), FIM and held-out preference accuracy. The DPO pairs come from HumanEval+ and MultiPL-E, so those scores are not held-out for the DPO model.</span></li>
+      <li><strong>Release build</strong><span>Published in float32 (7.1 GB, downloaded once); the editor loads it in 16-bit (about 3.5 GB of GPU memory) or 4-bit.</span></li>
       <li><strong>Editor and runtime</strong><span>The editor sends the code around the cursor to the local runtime, which returns the filled middle. Nothing leaves the laptop.</span></li>
     </ol>
     <figcaption>Training runs in the cloud once; every completion afterwards runs on the laptop.</figcaption>
@@ -111,8 +111,8 @@
     <tbody>
       <tr><td>Fill-in-the-middle</td><td>Inline completion needs both sides of the cursor, not only the code above it (Bavarian et al., 2022).</td></tr>
       <tr><td>1.5B base model</td><td>Large enough for useful code, small enough for a laptop GPU with low latency.</td></tr>
-      <tr><td>Hybrid attention</td><td>A 96-token sliding window in three of every four layers keeps long files fast; full attention every fourth layer keeps global context.</td></tr>
-      <tr><td>Sparse adapter experts</td><td>Top-2 of 4 low-rank adapters in the final two layers add capacity at little inference cost.</td></tr>
+      <tr><td>Hybrid attention</td><td>A 96-token sliding window in three of every four layers is meant to keep long files fast (not yet measured); full attention every fourth layer keeps global context.</td></tr>
+      <tr><td>Sparse adapter experts</td><td>Top-2 of 4 low-rank adapters in the final two layers add capacity at little inference cost. They are part of the SFT model; DPO trained the dense weights only, so the published DPO model has none.</td></tr>
       <tr><td>Unit tests as the reward</td><td>Pass or fail is objective and cheap to compute; no learned reward model or human labeling is needed. DPO uses these test results as preference labels.</td></tr>
       <tr><td>DPO rather than PPO</td><td>DPO learns directly from preference pairs, with no reward model or online rollouts, so it fits a single accelerator.</td></tr>
       <tr><td>32-bit DPO weights</td><td>DPO learning rates are tiny (5e-6); in 16-bit most updates would round away. The release is converted to 16-bit afterwards.</td></tr>

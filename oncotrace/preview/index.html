@@ -15,11 +15,11 @@
 <main class="onco-preview-inner" id="ailab-content">
   <a class="onco-preview-back" href="/oncotrace/">← OncoTrace</a>
   <header class="onco-preview-hero">
-    <p class="onco-preview-status">Launched on 7 December 2026</p>
+    <p class="onco-preview-status">Research plan · updated 8 December 2026</p>
     <h1>OncoTrace: Source-Traced Evidence Summaries for Cancer Vaccines and Emerging Therapies</h1>
-    <p class="onco-preview-lede">A research prototype from AI Lab for summarizing published oncology evidence, with each claim linked to the paper, trial record, or passage it came from.</p>
-    <p>New clinical trial readouts make oncology evidence harder to keep up with. OncoTrace combines retrieval over trial registries and research papers with <a href="/MedSparse-Healthcare-LLM-From-Scratch/" target="_blank" rel="noopener noreferrer">MedSparse Healthcare</a>, AI Lab’s sparse mixture-of-experts language model. Its first goal is to measure how often a cited passage actually supports the claim the model makes.</p>
-    <p>Launched on <time datetime="2026-12-07">7 December 2026</time>. The code is on <a href="https://github.com/su394611-del/OncoTrace" target="_blank" rel="noopener noreferrer">GitHub</a>, and you can <a href="/oncotrace/#playground" target="_blank" rel="noopener noreferrer">try the model in your browser</a>.</p>
+    <p class="onco-preview-lede">A research plan from AI Lab for summarizing published oncology evidence, with each claim linked to the paper, trial record, or passage it came from.</p>
+    <p>New clinical trial readouts make oncology evidence harder to keep up with. OncoTrace will combine retrieval over trial registries and research papers with MedSparse OncoTrace, AI Lab’s sparse mixture-of-experts language model built from <a href="/MedSparse-Healthcare-LLM-From-Scratch/" target="_blank" rel="noopener noreferrer">MedSparse Healthcare</a>. Its first goal is to measure how often a cited passage actually supports the claim the model makes.</p>
+    <p><strong>Status.</strong> The model was released on <time datetime="2026-12-07">7 December 2026</time>; it answers without citations. Retrieval, claim checking and the evaluation below are not built yet. The code is on <a href="https://github.com/su394611-del/OncoTrace" target="_blank" rel="noopener noreferrer">GitHub</a>, and you can <a href="/oncotrace/#playground" target="_blank" rel="noopener noreferrer">try the model in your browser</a>.</p>
     <nav class="onco-preview-jump" aria-label="On this page">
       <a href="#workflow">Read the design notes</a>
       <a href="#evaluation">Evaluation</a>
@@ -55,7 +55,7 @@
     <dl>
       <dt>Sources</dt><dd>PubMed abstracts, ClinicalTrials.gov records with NCT identifiers, open-access reviews, and conference abstracts.</dd>
       <dt>Retrieval</dt><dd>Combine keyword and dense search while keeping trial phase, tumor type, status, and date available as filters.</dd>
-      <dt>Generation</dt><dd>MedSparse Healthcare drafts claims with inline citations to retrieved passages.</dd>
+      <dt>Generation</dt><dd>MedSparse OncoTrace drafts claims with inline citations to retrieved passages.</dd>
       <dt>Verification</dt><dd>A second pass checks each claim against the exact passage cited and flags or removes unsupported claims.</dd>
       <dt>Output</dt><dd>A short summary and a side-by-side evidence table with claims, source passages, dates, and trial phases where applicable.</dd>
     </dl>
@@ -70,7 +70,7 @@
   <section aria-labelledby="evaluation">
     <h2 id="evaluation">Evaluation</h2>
     <p>The planned test set pairs hand-checked questions with reference passages and groups them by tumor type and trial phase. The release milestone is a measured citation-faithfulness score with examples of failures.</p>
-    <p class="onco-eval-status">Evaluation set size and scores are pending.</p>
+    <p class="onco-eval-status">Not yet run: this evaluation needs the retrieval and checking steps, which are in development. The released model’s own held-out evaluation is in the <a href="/oncotrace/report/#evaluation" target="_blank" rel="noopener noreferrer">technical report</a>.</p>
     <table class="onco-preview-table" aria-label="Planned evaluation metrics">
       <thead><tr><th scope="col">Metric</th><th scope="col">What it measures</th></tr></thead>
       <tbody>
@@ -98,7 +98,8 @@
   <section aria-labelledby="roadmap">
     <h2 id="roadmap">Roadmap and limitations</h2>
     <ol>
-      <li><strong>December 2026 preview.</strong> Summaries from a curated corpus, evaluation results, and examples of failures.</li>
+      <li><strong>Done, 7 December 2026.</strong> Model release: MedSparse OncoTrace (DPO v2), an in-browser playground and a technical report.</li>
+      <li><strong>In development.</strong> Retrieval over a curated corpus, claim checking, the citation-faithfulness evaluation, and examples of failures.</li>
       <li><strong>Next.</strong> Trial-registry updates that flag changes in study status or posted results.</li>
       <li><strong>Later.</strong> Cross-trial comparisons and an open benchmark.</li>
     </ol>
@@ -113,14 +114,14 @@
 
   <section aria-labelledby="citation">
     <h2 id="citation">Model, license and citation</h2>
-    <p><strong>Model.</strong> MedSparse Healthcare is a custom, Mixtral-inspired language model built by AI Lab.</p>
-    <p><strong>Planned license.</strong> Apache License 2.0 for the OncoTrace code and model weights when released. © 2026 Sudhanshu Shukla.</p>
+    <p><strong>Model.</strong> MedSparse OncoTrace is a 40.6M-parameter sparse mixture-of-experts model grown from MedSparse Healthcare, AI Lab’s custom, Mixtral-inspired language model (not official Mistral or Mixtral weights).</p>
+    <p><strong>License.</strong> The OncoTrace code and model weights are released under the Apache License 2.0. © 2026 Sudhanshu Shukla.</p>
     <h3>Cite this work</h3>
     <pre><code>@misc{shukla2026oncotrace,
   title = {OncoTrace: Source-Traced Evidence Summaries for Cancer Vaccines and Emerging Therapies},
   author = {Shukla, Sudhanshu},
   year = {2026},
-  note = {AI Lab research plan, launched on 7 December 2026},
+  note = {AI Lab research plan, updated 8 December 2026},
   url = {https://su394611-del.github.io/oncotrace/preview/}
 }</code></pre>
   </section>
