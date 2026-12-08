@@ -6,7 +6,7 @@
 
   const COUNTER = ''; // Optional HTTPS GoatCounter /count endpoint.
   const KEY = 'ss-privacy-choice';
-  const stylesheet = new URL('privacy.css?v=20261124-consent2', document.currentScript.src);
+  const stylesheet = new URL('privacy.css?v=20261208-bar1', document.currentScript.src);
   const privacyUrl = new URL('https://su394611-del.github.io/privacy/');
   let memo = null;
   let counted = false;
@@ -105,6 +105,17 @@
     allow.addEventListener('click', () => save('in'));
     decline.addEventListener('click', () => save('out'));
     root.append(style, settings, panel);
+    // Reserve room at the end of the page while the bar is showing, so the last content can scroll clear of it.
+    const spacer = slot ? null : document.createElement('div');
+    if (spacer) {
+      spacer.setAttribute('aria-hidden', 'true');
+      spacer.id = 'ss-privacy-spacer';
+      document.body.append(spacer);
+    }
+    const fitSpacer = () => {
+      if (spacer) spacer.style.height = panel.hidden ? '0px' : Math.ceil(panel.getBoundingClientRect().height) + 'px';
+    };
+    if (spacer && 'ResizeObserver' in window) new ResizeObserver(fitSpacer).observe(panel);
     refresh = () => {
       const signal = privacySignal();
       panel.hidden = !slot && !reopened && (memo !== null || signal);
@@ -118,6 +129,7 @@
         : 'Choose whether to allow anonymous visit counting. No counter is active.';
       panel.querySelector('.note').textContent = signal ? 'Your browser requests no tracking. Counting is off.' :
         memo === 'in' ? 'Opted in.' : memo === 'out' ? 'Opted out.' : '';
+      fitSpacer();
     };
     for (const flag of document.querySelectorAll('[data-privacy-if]')) {
       flag.hidden = (flag.dataset.privacyIf === 'counter') !== Boolean(COUNTER);

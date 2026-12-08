@@ -81,7 +81,13 @@
 .cm-docs .me-log + .me-log { margin-top: 14px; }
 .cm-docs .me-log p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
 .cm-docs .me-log iframe.cm-doc-iframe { height: 760px; }
-@media (max-width: 640px) { .cm-docs .me-log iframe.cm-doc-iframe { height: min(620px, 70vh); } }
+/* Phones (2026-12-08): no scroll box inside the page; the document opens in its own tab. */
+@media (max-width: 640px) {
+  .cm-docs .me-log iframe.cm-doc-iframe { display: none; }
+  .cm-docs .me-log-head a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0 16px;
+    border: 1px solid #405676; border-radius: 11px; background: #172942; color: #eef5ff; font-weight: 750; text-decoration: none; }
+  .cm-docs .me-log p { margin-bottom: 0; }
+}
 
 /* Keep long metric labels and values readable in narrow cards. */
 .cm-eval .me-model li { flex-wrap: wrap; gap: .25rem .75rem; }
