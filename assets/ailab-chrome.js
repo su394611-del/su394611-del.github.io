@@ -48,11 +48,92 @@
     }).mount(controller);
   }
 
+  /* Inquiry form in the shared footer, on every page that has the AI Lab footer
+   * (this site and the project sites). Skipped on the Contact page, which has its own form,
+   * and inside iframes. Sends to Formspree in the background so visitors stay on the page. */
+  var INQUIRY_ENDPOINT = 'https://formspree.io/f/xdezegee';
+
+  function mountInquiryForm() {
+    var footer = doc.querySelector('.ailab-footer');
+    if (!footer || doc.getElementById('ailab-inquiry')) return;
+    if (window.self !== window.top || doc.documentElement.classList.contains('is-embedded')) return;
+    if (doc.getElementById('contact-form')) return;
+    if (!window.fetch || !window.FormData) return;
+
+    var section = doc.createElement('section');
+    section.className = 'ailab-wrap ailab-inquiry';
+    section.id = 'ailab-inquiry';
+    section.setAttribute('aria-labelledby', 'ailab-inquiry-title');
+    section.innerHTML =
+      '<div class="ailab-inquiry-intro">' +
+        '<p class="ailab-group-label">Inquiry</p>' +
+        '<h2 class="ailab-inquiry-title" id="ailab-inquiry-title">Send a message</h2>' +
+        '<p class="ailab-inquiry-text">Questions about a project, a collaboration idea or a role: write here and I’ll reply by email.</p>' +
+      '</div>' +
+      '<form class="fs-form ailab-inquiry-form" action="' + INQUIRY_ENDPOINT + '" method="POST" novalidate>' +
+        '<div class="fs-field"><label class="fs-label" for="ailab-inq-name">Name</label>' +
+          '<input class="fs-input" id="ailab-inq-name" name="name" autocomplete="name" required></div>' +
+        '<div class="fs-field"><label class="fs-label" for="ailab-inq-email">Email Address</label>' +
+          '<input class="fs-input" id="ailab-inq-email" name="email" type="email" autocomplete="email" required></div>' +
+        '<div class="fs-field"><label class="fs-label" for="ailab-inq-number">Phone Number <span>(optional)</span></label>' +
+          '<input class="fs-input" id="ailab-inq-number" name="number" type="tel" autocomplete="tel"></div>' +
+        '<div class="fs-field ailab-inquiry-wide"><label class="fs-label" for="ailab-inq-message">Inquiry Message</label>' +
+          '<textarea class="fs-textarea" id="ailab-inq-message" name="message" rows="4" required></textarea></div>' +
+        '<input type="hidden" name="page">' +
+        '<input type="hidden" name="_subject">' +
+        '<div class="ailab-inquiry-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>' +
+        '<div class="fs-button-group ailab-inquiry-wide">' +
+          '<button class="fs-button" type="submit">Submit</button>' +
+          '<p class="ailab-inquiry-status" role="status" aria-live="polite">Sent via Formspree. Your details are only used to reply to you.</p>' +
+        '</div>' +
+      '</form>';
+
+    var invite = footer.querySelector('.ailab-invite');
+    if (invite) invite.parentNode.insertBefore(section, invite.nextSibling);
+    else footer.insertBefore(section, footer.firstChild);
+
+    var form = section.querySelector('form');
+    var status = section.querySelector('.ailab-inquiry-status');
+    var button = section.querySelector('.fs-button');
+    var note = status.textContent;
+
+    function setStatus(text, kind) {
+      status.textContent = text;
+      status.className = 'ailab-inquiry-status' + (kind ? ' is-' + kind : '');
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      form.elements.page.value = location.href;
+      form.elements._subject.value = 'AI Lab inquiry: ' + (doc.title || location.pathname);
+      button.disabled = true;
+      setStatus('Sending…');
+      fetch(INQUIRY_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.reset();
+          setStatus('Thank you! Your message has been sent. I’ll get back to you by email.', 'success');
+        })
+        .catch(function () {
+          setStatus('Sorry, the message could not be sent. Please try again or use the Contact page.', 'error');
+        })
+        .then(function () { button.disabled = false; });
+    });
+    form.addEventListener('input', function () {
+      if (status.classList.contains('is-error')) setStatus(note);
+    });
+  }
+
   function ready(fn) {
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', fn); else fn();
   }
 
   ready(function () {
+    mountInquiryForm();
     mountNavigation();
     var bar = doc.querySelector('.ailab-subnav');
     var header = doc.querySelector('.ailab-header');

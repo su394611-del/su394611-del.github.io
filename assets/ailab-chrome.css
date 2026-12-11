@@ -239,6 +239,57 @@ html:has(.ailab-menu[open], .ailab-dd[open]) #ss-privacy-notice { display: none 
   .ailab-invite-actions, .ailab-invite-cta { width: 100%; }
   .ailab-invite-cta { justify-content: center; }
 }
+/* Inquiry form (inserted by ailab-chrome.js; Formspree field styles adapted to the dark footer) */
+.ailab-inquiry {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 40px; align-items: start;
+  margin-bottom: 48px !important; padding: 28px 32px !important;
+  border: 1px solid var(--ailab-line); border-radius: 18px; background: var(--ailab-panel);
+}
+.ailab-inquiry .ailab-group-label { padding: 0; margin-bottom: 8px; }
+.ailab-inquiry-title {
+  margin: 0 0 10px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 800; letter-spacing: -.02em;
+  line-height: 1.25; color: var(--ailab-text);
+}
+.ailab-inquiry-text { font-size: 14px; line-height: 1.65; color: #b9cbdd; }
+.ailab-inquiry .fs-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 18px; margin: 0; }
+.ailab-inquiry .ailab-inquiry-wide { grid-column: 1 / -1; }
+.ailab-inquiry .fs-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ailab-inquiry .fs-label { display: block; font-size: 13px; font-weight: 650; line-height: 1.25rem; color: var(--ailab-text); }
+.ailab-inquiry .fs-label span { font-weight: 400; color: var(--ailab-dim); }
+.ailab-inquiry .fs-input,
+.ailab-inquiry .fs-textarea {
+  appearance: none; width: 100%; margin: 0; border: 0; border-radius: 0.375rem;
+  box-shadow: var(--ailab-line) 0 0 0 1px inset; background: #0a1729; color: var(--ailab-text);
+  font: inherit; font-size: 15px; line-height: 1.5rem; outline: none;
+}
+.ailab-inquiry .fs-input { height: 2.75rem; padding: 0 0.75rem; }
+.ailab-inquiry .fs-textarea { min-height: 7.5rem; padding: 0.6rem 0.75rem; resize: vertical; }
+.ailab-inquiry .fs-input:focus-visible,
+.ailab-inquiry .fs-textarea:focus-visible {
+  box-shadow: var(--ailab-cyan) 0 0 0 1.5px inset; outline: 3px solid rgba(123, 226, 240, .35); outline-offset: 0;
+}
+.ailab-inquiry .fs-button-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.ailab-inquiry .fs-button {
+  min-height: 44px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--ailab-cyan);
+  color: #061321; font: inherit; font-size: 14px; font-weight: 750; cursor: pointer;
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ailab-inquiry .fs-button:hover { background: #a6eef7; }
+.ailab-inquiry .fs-button:focus-visible { outline: 3px solid var(--ailab-focus); outline-offset: 2px; }
+.ailab-inquiry .fs-button:disabled { cursor: wait; opacity: .7; }
+.ailab-inquiry-status { flex: 1 1 240px; font-size: 12.5px; color: var(--ailab-dim); }
+.ailab-inquiry-status.is-success { color: #86efac; }
+.ailab-inquiry-status.is-error { color: #fca5a5; }
+.ailab-inquiry-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 900px) {
+  .ailab-inquiry { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ailab-inquiry { padding: 22px 20px !important; margin-bottom: 36px !important; }
+  .ailab-inquiry .fs-form { grid-template-columns: 1fr; }
+  .ailab-inquiry .fs-button { width: 100%; }
+}
+
 .ailab-footer-grid {
   display: grid; gap: 34px 28px;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.35fr) repeat(var(--ailab-cols, 2), minmax(0, .85fr));
