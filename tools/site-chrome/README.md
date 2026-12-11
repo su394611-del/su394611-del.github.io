@@ -13,6 +13,12 @@ Every page on su394611-del.github.io and its project sites uses the same header,
   <!-- ailab:footer:start --> … <!-- ailab:footer:end -->
   ```
 
+## Inquiry form
+
+`/assets/ailab-chrome.js` adds a Formspree inquiry form (endpoint `https://formspree.io/f/xdezegee`) to the
+footer of every page with the AI Lab footer, after the "Open to collaboration" box. It is skipped on the Contact
+page (which has its own form) and inside iframes. Styles are in `/assets/ailab-chrome.css` under `.ailab-inquiry`.
+
 ## Changing a link, project or section
 
 1. Edit `site.json`: projects (name, blurb, group, URL), header links, footer links, footer notes,
