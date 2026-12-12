@@ -51,6 +51,9 @@
 .ailab-header li, .ailab-footer li { margin: 0; padding: 0; }
 .ailab-header p, .ailab-footer p { margin: 0; }
 .ailab-header svg, .ailab-subnav svg, .ailab-footer svg { display: block; flex: none; max-width: none; }
+/* Keep page-level svg and heading rules (e.g. "svg { width: 100% }", "h2 { text-transform: uppercase }") out of the shared footer */
+.ailab-top-link svg { width: 16px; height: 16px; }
+.ailab-footer h2, .ailab-footer h3 { text-transform: none; }
 .ailab-ico { width: 17px; height: 17px; }
 .ailab-subnav-cta .ailab-ico { width: 15px; height: 15px; }
 
