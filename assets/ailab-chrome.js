@@ -53,20 +53,36 @@
    * and inside iframes. Sends to Formspree in the background so visitors stay on the page. */
   var INQUIRY_ENDPOINT = 'https://formspree.io/f/xdezegee';
 
+  /* Project pages stamped earlier still have their own "contact" section with a second form in an iframe.
+   * The footer form replaces it, so there is one contact form per page. */
+  function removeOldContactSection() {
+    var section = doc.querySelector('section#contact');
+    if (section && section.querySelector('iframe[src^="/contact.html"]')) section.remove();
+  }
+
+  /* Keep the invitation wording current on project pages stamped earlier. */
+  function updateInvite() {
+    var text = doc.querySelector('.ailab-invite .ailab-invite-text');
+    if (text) text.textContent = 'I invite researchers, engineers, and open-source contributors worldwide to collaborate on AI research, ' +
+      'from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade and cloud GPUs.';
+  }
+
   function mountInquiryForm() {
     var footer = doc.querySelector('.ailab-footer');
     if (!footer || doc.getElementById('ailab-inquiry')) return;
     if (window.self !== window.top || doc.documentElement.classList.contains('is-embedded')) return;
     if (doc.getElementById('contact-form')) return;
     if (!window.fetch || !window.FormData) return;
+    removeOldContactSection();
+    updateInvite();
 
     var section = doc.createElement('section');
     section.className = 'ailab-wrap ailab-inquiry';
     section.id = 'ailab-inquiry';
     section.setAttribute('aria-labelledby', 'ailab-inquiry-title');
     section.innerHTML =
-      '<div class="ailab-inquiry-intro">' +
-        '<p class="ailab-group-label">Inquiry</p>' +
+      '<div class="ailab-inquiry-intro"' + (doc.getElementById('contact') ? '' : ' id="contact"') + '>' +
+        '<p class="ailab-group-label">Contact me</p>' +
         '<h2 class="ailab-inquiry-title" id="ailab-inquiry-title">Send a message</h2>' +
         '<p class="ailab-inquiry-text">Questions about a project, a collaboration idea or a role: write here and I’ll reply by email.</p>' +
       '</div>' +
@@ -91,6 +107,8 @@
     var invite = footer.querySelector('.ailab-invite');
     if (invite) invite.parentNode.insertBefore(section, invite.nextSibling);
     else footer.insertBefore(section, footer.firstChild);
+
+    if (location.hash === '#contact') section.scrollIntoView();
 
     var form = section.querySelector('form');
     var status = section.querySelector('.ailab-inquiry-status');

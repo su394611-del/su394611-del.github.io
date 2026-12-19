@@ -7,7 +7,7 @@
   "invite": {
     "label": "Open to collaboration",
     "title": "Let’s build the next experiment together",
-    "text": "I invite researchers, engineers, and open-source contributors around the world to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade GPUs and cloud GPUs.",
+    "text": "I invite researchers, engineers, and open-source contributors worldwide to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade and cloud GPUs.",
     "recruit": "I welcome inquiries about AI/ML engineering and research roles.",
     "links": [
       {"label": "Propose a collaboration", "href": "/contact.html"},
@@ -111,7 +111,7 @@
     {"repo": "su394611-del.github.io", "file": "oncotrace/preview/index.html", "kind": "page", "skip_to": "ailab-content", "current": "oncotrace", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "privacy/index.html", "kind": "page", "skip_to": "ailab-content", "current": "privacy", "simple": true},
     {"repo": "su394611-del.github.io", "file": "playground/index.html", "kind": "page", "skip_to": "ailab-content", "current": "playground", "simple": true, "embeddable": true},
-    {"repo": "su394611-del.github.io", "file": "contact.html", "kind": "page", "skip_to": "ailab-content", "current": "contact", "simple": true, "embeddable": true},
+    {"repo": "su394611-del.github.io", "file": "contact.html", "kind": "page", "hide_invite": true, "skip_to": "ailab-content", "current": "contact", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "training-logs/tiny-gpt/index.html", "kind": "page", "skip_to": "ailab-content", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "404.html", "kind": "page", "skip_to": "ailab-content", "simple": true},
     {"repo": "Code-Mind", "file": "index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind", "simple": true},

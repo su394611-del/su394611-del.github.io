@@ -191,7 +191,7 @@ def render_footer(site, page):
     note = site.get("notes", {}).get(pkey or current or "", "")
     note_html = f'<p class="ailab-footer-note">{note}</p>' if note else ""
     small_cols = len(cols) - 1  # columns after "Projects"
-    inv = site.get("invite")
+    inv = None if page.get("hide_invite") else site.get("invite")  # the contact page shows it above its form
     invite_html = ""
     if inv:
         ctas = "".join(f'<a class="ailab-invite-cta{" is-primary" if i == 0 else ""}" {link_attrs(l["href"])}>{esc(l["label"])} <span aria-hidden="true">→</span></a>'
