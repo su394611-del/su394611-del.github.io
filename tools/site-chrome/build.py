@@ -97,6 +97,15 @@ def render_dropdown(site, current):
             '</div></details>')
 
 
+def render_link_dropdown(link, current, mobile=False):
+    """A header link with "children" becomes a small dropdown (nested inside the phone menu)."""
+    items = "".join(f"<li>{project_link(c, current)}</li>" for c in link["children"])
+    cur = " is-current" if current in [c["key"] for c in link["children"]] else ""
+    cls, panel = ("ailab-sub", "ailab-sub-panel") if mobile else ("ailab-dd ailab-dd-sm", "ailab-dd-panel")
+    return (f'<details class="{cls}" data-menu="{esc(link["key"])}"><summary class="ailab-link{cur}">{esc(link["label"])}{CHEVRON}</summary>'
+            f'<div class="{panel}"><ul>{items}</ul></div></details>')
+
+
 def render_header(site, page):
     current = page.get("project") if page["kind"] == "project" else page.get("current")
     top_id = page.get("top_id", "ailab-top")
@@ -106,11 +115,13 @@ def render_header(site, page):
         skip = f'<a class="ailab-skip" href="#{esc(page["skip_to"])}">Skip to content</a>'
 
     nav_links = "".join(
+        render_link_dropdown(l, current) if l.get("children") else
         f'<a class="ailab-link" href="{esc(l["href"])}"' + (' aria-current="page"' if current == l["key"] else "") + f'>{esc(l["label"])}</a>'
         for l in site["header_links"])
     gh = f'<a class="ailab-gh" {link_attrs(site["github"])}>{GH_ICON}<span>GitHub</span><span aria-hidden="true">↗</span></a>'
 
     menu_lab = "".join(
+        render_link_dropdown(l, current, mobile=True) if l.get("children") else
         f'<a class="ailab-link" href="{esc(l["href"])}"' + (' aria-current="page"' if current == l["key"] else "") + f'>{esc(l["label"])}'
         + (f' <small>{esc(l["mobile_note"])}</small>' if page.get("show_preview_date") and l.get("mobile_note") else "") + "</a>"
         for l in ([{"key": "home", "label": "AI Lab home", "href": "/"},

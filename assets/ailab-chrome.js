@@ -141,6 +141,30 @@
     footer.insertBefore(nav, footer.firstChild);
   }
 
+  /* Pages stamped before CodeMind became a dropdown (the project sites) still have a plain CodeMind link.
+   * Turn it into the same dropdown that tools/site-chrome/build.py writes; newer pages are left alone. */
+  function upgradeCodeMindLink(list, mobile) {
+    if (!list || list.querySelector('[data-menu="codemind"]')) return;
+    var link = list.querySelector('a.ailab-link[href="/codemind/"]');
+    if (!link) return;
+    var old = list.querySelector('a.ailab-link[href="/codemind/v2/"]');
+    if (old) old.remove();
+    var path = location.pathname.toLowerCase();
+    var current = path.indexOf('/codemind/v2/') === 0 ? 'v2' : /^\/code-?mind\//.test(path) ? 'v1' : '';
+    var mark = function (key) { return current === key ? ' aria-current="page"' : ''; };
+    var box = doc.createElement('details');
+    box.className = mobile ? 'ailab-sub' : 'ailab-dd ailab-dd-sm';
+    box.setAttribute('data-menu', 'codemind');
+    box.innerHTML =
+      '<summary class="ailab-link' + (current ? ' is-current' : '') + '">CodeMind<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" ' +
+        'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>' +
+      '<div class="' + (mobile ? 'ailab-sub-panel' : 'ailab-dd-panel') + '"><ul>' +
+        '<li><a class="ailab-proj" href="/codemind/v2/"' + mark('v2') + '>CodeMind V2<small>Engram memory, 23 December 2026</small></a></li>' +
+        '<li><a class="ailab-proj" href="/codemind/"' + mark('v1') + '>CodeMind<small>First release: overview and results</small></a></li>' +
+      '</ul></div>';
+    link.parentNode.replaceChild(box, link);
+  }
+
   function ready(fn) {
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', fn); else fn();
   }
@@ -148,6 +172,8 @@
   ready(function () {
     mountInquiryForm();
     mountHomeLink();
+    upgradeCodeMindLink(doc.querySelector('.ailab-nav'), false);
+    upgradeCodeMindLink(doc.querySelector('.ailab-menu-links'), true);
     mountNavigation();
     var bar = doc.querySelector('.ailab-subnav');
     var header = doc.querySelector('.ailab-header');

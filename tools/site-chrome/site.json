@@ -53,8 +53,10 @@
   "header_links": [
     {"key": "research", "label": "Research", "href": "/research/"},
     {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/", "mobile_note": "Launched"},
-    {"key": "codemind", "label": "CodeMind", "href": "/codemind/"},
-    {"key": "codemind-v2", "label": "CodeMind V2", "href": "/codemind/v2/"},
+    {"key": "codemind", "label": "CodeMind", "href": "/codemind/", "children": [
+      {"key": "codemind-v2", "name": "CodeMind V2", "blurb": "Engram memory, 23 December 2026", "href": "/codemind/v2/"},
+      {"key": "codemind", "name": "CodeMind", "blurb": "First release: overview and results", "href": "/codemind/"}
+    ]},
     {"key": "playground", "label": "Playground", "href": "/playground/"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"}
   ],

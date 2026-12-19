@@ -148,6 +148,18 @@
 }
 .ailab-dd-all:hover { color: #fff; }
 
+/* Small dropdown for one header link, such as CodeMind; .ailab-sub is the same list inside the phone menu. */
+.ailab-dd.ailab-dd-sm > .ailab-dd-panel { left: 0; right: auto; width: 270px; padding: 8px; }
+.ailab-link.is-current { color: #fff; box-shadow: inset 0 -2px 0 var(--ailab-cyan); border-radius: 10px 10px 4px 4px; }
+.ailab-sub { margin: 0; padding: 0; border: 0; }
+.ailab-sub > summary { list-style: none; cursor: pointer; user-select: none; }
+.ailab-sub > summary::-webkit-details-marker { display: none; }
+.ailab-sub > summary::marker { content: ""; }
+.ailab-sub[open] { grid-column: 1 / -1; }
+.ailab-sub[open] > summary { color: #fff; }
+.ailab-sub[open] .ailab-chev { transform: rotate(180deg); }
+.ailab-sub-panel { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 2px solid var(--ailab-line); }
+
 /* Mobile menu */
 .ailab-menu { display: none; margin: 0; padding: 0; border: 0; }
 .ailab-menu > summary {
