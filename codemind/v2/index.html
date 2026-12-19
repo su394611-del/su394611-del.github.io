@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; frame-src 'none'; worker-src 'self'; form-action 'none'">
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#070e1c" name="theme-color"/>
+<meta content="Sudhanshu Shukla" name="author"/>
+<meta content="CodeMind V2 adds Engram conditional memory, full attention and a 12,000-token training context to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." name="description"/>
+<link href="https://su394611-del.github.io/codemind/v2/" rel="canonical"/>
+<meta content="CodeMind V2: offline code completion with Engram memory | Sudhanshu Shukla&#x27;s AI Lab" property="og:title"/>
+<meta content="CodeMind V2 adds Engram conditional memory, full attention and a 12,000-token training context to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." property="og:description"/>
+<meta content="https://su394611-del.github.io/codemind/v2/" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="https://su394611-del.github.io/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="CodeMind V2: offline code completion with Engram memory | Sudhanshu Shukla&#x27;s AI Lab" name="twitter:title"/>
+<meta content="CodeMind V2 adds Engram conditional memory, full attention and a 12,000-token training context to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." name="twitter:description"/>
+<meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
+<title>CodeMind V2: offline code completion with Engram memory | Sudhanshu Shukla&#x27;s AI Lab</title>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="/assets/embed-mode.js"></script>
+<link rel="stylesheet" href="/codemind/page.css?v=20261208-ui">
+<link rel="stylesheet" href="/codemind/design/design.css">
+<link rel="stylesheet" href="/codemind/v2/v2.css?v=20261219">
+<!-- ailab:head:start --><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261212-audit1"><script src="/assets/ailab-chrome.js?v=20261212-audit1" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
+</head>
+<body class="ailab-page">
+<!-- ailab:header:start --><a class="ailab-skip" href="#ailab-content">Skip to content</a><header class="ailab-header ailab-sticky" id="ailab-top"><div class="ailab-wrap ailab-bar"><a class="ailab-brand" href="/" aria-label="Sudhanshu Shukla's AI Lab home"><span class="ailab-mark" aria-hidden="true">SS</span><span class="ailab-brand-text"><strong>Sudhanshu Shukla</strong><small>AI Lab · GenAI Engineering</small></span></a><nav class="ailab-nav" aria-label="AI Lab"><details class="ailab-dd"><summary class="ailab-link">Projects<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="ailab-dd-panel"><div class="ailab-dd-grid"><div><div class="ailab-dd-group"><p class="ailab-group-label">Model training</p><ul><li><a class="ailab-proj" href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM<small>38.8M sparse MoE, trained from scratch</small></a></li><li><a class="ailab-proj" href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization<small>LoRA, SFT, DPO and ORPO</small></a></li><li><a class="ailab-proj" href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP<small>torchrun, Gloo/NCCL, LoRA</small></a></li><li><a class="ailab-proj" href="/LLM-from-scratch/">Transformer Encoder from Scratch<small>Hand-built attention in PyTorch</small></a></li><li><a class="ailab-proj" href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning<small>Full encoder vs head-only training</small></a></li><li><a class="ailab-proj" href="/Transformers-Training/">Transformer Training &amp; Model Evaluation<small>DistilBERT classification walkthrough</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span><small>1.06M parameters, on Hugging Face</small></a></li></ul></div></div><div><div class="ailab-dd-group"><p class="ailab-group-label">Retrieval &amp; RAG</p><ul><li><a class="ailab-proj" href="/RAG-service/">Multi-Tenant RAG Service<small>Qdrant, FastAPI, tenant isolation</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Research projects</p><ul><li><a class="ailab-proj" href="/oncotrace/">OncoTrace<small>Launched on 7 December 2026</small></a></li><li><a class="ailab-proj" href="/codemind/v2/" aria-current="page">CodeMind V2<small>Engram memory, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind<small>Coding model</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Agents &amp; MCP</p><ul><li><a class="ailab-proj" href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph<small>StateGraph, reducers, subgraphs</small></a></li><li><a class="ailab-proj" href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation<small>MCP servers and a ReAct tool loop</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Inference &amp; scale</p><ul><li><a class="ailab-proj" href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference<small>Per-GPU replicas, ordered JSONL</small></a></li></ul></div></div></div><a class="ailab-dd-all" href="/#projects">Browse all 14 projects <span aria-hidden="true">→</span></a></div></details><a class="ailab-link" href="/research/">Research</a><a class="ailab-link" href="/oncotrace/">OncoTrace</a><a class="ailab-link" href="/codemind/">CodeMind</a><a class="ailab-link" href="/codemind/v2/" aria-current="page">CodeMind V2</a><a class="ailab-link" href="/playground/">Playground</a><a class="ailab-link" href="/contact.html">Contact</a><a class="ailab-gh" href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer"><svg class="ailab-ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9C5.86.9.9 5.88.9 12.03c0 4.92 3.19 9.1 7.62 10.57.56.1.76-.24.76-.54v-2.11c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.72-1.52-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.44-2.19 1.15-2.96-.12-.28-.5-1.4.11-2.91 0 0 .94-.3 3.06 1.13a10.67 10.67 0 0 1 5.58 0c2.12-1.44 3.05-1.13 3.05-1.13.61 1.51.23 2.63.11 2.91.72.77 1.15 1.75 1.15 2.97 0 4.26-2.6 5.21-5.08 5.49.4.35.75 1.04.75 2.1v3.12c0 .3.2.65.77.54 4.42-1.48 7.6-5.65 7.6-10.56C23.1 5.88 18.14.9 12 .9Z"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a></nav><details class="ailab-menu"><summary><svg class="ailab-menu-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="ailab-burger" d="M2 4h12M2 8h12M2 12h12"/><path class="ailab-x" d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Menu</span></summary><nav class="ailab-menu-panel" aria-label="AI Lab menu"><p class="ailab-group-label">AI Lab</p><div class="ailab-menu-links"><a class="ailab-link" href="/">AI Lab home</a><a class="ailab-link" href="/#projects">All projects</a><a class="ailab-link" href="/research/">Research</a><a class="ailab-link" href="/oncotrace/">OncoTrace</a><a class="ailab-link" href="/codemind/">CodeMind</a><a class="ailab-link" href="/codemind/v2/" aria-current="page">CodeMind V2</a><a class="ailab-link" href="/playground/">Playground</a><a class="ailab-link" href="/contact.html">Contact</a><a class="ailab-link" href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><p class="ailab-group-label">Projects</p><ul><li><a class="ailab-proj" href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM<small>38.8M sparse MoE, trained from scratch</small></a></li><li><a class="ailab-proj" href="/RAG-service/">Multi-Tenant RAG Service<small>Qdrant, FastAPI, tenant isolation</small></a></li><li><a class="ailab-proj" href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph<small>StateGraph, reducers, subgraphs</small></a></li><li><a class="ailab-proj" href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization<small>LoRA, SFT, DPO and ORPO</small></a></li><li><a class="ailab-proj" href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP<small>torchrun, Gloo/NCCL, LoRA</small></a></li><li><a class="ailab-proj" href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference<small>Per-GPU replicas, ordered JSONL</small></a></li><li><a class="ailab-proj" href="/LLM-from-scratch/">Transformer Encoder from Scratch<small>Hand-built attention in PyTorch</small></a></li><li><a class="ailab-proj" href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning<small>Full encoder vs head-only training</small></a></li><li><a class="ailab-proj" href="/Transformers-Training/">Transformer Training &amp; Model Evaluation<small>DistilBERT classification walkthrough</small></a></li><li><a class="ailab-proj" href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation<small>MCP servers and a ReAct tool loop</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span><small>1.06M parameters, on Hugging Face</small></a></li></ul></nav></details></div></header><!-- ailab:header:end -->
+<main id="ailab-content" tabindex="-1" class="page dz v2">
+  <div class="meta"><span class="badge">Release · 23 December 2026</span><span class="tag">Research page · 19 December 2026</span></div>
+  <h1>CodeMind V2</h1>
+  <p class="watch">A coding model with a memory for patterns</p>
+  <p class="lede">CodeMind V2 fills in missing code offline, in Python, Java, JavaScript and TypeScript. It adds <strong>Engram conditional memory</strong>, reads up to 12,000 tokens of context and writes the exact missing code <strong>three times as often as V1</strong> on held-out repositories.<sup><a href="#v1-note" aria-label="Note on the V1 comparison">†</a></sup></p>
+  <div class="actions cm-top-actions"><a class="btn btn-primary" href="#evaluation">See the results</a><a class="btn btn-outline" href="/codemind/v2/design/hld/">High-level design</a><a class="btn btn-outline" href="/codemind/v2/design/lld/">Low-level design</a><a class="btn btn-outline" href="/codemind/">CodeMind V1</a></div>
+  <ul class="v2-facts">
+    <li><b>32.4%</b><span>of gaps filled exactly</span><small>On 1,000 gaps from held-out repositories. V1: 10.4%. Original Qwen: 28.1%.</small></li>
+    <li><b>272M</b><span>parameters of Engram memory</span><small>Looked up by hashing, with 16 reads per token in each of two layers.</small></li>
+    <li><b>12,000</b><span>tokens of training context</span><small>V1 was trained on 512. Examples can include other files from the same repository.</small></li>
+  </ul>
+  <div class="v2-limit"><p><strong>Best for filling gaps, not for writing whole functions.</strong> On 400 held-out Python problems, V2 solved 12.8% and the original Qwen2.5-Coder-1.5B solved 44.0%. See <a href="#functions">section 3.2</a>.</p></div>
+
+  <section class="v2-abstract" aria-label="Abstract">
+    <p><strong>Abstract.</strong> Small code models spend part of their computation rebuilding patterns that never change, such as common idioms and API calls. Engram, introduced by DeepSeek-AI and Peking University, stores such patterns in hashed lookup tables instead.<sup><a href="#ref-1">1</a></sup> I added Engram to CodeMind, a 1.5B-parameter fill-in-the-middle model, together with full attention, adapter experts in every layer and a repository-level corpus.</p>
+    <p>On 1,000 gaps from held-out repositories, V2 reaches 32.4% exact match, against 28.1% for Qwen2.5-Coder-1.5B (p = 0.002) and 10.4% for V1. On Real-FIM-Eval, V2’s output is closer to what developers wrote, but Qwen assigns the true code a higher probability. V2 is clearly worse than Qwen at writing whole functions. Running in 8-bit does not measurably change any score.</p>
+  </section>
+
+  <h2 id="contributions">Highlights</h2>
+  <ul class="v2-keys">
+    <li><strong>Three times V1’s exact-match rate.</strong> 32.4% against 10.4% on held-out repositories, and 3.5% against 1.8% on Real-FIM-Eval.<sup><a href="#v1-note" aria-label="Note on the V1 comparison">†</a></sup></li>
+    <li><strong>Ahead of its base model at filling gaps.</strong> V2 filled 115 gaps that Qwen missed, and Qwen filled 72 that V2 missed. The lead is largest in JavaScript and on one-line gaps.</li>
+    <li><strong>An independent Engram implementation.</strong> Built for a pretrained 1.5B model. It starts as an exact copy of the model it is added to and learns from there.</li>
+    <li><strong>8-bit at no measurable cost.</strong> The 8-bit version scored within one point of 16-bit on all four tests.</li>
+    <li><strong>Results you can check.</strong> Every model got the same prompts, and the scores below include the tests V2 lost.</li>
+  </ul>
+
+  <h2 id="introduction">1. Introduction</h2>
+  <p>Inline completion is a different job from chat. The code after the cursor matters as much as the code before it, the answer is usually short, and it has to fit the surrounding file exactly. CodeMind is built for that job and runs on your own machine, so private code stays private.</p>
+  <p>V1 showed the idea could work, with two clear limits: most of its layers saw only the nearest 96 tokens, and it was trained on 512-token snippets. V2 removes both limits and adds a memory for recurring patterns.</p>
+  <figure class="dz-fig">
+<svg role="img" aria-labelledby="v2-use-t v2-use-d" viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+<title id="v2-use-t">How a completion is made</title>
+<desc id="v2-use-d">The editor collects code before and after the cursor, builds a prompt, the local model fills the gap, and the suggestion appears inline. Nothing leaves the laptop.</desc>
+<defs><marker id="v2-use-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7be2f0"/></marker></defs>
+<g font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect x="0" y="24" width="760" height="160" rx="16" fill="#0e1c31" stroke="#87e4c7" stroke-dasharray="5 4"/>
+<text x="18" y="16" fill="#87e4c7" font-size="11.5" font-weight="800" letter-spacing="1.4">ON YOUR LAPTOP, OFFLINE</text>
+<rect x="16" y="48" width="166" height="112" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="32" y="76" fill="#7be2f0" font-size="14.5" font-weight="800">1 · Cursor stops</text>
+<text x="32" y="100" fill="#aabed5" font-size="12.5">Code before and</text>
+<text x="32" y="119" fill="#aabed5" font-size="12.5">after the gap</text>
+<rect x="203" y="48" width="166" height="112" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="219" y="76" fill="#7be2f0" font-size="14.5" font-weight="800">2 · Build prompt</text>
+<text x="219" y="100" fill="#aabed5" font-size="12.5">Prefix, suffix,</text>
+<text x="219" y="119" fill="#aabed5" font-size="12.5">then a fill marker</text>
+<rect x="390" y="48" width="166" height="112" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="406" y="76" fill="#7be2f0" font-size="14.5" font-weight="800">3 · Fill the gap</text>
+<text x="406" y="100" fill="#aabed5" font-size="12.5">CodeMind V2 in</text>
+<text x="406" y="119" fill="#aabed5" font-size="12.5">8-bit or 16-bit</text>
+<rect x="577" y="48" width="166" height="112" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="593" y="76" fill="#7be2f0" font-size="14.5" font-weight="800">4 · Suggest</text>
+<text x="593" y="100" fill="#aabed5" font-size="12.5">Shown inline;</text>
+<text x="593" y="119" fill="#aabed5" font-size="12.5">you accept or not</text>
+<g stroke="#7be2f0" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#v2-use-a)"><path d="M183 104H198"/><path d="M370 104H385"/><path d="M557 104H572"/></g>
+</g>
+</svg>
+<ol class="cm-flow">
+<li><strong>1 · Cursor stops</strong><span>The editor collects the code before and after the gap.</span></li>
+<li><strong>2 · Build prompt</strong><span>Prefix and suffix are wrapped in fill-in-the-middle markers.</span></li>
+<li><strong>3 · Fill the gap</strong><span>CodeMind V2 writes the missing code in 8-bit or 16-bit.</span></li>
+<li><strong>4 · Suggest</strong><span>The suggestion appears inline for you to accept or ignore.</span></li>
+</ol>
+<figcaption><strong>Figure 1.</strong> The completion path. The code around the cursor never has to leave the machine.</figcaption>
+</figure>
+
+
+  <h2 id="architecture">2. Architecture</h2>
+  <p>V2 has about 1.82 billion parameters: the 1.54B Qwen2.5-Coder base, 272M of Engram memory and 9.6M of adapter experts. Every layer uses full attention.</p>
+  <h3>2.1 Engram conditional memory</h3>
+  <p>When you type <code>for item in</code>, the next tokens are highly predictable. Engram lets the model look such patterns up instead of working them out. It hashes the last two and three tokens, reads the matching rows from large tables and passes them through a gate that checks them against the current context.</p>
+  <figure class="dz-fig">
+<svg role="img" aria-labelledby="v2-engram-t v2-engram-d" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
+<title id="v2-engram-t">Engram memory in CodeMind V2</title>
+<desc id="v2-engram-d">Code tokens enter the 28-layer decoder and, in parallel, the Engram path. The last two and three tokens are hashed, 16 rows are read from memory tables, a gate compares them with the current hidden state, and the result is added to the stream before decoder layers 2 and 6.</desc>
+<defs><marker id="v2-engram-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7be2f0"/></marker></defs>
+<g font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect x="0" y="10" width="760" height="46" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="16" y="38" fill="#7be2f0" font-size="14.5" font-weight="800">Your code, as tokens</text>
+<text x="744" y="38" fill="#eef5ff" font-size="13" text-anchor="end">for  item  in  items  :</text>
+<text x="0" y="92" fill="#b3a9ff" font-size="11.5" font-weight="800" letter-spacing="1.4">28 DECODER LAYERS</text>
+<text x="330" y="92" fill="#b3a9ff" font-size="11.5" font-weight="800" letter-spacing="1.4">ENGRAM PATH</text>
+<rect x="0" y="106.0" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="118.6" width="210" height="9" rx="3" fill="#2fa9c4"/>
+<rect x="0" y="131.2" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="143.8" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="156.4" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="169.0" width="210" height="9" rx="3" fill="#2fa9c4"/>
+<rect x="0" y="181.6" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="194.2" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="206.8" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="219.4" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="232.0" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="244.6" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="257.2" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="269.8" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="282.4" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="295.0" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="307.6" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="320.2" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="332.8" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="345.4" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="358.0" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="370.6" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="383.2" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="395.8" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="408.4" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="421.0" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="433.6" width="210" height="9" rx="3" fill="#1d3550"/>
+<rect x="0" y="446.2" width="210" height="9" rx="3" fill="#1d3550"/>
+<text x="218" y="127.6" fill="#eef5ff" font-size="12.5" font-weight="800">2</text>
+<text x="218" y="178.0" fill="#eef5ff" font-size="12.5" font-weight="800">6</text>
+<rect x="330" y="106" width="430" height="59" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="346" y="134" fill="#7be2f0" font-size="14.5" font-weight="800">1 · Take the last 2 and 3 tokens</text>
+<text x="346" y="153" fill="#aabed5" font-size="12.5">Case and spacing are folded together first</text>
+<rect x="330" y="179" width="430" height="59" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="346" y="207" fill="#7be2f0" font-size="14.5" font-weight="800">2 · Hash them</text>
+<text x="346" y="226" fill="#aabed5" font-size="12.5">8 hash heads for each length</text>
+<rect x="330" y="252" width="430" height="59" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="346" y="280" fill="#7be2f0" font-size="14.5" font-weight="800">3 · Read 16 memory rows</text>
+<text x="346" y="299" fill="#aabed5" font-size="12.5">32 numbers each, from prime-sized tables</text>
+<rect x="330" y="325" width="430" height="59" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="346" y="353" fill="#7be2f0" font-size="14.5" font-weight="800">4 · Gate by context</text>
+<text x="346" y="372" fill="#aabed5" font-size="12.5">Keeps only what fits the code so far</text>
+<rect x="330" y="398" width="430" height="59" rx="12" fill="#14324a" stroke="#7be2f0" stroke-width="1.5"/>
+<text x="346" y="426" fill="#eef5ff" font-size="14.5" font-weight="800">5 · Add to the stream</text>
+<text x="346" y="445" fill="#aabed5" font-size="12.5">Before layers 2 and 6</text>
+<g stroke="#7be2f0" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#v2-engram-a)"><path d="M545 165V176"/><path d="M545 238V249"/><path d="M545 311V322"/><path d="M545 384V395"/><path d="M188 58V101"/><path d="M545 58V101"/><path d="M328 428H282V173.5H238"/><path d="M282 173.5V123.1H238"/></g>
+</g>
+</svg>
+<ol class="cm-flow">
+<li><strong>1 · Take the last 2 and 3 tokens</strong><span>Case and spacing are folded together first, so Foo and foo share memory.</span></li>
+<li><strong>2 · Hash them</strong><span>Eight hash heads for each n-gram length.</span></li>
+<li><strong>3 · Read 16 memory rows</strong><span>Sixteen rows of 32 numbers, read from prime-sized tables.</span></li>
+<li><strong>4 · Gate by context</strong><span>A gate compares the memory with the hidden state and keeps what fits.</span></li>
+<li><strong>5 · Add to the stream</strong><span>The result is added to the hidden state before decoder layers 2 and 6.</span></li>
+</ol>
+<figcaption><strong>Figure 2.</strong> How Engram memory feeds CodeMind V2. Each token triggers a fixed number of table reads, however long the file is. One module sits before decoder layer 2 and another before layer 6, each with its own tables.</figcaption>
+</figure>
+
+  <p>Three choices adapt the published design to a model that is already trained:</p>
+  <ul class="dz-list">
+    <li><strong>A safe start.</strong> The output projection and the convolution begin at zero, so adding Engram changes nothing until training moves it.</li>
+    <li><strong>Two modules, early in the network.</strong> They sit before layers 2 and 6, following the placement the Engram paper found most effective.</li>
+    <li><strong>One residual stream.</strong> Qwen2 has a single stream, so each layer needs one gate instead of several.</li>
+  </ul>
+  <p>In this release the tables are loaded with the model. Moving them to system memory, which the Engram paper describes, is not implemented yet.</p>
+  <h3>2.2 Adapter experts in every layer</h3>
+  <p>Each of the 28 layers has four small adapter experts. A router picks two of them for every token, which lets the model specialize without four full copies of each layer.</p>
+  <h3>2.3 From V1 to V2</h3>
+  <div class="dz-table " tabindex="0" role="region" aria-label="What changed table"><table>
+<thead><tr><th scope="col">What changed</th><th scope="col">CodeMind V1</th><th scope="col">CodeMind V2</th></tr></thead>
+<tbody>
+<tr><th scope="row">Memory</th><td>None</td><td>Engram: 272M parameters of n-gram memory before layers 2 and 6</td></tr>
+<tr><th scope="row">Attention</th><td>96-token window in 21 of 28 layers</td><td>Full attention in all 28 layers</td></tr>
+<tr><th scope="row">Training context</th><td>512 tokens</td><td>Up to 12,000 tokens</td></tr>
+<tr><th scope="row">Adapter experts</th><td>Last 2 layers of the SFT model; none in the published DPO model</td><td>All 28 layers, kept in the final model</td></tr>
+<tr><th scope="row">Training data</th><td>2,000,000 fill-in-the-middle examples</td><td>241,640 examples with neighboring files from the same repository, 15.7% of them from real commits</td></tr>
+<tr><th scope="row">Preference pairs</th><td>402, including HumanEval problems</td><td>816 for the DPO study, with HumanEval removed</td></tr>
+<tr><th scope="row">Evaluation</th><td>18 local tasks</td><td>3,642 items per model, with confidence intervals and paired tests</td></tr>
+<tr><th scope="row">8-bit</th><td>Not benchmarked</td><td>Benchmarked on the full suite; scores match 16-bit</td></tr>
+</tbody></table></div>
+
+
+  <h2 id="evaluation">3. Evaluation</h2>
+  <p>I compared V2 with V1 and with the original Qwen2.5-Coder-1.5B Base. All models got the same prompts, with greedy decoding and full attention.</p>
+  <div class="v2-chart"><ul class="v2-legend"><li><span class="v2-dot is-v2" aria-hidden="true"></span>CodeMind V2</li><li><span class="v2-dot is-qwen" aria-hidden="true"></span>Qwen2.5-Coder-1.5B</li><li><span class="v2-dot is-v1" aria-hidden="true"></span>CodeMind V1</li></ul>
+<p class="v2-group">Filling gaps in real code (exact match)</p>
+<div class="v2-row"><p class="v2-row-label">Held-out repositories<small>1,000 gaps, development set</small></p><div class="v2-track" aria-label="Held-out repositories: CodeMind V1 10.4%, Qwen2.5-Coder-1.5B 28.1%, CodeMind V2 32.4%" role="group"><span class="v2-span" style="left:20.80%;width:44.00%"></span><span class="v2-dot is-v1" style="left:20.80%" tabindex="0" role="img" aria-label="CodeMind V1: 10.4%" data-tip="CodeMind V1: 10.4%"></span><span class="v2-dot is-qwen" style="left:56.20%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 28.1%" data-tip="Qwen2.5-Coder-1.5B: 28.1%"></span><span class="v2-dot is-v2" style="left:64.80%" tabindex="0" role="img" aria-label="CodeMind V2: 32.4%" data-tip="CodeMind V2: 32.4%"></span><b class="v2-val " style="left:64.80%" aria-hidden="true">32.4%</b></div></div>
+<div class="v2-row"><p class="v2-row-label">Real-FIM-Eval<small>1,600 commits, Jan–Feb 2025</small></p><div class="v2-track" aria-label="Real-FIM-Eval: CodeMind V1 1.8%, Qwen2.5-Coder-1.5B 4.1%, CodeMind V2 3.5%" role="group"><span class="v2-span" style="left:3.60%;width:4.60%"></span><span class="v2-dot is-v1" style="left:3.60%" tabindex="0" role="img" aria-label="CodeMind V1: 1.8%" data-tip="CodeMind V1: 1.8%"></span><span class="v2-dot is-qwen" style="left:8.20%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 4.1%" data-tip="Qwen2.5-Coder-1.5B: 4.1%"></span><span class="v2-dot is-v2" style="left:7.00%" tabindex="0" role="img" aria-label="CodeMind V2: 3.5%" data-tip="CodeMind V2: 3.5%"></span><b class="v2-val is-below" style="left:7.00%" aria-hidden="true">3.5%</b></div></div>
+<p class="v2-group">Writing code that passes tests</p>
+<div class="v2-row"><p class="v2-row-label">KodCode, held out<small>400 Python problems</small></p><div class="v2-track" aria-label="KodCode, held out: CodeMind V1 15.2%, Qwen2.5-Coder-1.5B 44.0%, CodeMind V2 12.8%" role="group"><span class="v2-span" style="left:25.60%;width:62.40%"></span><span class="v2-dot is-v1" style="left:30.40%" tabindex="0" role="img" aria-label="CodeMind V1: 15.2%" data-tip="CodeMind V1: 15.2%"></span><span class="v2-dot is-qwen" style="left:88.00%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 44.0%" data-tip="Qwen2.5-Coder-1.5B: 44.0%"></span><span class="v2-dot is-v2" style="left:25.60%" tabindex="0" role="img" aria-label="CodeMind V2: 12.8%" data-tip="CodeMind V2: 12.8%"></span><b class="v2-val is-left" style="left:25.60%" aria-hidden="true">12.8%</b></div></div>
+<div class="v2-row"><p class="v2-row-label">HumanEval, 4 languages<small>642 problems, not a clean test</small></p><div class="v2-track" aria-label="HumanEval, 4 languages: CodeMind V1 17.8%, Qwen2.5-Coder-1.5B 29.6%, CodeMind V2 14.3%" role="group"><span class="v2-span" style="left:28.60%;width:30.60%"></span><span class="v2-dot is-v1" style="left:35.60%" tabindex="0" role="img" aria-label="CodeMind V1: 17.8%" data-tip="CodeMind V1: 17.8%"></span><span class="v2-dot is-qwen" style="left:59.20%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 29.6%" data-tip="Qwen2.5-Coder-1.5B: 29.6%"></span><span class="v2-dot is-v2" style="left:28.60%" tabindex="0" role="img" aria-label="CodeMind V2: 14.3%" data-tip="CodeMind V2: 14.3%"></span><b class="v2-val is-left" style="left:28.60%" aria-hidden="true">14.3%</b></div></div>
+<div class="v2-row v2-axis" aria-hidden="true"><span></span><div class="v2-track"><i style="left:0%">0</i><i style="left:20%">10</i><i style="left:40%">20</i><i style="left:60%">30</i><i style="left:80%">40</i><i style="left:100%">50%</i></div></div></div>
+  <p class="cm-note">Share of items answered correctly. Higher is better. The four tests are not equally hard, so compare models within a row.</p>
+  <h3>3.1 Filling gaps in real code</h3>
+  <p>On held-out repositories, V2 writes the exact missing code more often than Qwen (115 wins to 72, p = 0.002). When it is not exact, it is closer: 72.4% edit similarity against 59.4%. On Real-FIM-Eval, which uses real commits from early 2025, V2 and Qwen are tied on exact match (p = 0.28). V2 is closer in edit similarity by 4.4 points [3.1–5.7], and Qwen is better on perplexity, the benchmark’s official measure.</p>
+  <div class="dz-table v2-results" tabindex="0" role="region" aria-label="Model table"><table>
+<thead><tr><th scope="col">Model</th><th scope="col" class="num">Held-out exact</th><th scope="col" class="num">Held-out similarity</th><th scope="col" class="num">Real-FIM exact</th><th scope="col" class="num">Real-FIM similarity</th><th scope="col" class="num">Real-FIM perplexity ↓</th></tr></thead>
+<tbody>
+<tr class=is-v2><th scope="row">CodeMind V2</th><td class="num">32.4% <small>[29.6–35.4]</small></td><td class="num">72.4%</td><td class="num">3.5% <small>[2.7–4.5]</small></td><td class="num">42.6%</td><td class="num">1.433</td></tr>
+<tr><th scope="row">Qwen2.5-Coder-1.5B</th><td class="num">28.1% <small>[25.4–31.0]</small></td><td class="num">59.4%</td><td class="num">4.1% <small>[3.3–5.2]</small></td><td class="num">38.2%</td><td class="num">1.254</td></tr>
+<tr><th scope="row">CodeMind V1</th><td class="num">10.4% <small>[8.7–12.4]</small></td><td class="num">56.8%</td><td class="num">1.8% <small>[1.2–2.5]</small></td><td class="num">37.4%</td><td class="num">1.818</td></tr>
+</tbody></table></div>
+
+  <p class="cm-note">95% confidence intervals in brackets. Perplexity is per character; lower is better. The held-out repositories come from the same source as the training data and were also used to choose between V2 versions, so treat that column as a development result.</p>
+  <h3 id="functions">3.2 Writing whole functions</h3>
+  <p>This is where V2 falls short. On 400 KodCode problems, Qwen solved 133 that V2 missed, and V2 solved 8 that Qwen missed. The cause is visible in the answers: the correct solutions have a median of 9 lines and Qwen writes 8, while V1 and V2 write 1. V1 already had this habit, V2 was trained on top of V1, and most of V2’s training gaps were short too.</p>
+  <div class="dz-table v2-results" tabindex="0" role="region" aria-label="Model table"><table>
+<thead><tr><th scope="col">Model</th><th scope="col" class="num">KodCode held-out</th><th scope="col" class="num">HumanEval, 4 languages</th></tr></thead>
+<tbody>
+<tr class=is-v2><th scope="row">CodeMind V2</th><td class="num">12.8% <small>[9.8–16.4]</small></td><td class="num">14.3% <small>[11.8–17.3]</small></td></tr>
+<tr><th scope="row">Qwen2.5-Coder-1.5B</th><td class="num">44.0% <small>[39.2–48.9]</small></td><td class="num">29.6% <small>[26.2–33.2]</small></td></tr>
+<tr><th scope="row">CodeMind V1</th><td class="num">15.2% <small>[12.1–19.1]</small></td><td class="num">17.8% <small>[15.0–20.9]</small></td></tr>
+</tbody></table></div>
+
+  <p class="cm-note">These 400 KodCode problems were not used in training. HumanEval is shown for reference only: V1’s preference training used HumanEval problems and V2 builds on V1. Both tests use a fill-in-the-middle prompt, so the scores are not comparable with published leaderboards.</p>
+  <h3>3.3 8-bit and preference training</h3>
+  <p>The 8-bit version matches the 16-bit one, so there is no accuracy reason to avoid it. Preference training (DPO) on 816 test-checked pairs did not improve gap filling. One pass did raise HumanEval from 14.3% to 18.4%, but that test is not clean for CodeMind, and KodCode showed no clear gain.</p>
+  <div class="dz-table v2-results" tabindex="0" role="region" aria-label="V2 version table"><table>
+<thead><tr><th scope="col">V2 version</th><th scope="col" class="num">Held-out exact</th><th scope="col" class="num">Real-FIM exact</th><th scope="col" class="num">KodCode</th><th scope="col" class="num">HumanEval</th></tr></thead>
+<tbody>
+<tr class=is-v2><th scope="row">SFT, 16-bit (candidate)</th><td class="num">32.4%</td><td class="num">3.5%</td><td class="num">12.8%</td><td class="num">14.3%</td></tr>
+<tr><th scope="row">SFT, 8-bit</th><td class="num">33.0%</td><td class="num">3.4%</td><td class="num">12.8%</td><td class="num">14.6%</td></tr>
+<tr><th scope="row">DPO, one pass</th><td class="num">32.2%</td><td class="num">3.6%</td><td class="num">14.2%</td><td class="num">18.4%</td></tr>
+<tr><th scope="row">DPO, two passes</th><td class="num">31.6%</td><td class="num">3.6%</td><td class="num">13.5%</td><td class="num">16.7%</td></tr>
+</tbody></table></div>
+
+
+  <h2 id="closer-look">4. A closer look at the gains</h2>
+  <p>V2’s advantage over Qwen on held-out repositories is concentrated in one-line gaps and in JavaScript (37 wins to 12). In Python the two are level.</p>
+  <div class="v2-chart"><ul class="v2-legend"><li><span class="v2-dot is-v2" aria-hidden="true"></span>CodeMind V2</li><li><span class="v2-dot is-qwen" aria-hidden="true"></span>Qwen2.5-Coder-1.5B</li><li><span class="v2-dot is-v1" aria-hidden="true"></span>CodeMind V1</li></ul>
+<p class="v2-group">By gap size</p>
+<div class="v2-row"><p class="v2-row-label">One line<small>529 gaps</small></p><div class="v2-track" aria-label="One line: CodeMind V1 11.7%, Qwen2.5-Coder-1.5B 37.2%, CodeMind V2 45.0%" role="group"><span class="v2-span" style="left:23.40%;width:66.60%"></span><span class="v2-dot is-v1" style="left:23.40%" tabindex="0" role="img" aria-label="CodeMind V1: 11.7%" data-tip="CodeMind V1: 11.7%"></span><span class="v2-dot is-qwen" style="left:74.40%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 37.2%" data-tip="Qwen2.5-Coder-1.5B: 37.2%"></span><span class="v2-dot is-v2" style="left:90.00%" tabindex="0" role="img" aria-label="CodeMind V2: 45.0%" data-tip="CodeMind V2: 45.0%"></span><b class="v2-val " style="left:90.00%" aria-hidden="true">45.0%</b></div></div>
+<div class="v2-row"><p class="v2-row-label">Two lines or more<small>471 gaps</small></p><div class="v2-track" aria-label="Two lines or more: CodeMind V1 8.9%, Qwen2.5-Coder-1.5B 17.8%, CodeMind V2 18.3%" role="group"><span class="v2-span" style="left:17.80%;width:18.80%"></span><span class="v2-dot is-v1" style="left:17.80%" tabindex="0" role="img" aria-label="CodeMind V1: 8.9%" data-tip="CodeMind V1: 8.9%"></span><span class="v2-dot is-qwen" style="left:35.60%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 17.8%" data-tip="Qwen2.5-Coder-1.5B: 17.8%"></span><span class="v2-dot is-v2" style="left:36.60%" tabindex="0" role="img" aria-label="CodeMind V2: 18.3%" data-tip="CodeMind V2: 18.3%"></span><b class="v2-val " style="left:36.60%" aria-hidden="true">18.3%</b></div></div>
+<p class="v2-group">By language</p>
+<div class="v2-row"><p class="v2-row-label">JavaScript<small>250 gaps</small></p><div class="v2-track" aria-label="JavaScript: CodeMind V1 6.8%, Qwen2.5-Coder-1.5B 27.2%, CodeMind V2 37.2%" role="group"><span class="v2-span" style="left:13.60%;width:60.80%"></span><span class="v2-dot is-v1" style="left:13.60%" tabindex="0" role="img" aria-label="CodeMind V1: 6.8%" data-tip="CodeMind V1: 6.8%"></span><span class="v2-dot is-qwen" style="left:54.40%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 27.2%" data-tip="Qwen2.5-Coder-1.5B: 27.2%"></span><span class="v2-dot is-v2" style="left:74.40%" tabindex="0" role="img" aria-label="CodeMind V2: 37.2%" data-tip="CodeMind V2: 37.2%"></span><b class="v2-val " style="left:74.40%" aria-hidden="true">37.2%</b></div></div>
+<div class="v2-row"><p class="v2-row-label">TypeScript<small>250 gaps</small></p><div class="v2-track" aria-label="TypeScript: CodeMind V1 9.6%, Qwen2.5-Coder-1.5B 27.6%, CodeMind V2 32.8%" role="group"><span class="v2-span" style="left:19.20%;width:46.40%"></span><span class="v2-dot is-v1" style="left:19.20%" tabindex="0" role="img" aria-label="CodeMind V1: 9.6%" data-tip="CodeMind V1: 9.6%"></span><span class="v2-dot is-qwen" style="left:55.20%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 27.6%" data-tip="Qwen2.5-Coder-1.5B: 27.6%"></span><span class="v2-dot is-v2" style="left:65.60%" tabindex="0" role="img" aria-label="CodeMind V2: 32.8%" data-tip="CodeMind V2: 32.8%"></span><b class="v2-val " style="left:65.60%" aria-hidden="true">32.8%</b></div></div>
+<div class="v2-row"><p class="v2-row-label">Java<small>250 gaps</small></p><div class="v2-track" aria-label="Java: CodeMind V1 15.6%, Qwen2.5-Coder-1.5B 32.4%, CodeMind V2 34.8%" role="group"><span class="v2-span" style="left:31.20%;width:38.40%"></span><span class="v2-dot is-v1" style="left:31.20%" tabindex="0" role="img" aria-label="CodeMind V1: 15.6%" data-tip="CodeMind V1: 15.6%"></span><span class="v2-dot is-qwen" style="left:64.80%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 32.4%" data-tip="Qwen2.5-Coder-1.5B: 32.4%"></span><span class="v2-dot is-v2" style="left:69.60%" tabindex="0" role="img" aria-label="CodeMind V2: 34.8%" data-tip="CodeMind V2: 34.8%"></span><b class="v2-val " style="left:69.60%" aria-hidden="true">34.8%</b></div></div>
+<div class="v2-row"><p class="v2-row-label">Python<small>250 gaps</small></p><div class="v2-track" aria-label="Python: CodeMind V1 9.6%, Qwen2.5-Coder-1.5B 25.2%, CodeMind V2 24.8%" role="group"><span class="v2-span" style="left:19.20%;width:31.20%"></span><span class="v2-dot is-v1" style="left:19.20%" tabindex="0" role="img" aria-label="CodeMind V1: 9.6%" data-tip="CodeMind V1: 9.6%"></span><span class="v2-dot is-qwen" style="left:50.40%" tabindex="0" role="img" aria-label="Qwen2.5-Coder-1.5B: 25.2%" data-tip="Qwen2.5-Coder-1.5B: 25.2%"></span><span class="v2-dot is-v2" style="left:49.60%" tabindex="0" role="img" aria-label="CodeMind V2: 24.8%" data-tip="CodeMind V2: 24.8%"></span><b class="v2-val is-left" style="left:49.60%" aria-hidden="true">24.8%</b></div></div>
+<div class="v2-row v2-axis" aria-hidden="true"><span></span><div class="v2-track"><i style="left:0%">0</i><i style="left:20%">10</i><i style="left:40%">20</i><i style="left:60%">30</i><i style="left:80%">40</i><i style="left:100%">50%</i></div></div></div>
+  <p class="cm-note">Exact match on the 1,000 held-out gaps. These breakdowns were made after seeing the results, so they are exploratory. Among the languages, only the JavaScript difference from Qwen is statistically clear on its own.</p>
+
+  <h2 id="training">5. Training</h2>
+  <figure class="dz-fig">
+<svg role="img" aria-labelledby="v2-train-t v2-train-d" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
+<title id="v2-train-t">CodeMind V2 training flow</title>
+<desc id="v2-train-d">Six steps. Corpus, supervised fine-tuning, sampling, running tests, preference training, and benchmarks that choose the release candidate.</desc>
+<defs><marker id="v2-train-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7be2f0"/></marker></defs>
+<g font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect x="0" y="10" width="220" height="120" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="16" y="38" fill="#7be2f0" font-size="14.5" font-weight="800">1 · Corpus</text>
+<text x="16" y="62" fill="#aabed5" font-size="12.5">241,640 examples from</text>
+<text x="16" y="81" fill="#aabed5" font-size="12.5">50,000 repositories</text>
+<text x="16" y="100" fill="#aabed5" font-size="12.5">and real commits</text>
+<rect x="270" y="10" width="220" height="120" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="286" y="38" fill="#7be2f0" font-size="14.5" font-weight="800">2 · Fine-tuning (SFT)</text>
+<text x="286" y="62" fill="#aabed5" font-size="12.5">15,000 steps, up to</text>
+<text x="286" y="81" fill="#aabed5" font-size="12.5">12,000 tokens, about</text>
+<text x="286" y="100" fill="#aabed5" font-size="12.5">11 hours on one GPU</text>
+<rect x="540" y="10" width="220" height="120" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="556" y="38" fill="#7be2f0" font-size="14.5" font-weight="800">3 · Sample answers</text>
+<text x="556" y="62" fill="#aabed5" font-size="12.5">16 per problem for</text>
+<text x="556" y="81" fill="#aabed5" font-size="12.5">1,773 problems in</text>
+<text x="556" y="100" fill="#aabed5" font-size="12.5">4 languages</text>
+<rect x="540" y="190" width="220" height="120" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="556" y="218" fill="#7be2f0" font-size="14.5" font-weight="800">4 · Run the tests</text>
+<text x="556" y="242" fill="#aabed5" font-size="12.5">28,368 programs run</text>
+<text x="556" y="261" fill="#aabed5" font-size="12.5">in Python, Node.js,</text>
+<text x="556" y="280" fill="#aabed5" font-size="12.5">TypeScript and Java</text>
+<rect x="270" y="190" width="220" height="120" rx="12" fill="#122338" stroke="#3c5975"/>
+<text x="286" y="218" fill="#7be2f0" font-size="14.5" font-weight="800">5 · Preference training</text>
+<text x="286" y="242" fill="#aabed5" font-size="12.5">816 pairs: one answer</text>
+<text x="286" y="261" fill="#aabed5" font-size="12.5">passed, one failed</text>
+<text x="286" y="280" fill="#aabed5" font-size="12.5">(DPO, 1 or 2 passes)</text>
+<rect x="0" y="190" width="220" height="120" rx="12" fill="#14324a" stroke="#7be2f0" stroke-width="1.5"/>
+<text x="16" y="218" fill="#eef5ff" font-size="14.5" font-weight="800">6 · Benchmark and pick</text>
+<text x="16" y="242" fill="#aabed5" font-size="12.5">SFT and both DPO</text>
+<text x="16" y="261" fill="#aabed5" font-size="12.5">versions compared;</text>
+<text x="16" y="280" fill="#aabed5" font-size="12.5">SFT is the candidate</text>
+<g stroke="#7be2f0" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#v2-train-a)"><path d="M222 70H266"/><path d="M492 70H536"/><path d="M650 132V186"/><path d="M538 250H494"/><path d="M268 250H224"/></g>
+</g>
+</svg>
+<ol class="cm-flow">
+<li><strong>1 · Corpus</strong><span>241,640 fill-in-the-middle examples from 50,000 repositories and real commits.</span></li>
+<li><strong>2 · Fine-tuning (SFT)</strong><span>15,000 steps with up to 12,000 tokens of context, about 11 hours on one GPU.</span></li>
+<li><strong>3 · Sample answers</strong><span>16 answers for each of 1,773 problems in four languages.</span></li>
+<li><strong>4 · Run the tests</strong><span>28,368 generated programs run against their tests.</span></li>
+<li><strong>5 · Preference training</strong><span>816 pairs in which one answer passed and one failed, used for DPO.</span></li>
+<li><strong>6 · Benchmark and pick</strong><span>SFT and both DPO versions compared on held-out repositories. SFT is the release candidate.</span></li>
+</ol>
+<figcaption><strong>Figure 3.</strong> From raw repositories to a release candidate. Preference training is part of the study, but the benchmarks did not favor it, so the candidate is the model from step 2.</figcaption>
+</figure>
+
+  <ul class="dz-list">
+    <li><strong>Corpus.</strong> Files from 50,000 repositories in The Stack v2, plus real commits from CommitPackFT. About 2% of repositories were held out.</li>
+    <li><strong>Fine-tuning.</strong> 15,000 steps of 16 examples on one AMD Instinct MI300X, in about 11 hours. The feed-forward layers, experts and Engram were trained, 1.44B parameters in total. Attention stayed frozen.</li>
+    <li><strong>Preference data.</strong> 600 KodCode problems for Python and 1,173 MBPP problems for the other languages. HumanEval was left out.</li>
+  </ul>
+  <p>The <a href="/codemind/v2/design/lld/">low-level design</a> lists every setting.</p>
+
+  <h2 id="limitations">6. Limitations</h2>
+  <ul class="dz-list">
+    <li><strong>Engram’s own effect is not isolated.</strong> V2 changed the memory, attention, context, experts and data together. I have not yet trained a V2 without Engram, so these results describe V2 as a whole.</li>
+    <li id="v1-note"><strong>† V1 was tested with full attention,</strong> the same setting as every other model here. V1 was trained with a 96-token window in most layers, which may lower its score in this comparison.</li>
+    <li><strong>Laptop speed and memory are not measured yet.</strong> The benchmarks ran on a data-center GPU.</li>
+    <li><strong>One training run.</strong> Results from other random seeds could differ.</li>
+    <li><strong>No comparison with Cursor or Codex.</strong> Nothing here shows how V2 ranks against them.</li>
+  </ul>
+
+  <h2 id="availability">7. Availability</h2>
+  <p>CodeMind V2 is planned for release on <time datetime="2026-12-23">23 December 2026</time>, for non-commercial use. The V2 weights are not published yet. V1 is available now.</p>
+  <div class="actions"><a class="btn btn-primary" href="https://github.com/su394611-del/Code-Mind" rel="noopener noreferrer" target="_blank">CodeMind on GitHub ↗</a><a class="btn btn-outline" href="/codemind/v2/design/hld/">Read the HLD</a><a class="btn btn-outline" href="/codemind/v2/design/lld/">Read the LLD</a></div>
+
+  <h2 id="references">References</h2>
+  <ol class="v2-refs">
+    <li id="ref-1">Cheng et al. (2026). <cite><a href="https://arxiv.org/abs/2601.07372">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a></cite>. The Engram module. CodeMind V2 is an independent implementation and is not affiliated with DeepSeek.</li>
+    <li>Gong et al. (2025). <cite><a href="https://arxiv.org/abs/2506.00204">Structure-Aware Fill-in-the-Middle Pretraining for Code</a></cite>. Introduces Real-FIM-Eval.</li>
+    <li>Bavarian et al. (2022). <cite><a href="https://arxiv.org/abs/2207.14255">Efficient Training of Language Models to Fill in the Middle</a></cite>.</li>
+    <li>Hui et al. (2024). <cite><a href="https://arxiv.org/abs/2409.12186">Qwen2.5-Coder Technical Report</a></cite>. The base model.</li>
+    <li>Lozhkov et al. (2024). <cite><a href="https://arxiv.org/abs/2402.19173">StarCoder 2 and The Stack v2: The Next Generation</a></cite>.</li>
+    <li>Muennighoff et al. (2023). <cite><a href="https://arxiv.org/abs/2308.07124">OctoPack: Instruction Tuning Code Large Language Models</a></cite>. Introduces CommitPackFT.</li>
+    <li>Xu et al. (2025). <cite><a href="https://arxiv.org/abs/2503.02951">KodCode: A Diverse, Challenging, and Verifiable Synthetic Dataset for Coding</a></cite>.</li>
+    <li>Cassano et al. (2022). <cite><a href="https://arxiv.org/abs/2208.08227">MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation</a></cite>.</li>
+    <li>Rafailov et al. (2023). <cite><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a></cite>.</li>
+  </ol>
+</main>
+<!-- ailab:footer:start --><footer class="ailab-footer"><section class="ailab-wrap ailab-invite" aria-labelledby="ailab-invite-title"><div class="ailab-invite-copy"><p class="ailab-group-label">Open to collaboration</p><h2 class="ailab-invite-title" id="ailab-invite-title">Let’s build the next experiment together</h2><p class="ailab-invite-text">I invite researchers, engineers, and open-source contributors around the world to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade GPUs and cloud GPUs.</p><p class="ailab-invite-text">I welcome inquiries about AI/ML engineering and research roles.</p></div><div class="ailab-invite-actions"><a class="ailab-invite-cta is-primary" href="/contact.html">Propose a collaboration <span aria-hidden="true">→</span></a><a class="ailab-invite-cta" href="/contact.html">Recruiter inquiries <span aria-hidden="true">→</span></a></div></section><div class="ailab-wrap ailab-footer-grid" data-columns="2"><div class="ailab-footer-brand"><a class="ailab-wordmark" href="/" aria-label="AI Lab home">SS <span aria-hidden="true">✳</span></a><p class="ailab-footer-about">Sudhanshu Shukla&#x27;s AI Lab: hands-on engineering and research on language models, retrieval, agents, training and inference.</p><p class="ailab-footer-note">Third-party notice. Codex is a trademark of OpenAI. Cursor is a trademark of Anysphere, Inc. CodeMind V2 has not been compared with either tool. <strong>Fill-in-the-Middle (FIM) research paper</strong> · Bavarian et al. (2022). <cite><a href="https://arxiv.org/abs/2207.14255">Efficient Training of Language Models to Fill in the Middle</a></cite>. <strong>Engram conditional memory research paper</strong> · Cheng et al. (2026). <cite><a href="https://arxiv.org/abs/2601.07372">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a></cite>.</p></div><nav class="ailab-footer-col ailab-col-projects" aria-label="Projects"><p class="ailab-group-label">Projects</p><ul><li><a href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM</a></li><li><a href="/RAG-service/">Multi-Tenant RAG Service</a></li><li><a href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph</a></li><li><a href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization</a></li><li><a href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP</a></li><li><a href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference</a></li><li><a href="/LLM-from-scratch/">Transformer Encoder from Scratch</a></li><li><a href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning</a></li><li><a href="/Transformers-Training/">Transformer Training &amp; Model Evaluation</a></li><li><a href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation</a></li><li><a href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span></a></li></ul></nav><nav class="ailab-footer-col ailab-col-lab" aria-label="AI Lab"><p class="ailab-group-label">AI Lab</p><ul><li><a href="/">AI Lab home</a></li><li><a href="/research/">Research</a></li><li><a href="/playground/">Model playground</a></li><li><a href="/codemind/">CodeMind</a></li><li><a href="/codemind/v2/" aria-current="page">CodeMind V2</a></li><li><a href="/oncotrace/">OncoTrace</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></nav><nav class="ailab-footer-col" aria-label="Elsewhere"><p class="ailab-group-label">Elsewhere</p><ul><li><a href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li><li><a href="https://huggingface.co/sudhanshu42844" target="_blank" rel="noopener noreferrer">Hugging Face <span aria-hidden="true">↗</span></a></li><li><a href="https://pypi.org/project/medsparse-playground/" target="_blank" rel="noopener noreferrer">PyPI: medsparse-playground <span aria-hidden="true">↗</span></a></li></ul></nav></div><div class="ailab-wrap ailab-footer-bottom"><p>© 2026 Sudhanshu Shukla. Source code is Apache-2.0 unless a repository says otherwise; see each repository for third-party notices.</p><div class="ailab-footer-actions"><span class="ailab-privacy-slot" data-privacy-settings></span><a class="ailab-top-link" href="/feed.xml" type="application/rss+xml"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M3 10a11 11 0 0 1 11 11M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> RSS Feed</a><a class="ailab-top-link" href="#ailab-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer><!-- ailab:footer:end -->
+</body>
+</html>
