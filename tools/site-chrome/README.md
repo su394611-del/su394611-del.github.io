@@ -19,6 +19,11 @@ Every page on su394611-del.github.io and its project sites uses the same header,
 footer of every page with the AI Lab footer, after the "Open to collaboration" box. It is skipped on the Contact
 page (which has its own form) and inside iframes. Styles are in `/assets/ailab-chrome.css` under `.ailab-inquiry`.
 
+## Back to home page link
+
+`/assets/ailab-chrome.js` adds a "Back to home page" link at the top of the footer on every page except the home page.
+Styles are in `/assets/ailab-chrome.css` under `.ailab-backhome`.
+
 ## Changing a link, project or section
 
 1. Edit `site.json`: projects (name, blurb, group, URL), header links, footer links, footer notes,

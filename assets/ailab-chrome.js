@@ -128,12 +128,26 @@
     });
   }
 
+  /* "Back to home page" link where the page content ends, on every page of this site and the
+   * project sites except the home page itself. Hidden with the footer inside iframes. */
+  function mountHomeLink() {
+    var footer = doc.querySelector('.ailab-footer');
+    if (!footer || footer.querySelector('.ailab-backhome')) return;
+    if (/^\/(index\.html)?$/.test(location.pathname)) return;
+    var nav = doc.createElement('nav');
+    nav.className = 'ailab-wrap ailab-backhome';
+    nav.setAttribute('aria-label', 'Back to home page');
+    nav.innerHTML = '<a class="ailab-invite-cta" href="/"><span aria-hidden="true">←</span> Back to home page</a>';
+    footer.insertBefore(nav, footer.firstChild);
+  }
+
   function ready(fn) {
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', fn); else fn();
   }
 
   ready(function () {
     mountInquiryForm();
+    mountHomeLink();
     mountNavigation();
     var bar = doc.querySelector('.ailab-subnav');
     var header = doc.querySelector('.ailab-header');
