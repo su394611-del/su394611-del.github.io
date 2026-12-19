@@ -46,6 +46,7 @@
 
   "research_previews": [
     {"key": "oncotrace", "name": "OncoTrace", "blurb": "Launched on 7 December 2026", "href": "/oncotrace/"},
+    {"key": "codemind-v2", "name": "CodeMind V2", "blurb": "Engram memory, 23 December 2026", "href": "/codemind/v2/"},
     {"key": "codemind", "name": "CodeMind", "blurb": "Coding model", "href": "/codemind/"}
   ],
 
@@ -53,6 +54,7 @@
     {"key": "research", "label": "Research", "href": "/research/"},
     {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/", "mobile_note": "Launched"},
     {"key": "codemind", "label": "CodeMind", "href": "/codemind/"},
+    {"key": "codemind-v2", "label": "CodeMind V2", "href": "/codemind/v2/"},
     {"key": "playground", "label": "Playground", "href": "/playground/"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"}
   ],
@@ -62,6 +64,7 @@
     {"key": "research", "label": "Research", "href": "/research/"},
     {"key": "playground", "label": "Model playground", "href": "/playground/"},
     {"key": "codemind", "label": "CodeMind", "href": "/codemind/"},
+    {"key": "codemind-v2", "label": "CodeMind V2", "href": "/codemind/v2/"},
     {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"},
     {"key": "privacy", "label": "Privacy", "href": "/privacy/"},
@@ -76,6 +79,7 @@
 
   "notes": {
     "codemind": "Third-party notice. Codex is a trademark of OpenAI. Cursor is a trademark of Anysphere, Inc. Both names identify tools in the planned CodeMind evaluation. <strong>Fill-in-the-Middle (FIM) research paper</strong> · Bavarian et al. (2022). <cite><a href=\"https://arxiv.org/abs/2207.14255\">Efficient Training of Language Models to Fill in the Middle</a></cite>. <strong>Engram conditional memory research paper</strong> · Cheng et al. (2026). <cite><a href=\"https://arxiv.org/abs/2601.07372\">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a></cite>.",
+    "codemind-v2": "Third-party notice. Codex is a trademark of OpenAI. Cursor is a trademark of Anysphere, Inc. CodeMind V2 has not been compared with either tool. <strong>Fill-in-the-Middle (FIM) research paper</strong> · Bavarian et al. (2022). <cite><a href=\"https://arxiv.org/abs/2207.14255\">Efficient Training of Language Models to Fill in the Middle</a></cite>. <strong>Engram conditional memory research paper</strong> · Cheng et al. (2026). <cite><a href=\"https://arxiv.org/abs/2601.07372\">Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models</a></cite>.",
     "medsparse": "<strong>Not medical advice</strong> or a clinically validated system. MedSparse Healthcare is a custom Mixtral-<em>inspired</em> sparse Mixture-of-Experts model, built and trained from scratch. It does not use or distribute official Mistral AI or Mixtral weights, and it is not affiliated with or endorsed by Mistral AI.",
     "market": "<strong>Simulation only.</strong> Fictional quotes, synthetic news and non-executing trade actions. Nothing here is investment advice or a live trading service."
   },
@@ -98,6 +102,9 @@
     {"repo": "su394611-del.github.io", "file": "codemind/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind", "simple": true},
     {"repo": "su394611-del.github.io", "file": "codemind/design/hld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "codemind/design/lld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind", "simple": true, "embeddable": true},
+    {"repo": "su394611-del.github.io", "file": "codemind/v2/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
+    {"repo": "su394611-del.github.io", "file": "codemind/v2/design/hld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
+    {"repo": "su394611-del.github.io", "file": "codemind/v2/design/lld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
     {"repo": "su394611-del.github.io", "file": "oncotrace/index.html", "kind": "page", "skip_to": "ailab-content", "current": "oncotrace", "simple": true, "show_preview_date": true},
     {"repo": "su394611-del.github.io", "file": "oncotrace/preview/index.html", "kind": "page", "skip_to": "ailab-content", "current": "oncotrace", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "privacy/index.html", "kind": "page", "skip_to": "ailab-content", "current": "privacy", "simple": true},
