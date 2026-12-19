@@ -217,6 +217,7 @@ html:has(.ailab-menu[open], .ailab-dd[open]) #ss-privacy-notice { display: none 
   padding: 56px 0 0; border: 0; border-top: 1px solid #243b53;
   background: #091322; color: var(--ailab-dim); font-size: 13px; line-height: 1.6;
 }
+.ailab-backhome { margin-bottom: 28px !important; }
 .ailab-invite {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;
   margin-bottom: 48px !important; padding: 28px 32px !important;
