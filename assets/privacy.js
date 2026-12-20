@@ -118,7 +118,8 @@
     if (spacer && 'ResizeObserver' in window) new ResizeObserver(fitSpacer).observe(panel);
     refresh = () => {
       const signal = privacySignal();
-      panel.hidden = !slot && !reopened && (memo !== null || signal);
+      // Ask only when there is a counter to ask about; the footer's "Privacy settings" button still opens the card.
+      panel.hidden = !slot && !reopened && (!COUNTER || memo !== null || signal);
       settings.hidden = Boolean(slot) || (!panel.hidden && !reopened);
       settings.setAttribute('aria-expanded', String(!panel.hidden));
       allow.disabled = signal;
