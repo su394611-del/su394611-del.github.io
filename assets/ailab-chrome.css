@@ -373,7 +373,8 @@ html:not(.is-embedded) body.ailab-page > main {
   .ailab-footer-col ul { gap: 0; }
   .ailab-footer-col a { display: inline-block; padding-block: 8px; overflow-wrap: anywhere; }
   .ailab-menu { display: block; }
-  .ailab-subnav-title { max-width: 200px; }
+  /* A cut-off project name helps nobody; the header above already says where you are. */
+  .ailab-subnav-title { display: none; }
 }
 @media (max-width: 640px) {
   .ailab-wrap { width: calc(100% - 32px); }
@@ -410,3 +411,6 @@ html:not(.is-embedded) body.ailab-page > main {
 }
 
 .ailab-footer-grid[data-columns="3"] { --ailab-cols: 3; }
+
+/* Sideways-scrolling code and tables that ailab-chrome.js makes focusable. */
+.ailab-scroller:focus-visible { outline: 3px solid #95eaff; outline-offset: -3px; }

@@ -52,7 +52,7 @@
   var worker = null;
   function getWorker() {
     if (worker) return worker;
-    var instance = new Worker('worker-src.js?v=20261208-onco1');
+    var instance = new Worker('worker-src.js?v=20261220-fix1');
     worker = instance;
     instance.onmessage = function (e) { if (worker === instance) onWorkerMessage(e); };
     instance.onerror = function (e) { if (worker === instance) recoverWorker(e.message); };

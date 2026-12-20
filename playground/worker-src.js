@@ -58,10 +58,22 @@ async function fetchCached(url, onProgress, cacheable) {
   return buf;
 }
 
+async function dropOldRevisions(repo, base) {
+  // Weights are cached per Hub commit. Remove older commits of this model, or every release would leave ~160 MB behind.
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    for (const req of await cache.keys()) {
+      if (req.url.startsWith(`https://huggingface.co/${repo}/resolve/`) && !req.url.startsWith(base)) await cache.delete(req);
+    }
+  } catch (e) { /* cleaning up is optional */ }
+}
+
+let wanted = null;  // the large model asked for most recently
 async function load({ key, repo, kind }) {
   if (models.has(key)) { const m = models.get(key); post({ type: 'ready', key, ctx: m.model.maxLen, cached: true }); return; }
   if (kind !== 'gpt2') {
     // Keep at most one 155-162 MB MedSparse model in memory.
+    wanted = key;
     for (const [k, m] of models) if (m.kind !== 'gpt2') { models.delete(k); post({ type: 'unloaded', key: k }); }
   }
   const rev = await resolveRevision(repo);
@@ -83,6 +95,9 @@ async function load({ key, repo, kind }) {
   const model = kind === 'medsparse-v2' ? new E2.MixtralModel(cfg, tensors)
     : kind === 'mixtral' ? new E.MixtralModel(cfg, tensors) : new E.GPT2Model(cfg, tensors);
   if (tok.size !== model.V) throw new Error(`Tokenizer has ${tok.size} tokens but the model expects ${model.V}`);
+  if (cacheable) await dropOldRevisions(repo, base);
+  // Another large model was requested while this one was downloading: leave this one in the browser cache only.
+  if (kind !== 'gpt2' && wanted !== key) { post({ type: 'unloaded', key }); return; }
   models.set(key, { kind, model, tok, cfg, rev });
   post({ type: 'ready', key, ctx: model.maxLen, cached: fromCache, rev });
 }

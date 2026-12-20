@@ -43,6 +43,13 @@
     if (!window.fetch || !window.FormData) return; /* very old browser: plain POST to Formspree */
     event.preventDefault();
 
+    /* A value made only of spaces passes "required", so trim before checking. */
+    ['name', 'email', 'message'].forEach(function (key) {
+      var field = form.elements.namedItem(key);
+      field.value = field.value.trim();
+    });
+    if (!form.reportValidity()) return;
+
     /* Split so a find-and-replace of the placeholder in this file doesn't also rewrite this check. */
     if (form.action.indexOf('YOUR_' + 'FORM_ID') !== -1) {
       setStatus('This form isn’t connected yet. Add your Formspree form ID to contact.html.', 'error');
