@@ -132,9 +132,9 @@ def render_header(site, page):
     header = (
         f'{skip}<header class="ailab-header{" ailab-sticky" if sticky else ""}" id="{esc(top_id)}">'
         '<div class="ailab-wrap ailab-bar">'
-        f'<a class="ailab-brand" href="/" aria-label="{esc(site["owner"])}\'s AI Lab home">'
+        f'<a class="ailab-brand" href="/" aria-label="{esc(site["owner"])} {esc(site["tagline"])} home">'
         '<span class="ailab-mark" aria-hidden="true">SS</span>'
-        f'<span class="ailab-brand-text"><strong>{esc(site["owner"])}</strong><small>{esc(site["tagline"])}</small></span></a>'
+        f'<span class="ailab-brand-text"><strong>{esc(site["owner"])}</strong> <small>{esc(site["tagline"])}</small></span></a>'
         f'<nav class="ailab-nav" aria-label="AI Lab">{render_dropdown(site, current)}{nav_links}{gh}</nav>'
         f'<details class="ailab-menu"><summary>{MENU_ICON}<span>Menu</span></summary>'
         '<nav class="ailab-menu-panel" aria-label="AI Lab menu">'
@@ -184,7 +184,7 @@ def render_footer(site, page):
         cols.append(f'<nav class="ailab-footer-col" aria-label="This project"><p class="ailab-group-label">This project</p><ul>{"".join(own)}</ul></nav>')
 
     lab = "".join(li(l["label"], l["href"], cur=(current == l["key"]), badge=l.get("badge")) for l in site["lab_links"])
-    cols.append(f'<nav class="ailab-footer-col ailab-col-lab" aria-label="AI Lab"><p class="ailab-group-label">AI Lab</p><ul>{lab}</ul></nav>')
+    cols.append(f'<nav class="ailab-footer-col ailab-col-lab" aria-label="AI Lab pages"><p class="ailab-group-label">AI Lab</p><ul>{lab}</ul></nav>')
     other = "".join(li(l["label"], l["href"]) for l in site["elsewhere_links"])
     cols.append(f'<nav class="ailab-footer-col" aria-label="Elsewhere"><p class="ailab-group-label">Elsewhere</p><ul>{other}</ul></nav>')
 
@@ -209,7 +209,7 @@ def render_footer(site, page):
         f'{invite_html}'
         f'<div class="ailab-wrap ailab-footer-grid" data-columns="{small_cols}">'
         '<div class="ailab-footer-brand">'
-        '<a class="ailab-wordmark" href="/" aria-label="AI Lab home">SS <span aria-hidden="true">✳</span></a>'
+        '<a class="ailab-wordmark" href="/" aria-label="SS AI Lab home">SS <span aria-hidden="true">✳</span></a>'
         f'<p class="ailab-footer-about">{esc(site["about"])}</p>{note_html}</div>'
         f'{"".join(cols)}</div>'
         f'<div class="ailab-wrap ailab-footer-bottom"><p>{esc(site["copyright"])}</p>'

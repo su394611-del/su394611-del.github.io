@@ -56,6 +56,16 @@ async function fetchCached(url, onProgress, cacheable) {
   return buf;
 }
 
+async function dropOldRevisions(repo, base) {
+  // Weights are cached per Hub commit. Remove older commits of this model, or every release would leave ~160 MB behind.
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    for (const req of await cache.keys()) {
+      if (req.url.startsWith(`https://huggingface.co/${repo}/resolve/`) && !req.url.startsWith(base)) await cache.delete(req);
+    }
+  } catch (e) { /* cleaning up is optional */ }
+}
+
 async function load({ repo }) {
   if (loaded && loaded.repo === repo) { post({ type: 'ready', ctx: loaded.model.maxLen, cached: true, rev: loaded.rev }); return; }
   const rev = await resolveRevision(repo);
@@ -75,6 +85,7 @@ async function load({ repo }) {
   post({ type: 'progress', got: weights.byteLength, total: weights.byteLength, cached: fromCache, preparing: true });
   const model = new E.MixtralModel(cfg, E.parseSafetensors(weights));
   if (tok.size !== model.V) throw new Error(`Tokenizer has ${tok.size} tokens but the model expects ${model.V}`);
+  if (cacheable) await dropOldRevisions(repo, base);
   loaded = { repo, model, tok, rev };
   post({ type: 'ready', ctx: model.maxLen, cached: fromCache, rev });
 }

@@ -88,13 +88,13 @@
       '</div>' +
       '<form class="fs-form ailab-inquiry-form" action="' + INQUIRY_ENDPOINT + '" method="POST" novalidate>' +
         '<div class="fs-field"><label class="fs-label" for="ailab-inq-name">Name</label>' +
-          '<input class="fs-input" id="ailab-inq-name" name="name" autocomplete="name" required></div>' +
+          '<input class="fs-input" id="ailab-inq-name" name="name" autocomplete="name" maxlength="100" required></div>' +
         '<div class="fs-field"><label class="fs-label" for="ailab-inq-email">Email Address</label>' +
-          '<input class="fs-input" id="ailab-inq-email" name="email" type="email" autocomplete="email" required></div>' +
+          '<input class="fs-input" id="ailab-inq-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>' +
         '<div class="fs-field"><label class="fs-label" for="ailab-inq-number">Phone Number <span>(optional)</span></label>' +
-          '<input class="fs-input" id="ailab-inq-number" name="number" type="tel" autocomplete="tel"></div>' +
+          '<input class="fs-input" id="ailab-inq-number" name="number" type="tel" autocomplete="tel" maxlength="40"></div>' +
         '<div class="fs-field ailab-inquiry-wide"><label class="fs-label" for="ailab-inq-message">Inquiry Message</label>' +
-          '<textarea class="fs-textarea" id="ailab-inq-message" name="message" rows="4" required></textarea></div>' +
+          '<textarea class="fs-textarea" id="ailab-inq-message" name="message" rows="4" maxlength="5000" required></textarea></div>' +
         '<input type="hidden" name="page">' +
         '<input type="hidden" name="_subject">' +
         '<div class="ailab-inquiry-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>' +
@@ -108,8 +108,6 @@
     if (invite) invite.parentNode.insertBefore(section, invite.nextSibling);
     else footer.insertBefore(section, footer.firstChild);
 
-    if (location.hash === '#contact') section.scrollIntoView();
-
     var form = section.querySelector('form');
     var status = section.querySelector('.ailab-inquiry-status');
     var button = section.querySelector('.fs-button');
@@ -122,11 +120,13 @@
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      // A value made only of spaces passes "required", so trim before checking.
+      ['name', 'email', 'message'].forEach(function (key) { form.elements[key].value = form.elements[key].value.trim(); });
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      form.elements.page.value = location.href;
+      form.elements.page.value = location.origin + location.pathname; // no query string or #fragment
       form.elements._subject.value = 'AI Lab inquiry: ' + (doc.title || location.pathname);
       button.disabled = true;
       setStatus('Sending…');
@@ -183,6 +183,55 @@
     link.parentNode.replaceChild(box, link);
   }
 
+  /* Keep a #section link on target. Embedded frames load and grow after the jump, which used to leave the
+   * visitor far from the section they asked for. Stops at the first sign of the visitor scrolling. */
+  function holdAnchor() {
+    var target = null, timer = 0, frame = 0;
+    var observer = 'ResizeObserver' in window ? new ResizeObserver(align) : null;
+    function align() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+    }
+    function release() {
+      target = null;
+      clearTimeout(timer);
+      if (observer) observer.disconnect();
+    }
+    function hold(hash, jump) {
+      release();
+      var id = '';
+      try { id = decodeURIComponent((hash || '').slice(1)); } catch (e) { return; }
+      var el = id && doc.getElementById(id);
+      if (!el || el.closest('.ailab-header')) return;
+      target = el;
+      if (observer) observer.observe(doc.body);
+      if (jump) align();
+      timer = setTimeout(release, 5000);
+    }
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (type) {
+      window.addEventListener(type, release, { passive: true, capture: true });
+    });
+    doc.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="#"]');
+      if (link && !event.defaultPrevented) setTimeout(function () { hold(link.getAttribute('href'), false); }, 700);
+    });
+    if (location.hash.length > 1) hold(location.hash, true);
+  }
+
+  /* Code blocks and wide tables scroll sideways; make them reachable with the keyboard (Safari does not do this itself). */
+  function focusScrollers() {
+    doc.querySelectorAll('pre, div, section').forEach(function (el) {
+      if (el.scrollWidth <= el.clientWidth + 1 || !el.clientWidth) return;
+      if (el.hasAttribute('tabindex') || el.closest('.ailab-header, .ailab-subnav, .ailab-footer')) return;
+      if (!/auto|scroll/.test(getComputedStyle(el).overflowX)) return;
+      if (el.querySelector('a[href], button, input, select, textarea, [tabindex]')) return;
+      el.tabIndex = 0;
+      el.classList.add('ailab-scroller');
+    });
+  }
+
   function ready(fn) {
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', fn); else fn();
   }
@@ -193,6 +242,10 @@
     upgradeCodeMindLink(doc.querySelector('.ailab-nav'), false);
     upgradeCodeMindLink(doc.querySelector('.ailab-menu-links'), true);
     mountNavigation();
+    holdAnchor();
+    focusScrollers();
+    var resizing = 0;
+    window.addEventListener('resize', function () { clearTimeout(resizing); resizing = setTimeout(focusScrollers, 200); });
     var bar = doc.querySelector('.ailab-subnav');
     var header = doc.querySelector('.ailab-header');
     if (!bar || !('IntersectionObserver' in window)) return;
