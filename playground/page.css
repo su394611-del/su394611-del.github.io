@@ -95,4 +95,4 @@
   .field.cm-gap, .settings.cm-gap { margin-top: 18px; }
   .cm-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.55; tab-size: 4; }
   .cm-mid { color: var(--green); background: rgba(135, 228, 199, .10); border-radius: 3px; }
-  .cm-demo.cm-offline > :not(.cm-notice):not(.loader) { display: none; }
+  .cm-demo.cm-offline > :not(.loader) { display: none; }  /* no demo server yet: show only the status line */

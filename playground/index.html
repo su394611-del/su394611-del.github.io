@@ -7,19 +7,19 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#070e1c" name="theme-color"/>
 <meta content="Sudhanshu Shukla" name="author"/>
-<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs on a demo server." name="description"/>
+<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs in Colab." name="description"/>
 <link href="https://su394611-del.github.io/playground/" rel="canonical"/>
 <title>Model Playground | Sudhanshu Shukla</title>
 <meta content="website" property="og:type"/>
 <meta content="Model Playground | Sudhanshu Shukla" property="og:title"/>
-<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs on a demo server." property="og:description"/>
+<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs in Colab." property="og:description"/>
 <meta content="https://su394611-del.github.io/playground/" property="og:url"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Model Playground | Sudhanshu Shukla" name="twitter:title"/>
-<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs on a demo server." name="twitter:description"/>
+<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs in Colab." name="twitter:description"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 
@@ -36,7 +36,7 @@
   <header class="standalone-only">
     <p class="kicker">MODEL PLAYGROUND</p>
     <h1>Run my models <span class="grad">in your browser.</span></h1>
-    <p class="lede">Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three checkpoints of the MedSparse model, or the separate Tiny GPT model in your browser. OncoTrace is the newest: a 40.6M-parameter MoE aligned with DPO for cancer-vaccine and tumour-immunology questions. The MedSparse checkpoints cover pretraining, medical fine-tuning, and fine-tuning on 5.8M MIRIAD medical Q&amp;A pairs. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind">try CodeMind</a> live on a demo server or in Colab.</p>
+    <p class="lede">Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three checkpoints of the MedSparse model, or the separate Tiny GPT model in your browser. OncoTrace is the newest: a 40.6M-parameter MoE aligned with DPO for cancer-vaccine and tumour-immunology questions. The MedSparse checkpoints cover pretraining, medical fine-tuning, and fine-tuning on 5.8M MIRIAD medical Q&amp;A pairs. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind">try CodeMind</a> in Colab.</p>
   </header>
 <section class="standalone-only" aria-labelledby="playground-install-title" id="playground-install">
   <h2 id="playground-install-title">Run the playground on your computer</h2>
@@ -87,7 +87,7 @@ medsparse-playground</code></pre>
   <section class="card panel" id="codemind" aria-labelledby="codemind-title">
     <div class="model-head">
       <div><h2 id="codemind-title">CodeMind 1.5B · Code completion</h2>
-        <p>Give CodeMind the code before and after your cursor and it fills in the middle. Try it live below, or run the notebook in Colab to use the published FP32 checkpoint on your own runtime.</p></div>
+        <p>Give CodeMind the code before and after your cursor and it fills in the middle. Run the notebook in Colab to try it with the published FP32 checkpoint on your own runtime.</p></div>
       <a class="model-card" href="https://huggingface.co/sudhanshu42844/codemind-1.5b-fp32" target="_blank" rel="noopener noreferrer">Model weights ↗</a>
     </div>
     <div class="cm-demo" id="cm-demo" data-api="">
@@ -121,6 +121,7 @@ medsparse-playground</code></pre>
 
 
 <script src="/playground/page-behavior.js?v=20261220-fix1" defer></script>
+<script src="/playground/codemind-demo.js?v=20261221" defer></script>
 
 </body>
 </html>
