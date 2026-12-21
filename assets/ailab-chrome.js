@@ -53,6 +53,59 @@
    * and inside iframes. Sends to Formspree in the background so visitors stay on the page. */
   var INQUIRY_ENDPOINT = 'https://formspree.io/f/xdezegee';
 
+  /* Google reCAPTCHA v2 ("I'm not a robot" checkbox) for both contact forms. The secret key lives in Formspree
+   * (form Settings → CAPTCHA → Custom reCAPTCHA), which checks the g-recaptcha-response field. Google's script
+   * loads only once a visitor starts using a form, so pages that are only read never contact Google.
+   * Every page with a form must allow it in its Content-Security-Policy:
+   *   script-src … https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/
+   *   frame-src  … https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ */
+  var RECAPTCHA_SITE_KEY = '6LcvQk0uAAAAAK_E4IenfrMkcu7Ke6JgAr40L9WY';
+  var captchaScript = null;
+
+  function loadCaptcha() {
+    if (captchaScript) return captchaScript;
+    captchaScript = new Promise(function (resolve, reject) {
+      if (window.grecaptcha && window.grecaptcha.render) { resolve(window.grecaptcha); return; }
+      window.__ailabCaptchaReady = function () { resolve(window.grecaptcha); };
+      var script = doc.createElement('script');
+      script.src = 'https://www.google.com/recaptcha/api.js?onload=__ailabCaptchaReady&render=explicit';
+      script.async = true;
+      script.onerror = function () { captchaScript = null; script.remove(); reject(new Error('reCAPTCHA did not load')); };
+      doc.head.appendChild(script);
+    });
+    return captchaScript;
+  }
+
+  /* Puts the checkbox in `slot` the first time someone focuses or taps inside `form`.
+   * Returns { ready(): Promise, token(): string, reset() }. */
+  function attachCaptcha(form, slot) {
+    var widget = null;
+    var rendering = null;
+    function ready() {
+      if (rendering) return rendering;
+      rendering = loadCaptcha().then(function (grecaptcha) {
+        if (widget === null) {
+          widget = grecaptcha.render(slot, { sitekey: RECAPTCHA_SITE_KEY, theme: 'dark' }); // the site is dark-only
+          slot.classList.add('is-ready');
+        }
+        return grecaptcha;
+      }, function (error) { rendering = null; throw error; });
+      return rendering;
+    }
+    function start() {
+      ready().catch(function () { /* reported when the visitor presses send */ });
+      ['focusin', 'pointerdown'].forEach(function (type) { form.removeEventListener(type, start); });
+    }
+    ['focusin', 'pointerdown'].forEach(function (type) { form.addEventListener(type, start); });
+    return {
+      ready: ready,
+      token: function () { return widget !== null && window.grecaptcha ? window.grecaptcha.getResponse(widget) : ''; },
+      reset: function () { if (widget !== null && window.grecaptcha) window.grecaptcha.reset(widget); }
+    };
+  }
+
+  window.AILabCaptcha = { attach: attachCaptcha };
+
   /* Project pages stamped earlier still have their own "contact" section with a second form in an iframe.
    * The footer form replaces it, so there is one contact form per page. */
   function removeOldContactSection() {
@@ -98,6 +151,7 @@
         '<input type="hidden" name="page">' +
         '<input type="hidden" name="_subject">' +
         '<div class="ailab-inquiry-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>' +
+        '<div class="ailab-captcha ailab-inquiry-wide"></div>' +
         '<div class="fs-button-group ailab-inquiry-wide">' +
           '<button class="fs-button" type="submit">Submit</button>' +
           '<p class="ailab-inquiry-status" role="status" aria-live="polite">Sent via Formspree. Your details are only used to reply to you.</p>' +
@@ -112,6 +166,7 @@
     var status = section.querySelector('.ailab-inquiry-status');
     var button = section.querySelector('.fs-button');
     var note = status.textContent;
+    var captcha = attachCaptcha(form, section.querySelector('.ailab-captcha'));
 
     function setStatus(text, kind) {
       status.textContent = text;
@@ -124,6 +179,14 @@
       ['name', 'email', 'message'].forEach(function (key) { form.elements[key].value = form.elements[key].value.trim(); });
       if (!form.checkValidity()) {
         form.reportValidity();
+        return;
+      }
+      if (!captcha.token()) {
+        captcha.ready().then(function () {
+          setStatus('Please tick “I’m not a robot”, then press Submit.', 'error');
+        }, function () {
+          setStatus('The spam check couldn’t load. Please reload the page or turn off any content blocker, then try again.', 'error');
+        });
         return;
       }
       form.elements.page.value = location.origin + location.pathname; // no query string or #fragment
@@ -139,7 +202,7 @@
         .catch(function () {
           setStatus('Sorry, the message could not be sent. Please try again or use the Contact page.', 'error');
         })
-        .then(function () { button.disabled = false; });
+        .then(function () { captcha.reset(); button.disabled = false; }); // a reCAPTCHA token works only once
     });
     form.addEventListener('input', function () {
       if (status.classList.contains('is-error')) setStatus(note);

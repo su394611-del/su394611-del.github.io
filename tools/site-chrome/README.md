@@ -21,6 +21,13 @@ page (which has the same form in its own layout, sent to the same endpoint) and 
 contact form on the sites: the script also removes the older iframe contact section from project pages stamped
 earlier, and gives the footer form the `#contact` anchor. Styles are in `/assets/ailab-chrome.css` under `.ailab-inquiry`.
 
+Both forms carry a Google reCAPTCHA v2 checkbox (site key in `/assets/ailab-chrome.js`, secret key in Formspree under
+the form's Settings → CAPTCHA → Custom reCAPTCHA). Google's script loads only once a visitor starts on a form. Any page
+that shows a form must allow reCAPTCHA in its `Content-Security-Policy` meta tag:
+`script-src … https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/` and
+`frame-src … https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/`. A new page without these
+shows the form but can't send it.
+
 ## Back to home page link
 
 `/assets/ailab-chrome.js` adds a "Back to home page" link at the top of the footer on every page except the home page.
