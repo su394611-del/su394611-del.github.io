@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <link rel="preconnect" href="https://huggingface.co">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; frame-src 'none'; worker-src 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; script-src-attr 'none'; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self'; form-action 'none'">
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#070e1c" name="theme-color"/>
 <meta content="Sudhanshu Shukla" name="author"/>
@@ -42,6 +42,7 @@
   <section>
     <h2><small>01</small> Cookies</h2>
     <p>None. Neither this AI Lab site nor any of its project sites sets a cookie. To check, open your browser's console on any page and run <code>document.cookie</code>. It returns an empty string.</p>
+    <p>The one exception comes from Google, not this site: if you start filling in a contact form, the reCAPTCHA spam check loads and Google may set a cookie under google.com (see section 05).</p>
   </section>
 
   <section>
@@ -87,6 +88,7 @@
       <li><strong>GitHub Pages</strong> hosts every page. Like any web host, GitHub receives your IP address to deliver the page and handles it under its own privacy statement.</li>
       <li><strong>jsDelivr</strong> is contacted only by the CDN demo pages under /cdn/. Vue and the Mermaid diagram library are hosted with the site.</li>
       <li><strong>Formspree</strong> receives what you type into the contact form, and only when you press send.</li>
+      <li><strong>Google reCAPTCHA</strong> shows the “I’m not a robot” check on the contact forms. It loads only once you start filling in a form, and Google may then set its own reCAPTCHA cookie under google.com. Google’s <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" rel="noopener noreferrer">Terms of Service</a> apply to it.</li>
       <li><strong>Hugging Face</strong> serves the model files, and only when you start the in-browser model playground.</li>
     </ul>
     <p>None of these services is used here for advertising, social tracking or profiling.</p>

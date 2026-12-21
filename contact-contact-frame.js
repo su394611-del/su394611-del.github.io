@@ -8,6 +8,12 @@
   var baseSubject = subject.defaultValue;
   var embedded = window.self !== window.top;
 
+  /* reCAPTCHA checkbox, from /assets/ailab-chrome.js (a deferred script, so it is ready by DOMContentLoaded). */
+  var captcha = null;
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.AILabCaptcha) captcha = window.AILabCaptcha.attach(form, document.getElementById('cf-captcha'));
+  });
+
   /* Project pages embed this form as /contact.html?from=<repo-name>; tag the message with it. */
   var source = '';
   try { source = new URLSearchParams(window.location.search).get('from') || ''; } catch (e) { source = ''; }
@@ -56,6 +62,19 @@
       return;
     }
 
+    if (!captcha) {
+      setStatus('The spam check couldn’t load. Please reload the page and try again.', 'error');
+      return;
+    }
+    if (!captcha.token()) {
+      captcha.ready().then(function () {
+        setStatus('Please tick “I’m not a robot”, then press Send message.', 'error');
+      }, function () {
+        setStatus('The spam check couldn’t load. Please reload the page or turn off any content blocker, then try again.', 'error');
+      });
+      return;
+    }
+
     var nameField = form.elements.namedItem('name');
     var name = nameField ? nameField.value.trim() : '';
     subject.value = baseSubject + (source ? ' — ' + source : '') + (name ? ' — ' + name : '');
@@ -84,7 +103,7 @@
       .catch(function () {
         setStatus('Network error. Please check your connection and try again.', 'error');
       })
-      .then(function () { setBusy(false); });
+      .then(function () { captcha.reset(); setBusy(false); }); // a reCAPTCHA token works only once
   });
 
   if (embedded) {

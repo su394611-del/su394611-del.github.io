@@ -300,6 +300,8 @@ html:has(.ailab-menu[open], .ailab-dd[open]) #ss-privacy-notice { display: none 
 .ailab-footer .ailab-inquiry-status.is-success { color: #86efac; }
 .ailab-footer .ailab-inquiry-status.is-error { color: #fca5a5; }
 .ailab-inquiry-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* reCAPTCHA checkbox (304×78), drawn once the visitor starts on the form; space is kept so nothing jumps. */
+.ailab-inquiry .ailab-captcha { min-height: 78px; }
 @media (max-width: 900px) {
   .ailab-inquiry { grid-template-columns: 1fr; }
 }
