@@ -209,6 +209,21 @@
     });
   }
 
+  /* "Back to top". The link points at the header, which is sticky and therefore always in view, so the
+   * browser has nothing to scroll to. Scroll the page itself and move keyboard focus to the header. */
+  function wireBackToTop() {
+    doc.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target.closest && event.target.closest('a.ailab-top-link[href^="#"]');
+      if (!link) return;
+      event.preventDefault();
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, left: 0, behavior: calm ? 'auto' : 'smooth' });
+      var brand = doc.querySelector('.ailab-brand');
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  }
+
   /* "Back to home page" link where the page content ends, on every page of this site and the
    * project sites except the home page itself. Hidden with the footer inside iframes. */
   function mountHomeLink() {
@@ -301,6 +316,7 @@
 
   ready(function () {
     mountInquiryForm();
+    wireBackToTop();
     mountHomeLink();
     upgradeCodeMindLink(doc.querySelector('.ailab-nav'), false);
     upgradeCodeMindLink(doc.querySelector('.ailab-menu-links'), true);
