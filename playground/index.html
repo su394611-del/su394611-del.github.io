@@ -23,7 +23,7 @@
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 
-<link rel="stylesheet" href="/playground/page.css?v=20261208-tabs">
+<link rel="stylesheet" href="/playground/page.css?v=20261223-v2">
 <!-- ailab:head:start --><script src="/assets/embed-mode.js"></script><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-v2site"><script src="/assets/ailab-chrome.js?v=20261223-v2site" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
 <link rel="stylesheet" href="page-details.css">
 <meta property="og:image" content="https://su394611-del.github.io/assets/social-preview.png">
@@ -36,7 +36,7 @@
   <header class="standalone-only">
     <p class="kicker">MODEL PLAYGROUND</p>
     <h1>Run my models <span class="grad">in your browser.</span></h1>
-    <p class="lede">Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three checkpoints of the MedSparse model, or the separate Tiny GPT model in your browser. OncoTrace is the newest: a 40.6M-parameter MoE aligned with DPO for cancer-vaccine and tumour-immunology questions. The MedSparse checkpoints cover pretraining, medical fine-tuning, and fine-tuning on 5.8M MIRIAD medical Q&amp;A pairs. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind">try CodeMind</a> in Colab.</p>
+    <p class="lede">Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three checkpoints of the MedSparse model, or the separate Tiny GPT model in your browser. OncoTrace is the newest: a 40.6M-parameter MoE aligned with DPO for cancer-vaccine and tumour-immunology questions. The MedSparse checkpoints cover pretraining, medical fine-tuning, and fine-tuning on 5.8M MIRIAD medical Q&amp;A pairs. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind-v2">try CodeMind V2</a> or <a href="#codemind">CodeMind V1</a> in Colab.</p>
   </header>
 <section class="standalone-only" aria-labelledby="playground-install-title" id="playground-install">
   <h2 id="playground-install-title">Run the playground on your computer</h2>
@@ -84,9 +84,17 @@ medsparse-playground</code></pre>
 
   <p class="foot">Weights download once from Hugging Face and are then cached by your browser. Works best in a desktop browser.
     <span class="standalone-only">· <a href="https://github.com/su394611-del/MedSparse-Healthcare-LLM-From-Scratch" rel="noopener noreferrer" target="_blank">MedSparse source ↗</a> · <a href="https://huggingface.co/sudhanshu42844" rel="noopener noreferrer" target="_blank">Hugging Face ↗</a></span></p>
-  <section class="card panel" id="codemind" aria-labelledby="codemind-title">
+  <section class="card panel" id="codemind-v2" aria-labelledby="codemind-v2-title">
+<div class="model-head"><div><h2 id="codemind-v2-title">CodeMind V2 · Code completion</h2>
+<p>Give CodeMind V2 the code before and after your cursor, and it writes what is missing. It works in Python, Java, JavaScript and TypeScript.</p></div>
+<a class="model-card" href="https://huggingface.co/sudhanshu42844/codemind-v2-1.5b-dpo" target="_blank" rel="noopener noreferrer">Model weights ↗</a></div>
+<p>The model is too large for a browser tab, so it runs in a free Google Colab notebook. Choose a T4 GPU, run the cells in order, then edit the example. The first run downloads about 7.3 GB. Your code is sent to your Colab runtime.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/su394611-del/su394611-del.github.io/blob/main/playground/codemind-v2-completion.ipynb" target="_blank" rel="noopener noreferrer">Run CodeMind V2 in Colab ↗</a></p>
+<p>For non-commercial use. To run it offline, see the <a href="/Code-Mind-V2/release/#use">setup steps</a>.</p>
+</section>
+<section class="card panel" id="codemind" aria-labelledby="codemind-title">
     <div class="model-head">
-      <div><h2 id="codemind-title">CodeMind 1.5B · Code completion</h2>
+      <div><h2 id="codemind-title">CodeMind V1 · Code completion</h2>
         <p>Give CodeMind the code before and after your cursor and it fills in the middle. Run the notebook in Colab to try it with the published FP32 checkpoint on your own runtime.</p></div>
       <a class="model-card" href="https://huggingface.co/sudhanshu42844/codemind-1.5b-fp32" target="_blank" rel="noopener noreferrer">Model weights ↗</a>
     </div>
