@@ -231,7 +231,7 @@
     var old = list.querySelector('a.ailab-link[href="/codemind/v2/"]');
     if (old) old.remove();
     var path = location.pathname.toLowerCase();
-    var current = path.indexOf('/codemind/v2/') === 0 ? 'v2' : /^\/code-?mind\//.test(path) ? 'v1' : '';
+    var current = path.indexOf('/codemind/v2/') === 0 || path.indexOf('/code-mind-v2/') === 0 ? 'v2' : /^\/code-?mind\//.test(path) ? 'v1' : '';
     var mark = function (key) { return current === key ? ' aria-current="page"' : ''; };
     var box = doc.createElement('details');
     box.className = mobile ? 'ailab-sub' : 'ailab-dd ailab-dd-sm';
@@ -240,7 +240,7 @@
       '<summary class="ailab-link' + (current ? ' is-current' : '') + '">CodeMind<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" ' +
         'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>' +
       '<div class="' + (mobile ? 'ailab-sub-panel' : 'ailab-dd-panel') + '"><ul>' +
-        '<li><a class="ailab-proj" href="/codemind/v2/"' + mark('v2') + '>CodeMind V2<small>Source-available, 23 December 2026</small></a></li>' +
+        '<li><a class="ailab-proj" href="/Code-Mind-V2/"' + mark('v2') + '>CodeMind V2<small>Source-available, 23 December 2026</small></a></li>' +
         '<li><a class="ailab-proj" href="/codemind/"' + mark('v1') + '>CodeMind<small>First release: overview and results</small></a></li>' +
       '</ul></div>';
     link.parentNode.replaceChild(box, link);
