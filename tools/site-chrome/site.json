@@ -105,8 +105,6 @@
     {"repo": "su394611-del.github.io", "file": "codemind/design/hld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "codemind/design/lld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "codemind/v2/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
-    {"repo": "su394611-del.github.io", "file": "codemind/v2/design/hld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
-    {"repo": "su394611-del.github.io", "file": "codemind/v2/design/lld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
     {"repo": "su394611-del.github.io", "file": "oncotrace/index.html", "kind": "page", "skip_to": "ailab-content", "current": "oncotrace", "simple": true, "show_preview_date": true},
     {"repo": "su394611-del.github.io", "file": "oncotrace/report/index.html", "kind": "page", "skip_to": "ailab-content", "current": "oncotrace", "simple": true},
     {"repo": "su394611-del.github.io", "file": "oncotrace/preview/index.html", "kind": "page", "skip_to": "ailab-content", "current": "oncotrace", "simple": true, "embeddable": true},
