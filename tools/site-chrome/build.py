@@ -127,7 +127,7 @@ def render_header(site, page):
         for l in ([{"key": "home", "label": "AI Lab home", "href": "/"},
                    {"key": "projects", "label": "All projects", "href": "/#projects"}] + site["header_links"]))
     menu_lab += f'<a class="ailab-link" {link_attrs(site["github"])}>GitHub{arrow(site["github"])}</a>'
-    menu_projects = "".join(f"<li>{project_link(p, current)}</li>" for p in site["projects"])
+    menu_projects = "".join(f"<li>{project_link(p, current)}</li>" for p in site["projects"] + site.get("research_previews", []))
 
     header = (
         f'{skip}<header class="ailab-header{" ailab-sticky" if sticky else ""}" id="{esc(top_id)}">'
@@ -173,7 +173,7 @@ def render_footer(site, page):
         c = ' aria-current="page"' if cur else ""
         return f'<li><a {link_attrs(href)}{c}>{esc(label)}{arrow(href)}</a>{b}</li>'
 
-    projects = "".join(f"<li>{project_link(p, current_proj, cls='', blurb=False)}</li>" for p in site["projects"])
+    projects = "".join(f"<li>{project_link(p, current_proj, cls='', blurb=False)}</li>" for p in site["projects"] + site.get("research_previews", []))
     cols = [f'<nav class="ailab-footer-col ailab-col-projects" aria-label="Projects"><p class="ailab-group-label">Projects</p><ul>{projects}</ul></nav>']
 
     pkey = page.get("project")
