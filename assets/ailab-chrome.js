@@ -240,7 +240,7 @@
       '<summary class="ailab-link' + (current ? ' is-current' : '') + '">CodeMind<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" ' +
         'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>' +
       '<div class="' + (mobile ? 'ailab-sub-panel' : 'ailab-dd-panel') + '"><ul>' +
-        '<li><a class="ailab-proj" href="/codemind/v2/"' + mark('v2') + '>CodeMind V2<small>Engram memory, 23 December 2026</small></a></li>' +
+        '<li><a class="ailab-proj" href="/codemind/v2/"' + mark('v2') + '>CodeMind V2<small>Source-available, 23 December 2026</small></a></li>' +
         '<li><a class="ailab-proj" href="/codemind/"' + mark('v1') + '>CodeMind<small>First release: overview and results</small></a></li>' +
       '</ul></div>';
     link.parentNode.replaceChild(box, link);
