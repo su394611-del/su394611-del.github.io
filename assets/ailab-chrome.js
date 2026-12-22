@@ -261,6 +261,51 @@
     link.parentNode.replaceChild(box, link);
   }
 
+  /* Pages stamped before the directory reached 15 projects (the project sites) are missing entries.
+   * Bring their Projects menu, phone menu and footer list up to what tools/site-chrome/build.py writes. */
+  function upgradeProjectLists() {
+    var hf = 'https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft';
+    var extra = [
+      [hf, 'MedSparse MIRIAD SFT', 'Medical Q&A checkpoint, on Hugging Face'],
+      ['/oncotrace/', 'OncoTrace', 'Launched on 7 December 2026'],
+      ['/Code-Mind-V2/', 'CodeMind V2', 'Source-available, 23 December 2026'],
+      ['/codemind/', 'CodeMind', 'Coding model']
+    ];
+    function add(ul, item, cls, blurb) {
+      if (!ul || ul.querySelector('a[href="' + item[0] + '"]')) return;
+      var li = doc.createElement('li'), a = doc.createElement('a');
+      if (cls) a.className = cls;
+      a.href = item[0];
+      a.textContent = item[1];
+      if (item[0] === hf) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        var arrow = doc.createElement('span');
+        arrow.className = 'ailab-ext';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = ' ↗';
+        a.appendChild(arrow);
+      }
+      if (blurb) a.appendChild(doc.createElement('small')).textContent = item[2];
+      li.appendChild(a);
+      ul.appendChild(li);
+    }
+    var all = doc.querySelector('.ailab-dd-all');
+    if (all) {
+      all.firstChild.nodeValue = 'Browse all 15 projects ';
+      var panel = all.parentNode;
+      var old = panel.querySelector('a[href="/codemind/v2/"]');
+      if (old) old.setAttribute('href', '/Code-Mind-V2/');
+      add(panel.querySelector('.ailab-dd-group ul'), extra[0], 'ailab-proj', true);
+    }
+    var phone = doc.querySelector('.ailab-menu-panel > ul');
+    var foot = doc.querySelector('.ailab-col-projects ul');
+    extra.forEach(function (item) {
+      add(phone, item, 'ailab-proj', true);
+      add(foot, item, '', false);
+    });
+  }
+
   /* Keep a #section link on target. Embedded frames load and grow after the jump, which used to leave the
    * visitor far from the section they asked for. Stops at the first sign of the visitor scrolling. */
   function holdAnchor() {
@@ -320,6 +365,7 @@
     mountHomeLink();
     upgradeCodeMindLink(doc.querySelector('.ailab-nav'), false);
     upgradeCodeMindLink(doc.querySelector('.ailab-menu-links'), true);
+    upgradeProjectLists();
     mountNavigation();
     holdAnchor();
     focusScrollers();

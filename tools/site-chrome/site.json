@@ -1,5 +1,5 @@
 {
-  "version": "20261223-v2site",
+  "version": "20261223-p15",
   "owner": "Sudhanshu Shukla",
   "tagline": "AI Lab · GenAI Engineering",
   "about": "Sudhanshu Shukla's AI Lab: hands-on engineering and research on language models, retrieval, agents, training and inference.",
@@ -18,7 +18,7 @@
 
   "groups": ["Model training", "Retrieval & RAG", "Agents & MCP", "Inference & scale"],
 
-  "directory_project_count": 14,
+  "directory_project_count": 15,
   "projects": [
     {"key": "medsparse", "name": "MedSparse Healthcare LLM", "blurb": "38.8M sparse MoE, trained from scratch", "group": "Model training",
      "href": "/MedSparse-Healthcare-LLM-From-Scratch/", "repo": "https://github.com/su394611-del/MedSparse-Healthcare-LLM-From-Scratch"},
@@ -41,7 +41,9 @@
     {"key": "market", "name": "MCP & LangGraph Market Simulation", "blurb": "MCP servers and a ReAct tool loop", "group": "Agents & MCP",
      "href": "/Stock-market-trading-Application-using-MCP-langchain-langgraph/", "repo": "https://github.com/su394611-del/Stock-market-trading-Application-using-MCP-langchain-langgraph"},
     {"key": "tinygpt", "name": "Tiny GPT-Style Language Model", "blurb": "1.06M parameters, on Hugging Face", "group": "Model training",
-     "href": "https://huggingface.co/sudhanshu42844/my-tiny-llm", "external": true}
+     "href": "https://huggingface.co/sudhanshu42844/my-tiny-llm", "external": true},
+    {"key": "miriad", "name": "MedSparse MIRIAD SFT", "blurb": "Medical Q&A checkpoint, on Hugging Face", "group": "Model training",
+     "href": "https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft", "external": true}
   ],
 
   "research_previews": [
