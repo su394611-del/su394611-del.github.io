@@ -23,7 +23,7 @@
 .next-gh{display:inline-flex;align-items:center;gap:6px}
 .next-gh svg{flex:none}
 
-/* CodeMind V2 dropdown inside the CodeMind V1 card. Native <details>, so it works without JavaScript. */
+/* One dropdown per model (OncoTrace, CodeMind V1, CodeMind V2). Native <details>, so it works without JavaScript. */
 .next-more{margin-top:10px;border:1px solid #4a7391;border-radius:12px;background:#0e1e33}
 .next-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 16px;border-radius:12px;color:#eef5ff;list-style:none;cursor:pointer}
 .next-more>summary::-webkit-details-marker{display:none}
@@ -37,3 +37,9 @@
 .next-card .next-more-note{font-size:12.5px}
 @media (prefers-reduced-motion:reduce){.next-more>summary svg{transition:none}}
 .whats-next-grid:has(.next-more[open]){align-items:start}
+/* Slide open and shut where the browser supports it; elsewhere the dropdown just opens. */
+@media (prefers-reduced-motion:no-preference){@supports (interpolate-size:allow-keywords){
+.next-more{interpolate-size:allow-keywords}
+.next-more::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
+.next-more[open]::details-content{height:auto}
+}}
