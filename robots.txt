@@ -36,3 +36,4 @@ Sitemap: https://su394611-del.github.io/LLM-from-scratch/sitemap.xml
 Sitemap: https://su394611-del.github.io/Full-Fine-Training-Pre-Training-Mid-Training/sitemap.xml
 Sitemap: https://su394611-del.github.io/Transformers-Training/sitemap.xml
 Sitemap: https://su394611-del.github.io/Code-Mind/sitemap.xml
+Sitemap: https://su394611-del.github.io/Code-Mind-V2/sitemap.xml

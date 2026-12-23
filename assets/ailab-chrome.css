@@ -150,6 +150,12 @@
 
 /* Small dropdown for one header link, such as CodeMind; .ailab-sub is the same list inside the phone menu. */
 .ailab-dd.ailab-dd-sm > .ailab-dd-panel { left: 0; right: auto; width: 270px; padding: 8px; }
+/* Between the phone menu and full width there is not enough room left of "Projects" for the wide panel,
+ * so hang it from the header bar instead of the menu item; otherwise its first column falls off the screen. */
+@media (max-width: 1240px) {
+  .ailab-dd:not(.ailab-dd-sm) { position: static; }
+  .ailab-dd:not(.ailab-dd-sm) > .ailab-dd-panel { top: calc(100% - 4px); left: 16px; right: auto; }
+}
 .ailab-link.is-current { color: #fff; box-shadow: inset 0 -2px 0 var(--ailab-cyan); border-radius: 10px 10px 4px 4px; }
 .ailab-sub { margin: 0; padding: 0; border: 0; }
 .ailab-sub > summary { list-style: none; cursor: pointer; user-select: none; }
@@ -364,6 +370,13 @@ html:not(.is-embedded) body.ailab-page > main {
 @media (max-width: 1080px) {
   .ailab-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ailab-footer-brand { grid-column: 1 / -1; }
+}
+/* Just above the phone menu the links would run into the site name, so tighten both. */
+@media (min-width: 901px) and (max-width: 1040px) {
+  .ailab-bar { gap: 12px; }
+  .ailab-brand-text small { display: none; }
+  .ailab-nav { gap: 0; }
+  .ailab-link { padding-inline: 9px; }
 }
 @media (max-width: 900px) {
   .ailab-nav { display: none; }

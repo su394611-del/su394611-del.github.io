@@ -5,8 +5,15 @@
     <link>https://su394611-del.github.io/</link>
     <description>Research notes, model releases, and project updates from Sudhanshu Shukla’s AI Lab.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 19:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 17:45:00 GMT</lastBuildDate>
     <atom:link href="https://su394611-del.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CodeMind V2 released: offline code completion with downloadable weights</title>
+      <link>https://su394611-del.github.io/Code-Mind-V2/release/</link>
+      <guid isPermaLink="true">https://su394611-del.github.io/Code-Mind-V2/release/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>CodeMind V2 fills in missing code offline in Python, Java, JavaScript and TypeScript. It adds Engram memory to Qwen2.5-Coder-1.5B and is source-available for non-commercial use.</description>
+    </item>
     <item>
       <title>OncoTrace technical report: a sparse MoE language model built from scratch</title>
       <link>https://su394611-del.github.io/oncotrace/report/</link>

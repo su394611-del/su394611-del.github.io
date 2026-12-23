@@ -6,26 +6,29 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#070e1c" name="theme-color"/>
 <meta content="Sudhanshu Shukla" name="author"/>
-<meta content="CodeMind V2 adds Engram conditional memory, full attention and a 12,000-token training context to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." name="description"/>
+<meta content="CodeMind V2 adds Engram memory and full attention to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." name="description"/>
 <link href="https://su394611-del.github.io/codemind/v2/" rel="canonical"/>
-<meta content="CodeMind V2: offline code completion with Engram memory | Sudhanshu Shukla&#x27;s AI Lab" property="og:title"/>
-<meta content="CodeMind V2 adds Engram conditional memory, full attention and a 12,000-token training context to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." property="og:description"/>
+<meta content="CodeMind V2 Research: Engram Memory Code Model | AI Lab" property="og:title"/>
+<meta content="CodeMind V2 adds Engram memory and full attention to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." property="og:description"/>
 <meta content="https://su394611-del.github.io/codemind/v2/" property="og:url"/>
 <meta content="article" property="og:type"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="CodeMind V2: offline code completion with Engram memory | Sudhanshu Shukla&#x27;s AI Lab" name="twitter:title"/>
-<meta content="CodeMind V2 adds Engram conditional memory, full attention and a 12,000-token training context to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." name="twitter:description"/>
+<meta content="CodeMind V2 Research: Engram Memory Code Model | AI Lab" name="twitter:title"/>
+<meta content="CodeMind V2 adds Engram memory and full attention to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations." name="twitter:description"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
-<title>CodeMind V2: offline code completion with Engram memory | Sudhanshu Shukla&#x27;s AI Lab</title>
+<title>CodeMind V2 Research: Engram Memory Code Model | AI Lab</title>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <script src="/assets/embed-mode.js"></script>
 <link rel="stylesheet" href="/codemind/page.css?v=20261208-ui">
 <link rel="stylesheet" href="/codemind/design/design.css">
 <link rel="stylesheet" href="/codemind/v2/v2.css?v=20261219">
-<!-- ailab:head:start --><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p15"><script src="/assets/ailab-chrome.js?v=20261223-p15" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
+<meta property="og:site_name" content="Sudhanshu Shukla&#x27;s AI Lab">
+<meta property="og:image:alt" content="Sudhanshu Shukla&#x27;s AI Lab: AI and generative AI engineering and research">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "CodeMind V2 research page", "url": "https://su394611-del.github.io/codemind/v2/", "description": "CodeMind V2 adds Engram memory and full attention to an offline fill-in-the-middle coding model. Architecture, full benchmark results and limitations.", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://su394611-del.github.io/#author", "name": "Sudhanshu Shukla", "url": "https://su394611-del.github.io/"}, "headline": "CodeMind V2: a coding model with a memory for patterns", "image": "https://su394611-del.github.io/assets/social-preview.png", "datePublished": "2026-12-19"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Lab", "item": "https://su394611-del.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CodeMind V2", "item": "https://su394611-del.github.io/Code-Mind-V2/"}, {"@type": "ListItem", "position": 3, "name": "Research page", "item": "https://su394611-del.github.io/codemind/v2/"}]}]}</script>
+<!-- ailab:head:start --><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
 <link rel="stylesheet" href="/assets/codemind-v2-menu.css?v=20261219"><script defer src="/assets/codemind-v2-menu.js?v=20261219"></script>
 </head>
 <body class="ailab-page">
@@ -207,7 +210,7 @@
   <p class="cm-note">Share of items answered correctly. Higher is better. The four tests are not equally hard, so compare models within a row.</p>
   <h3>3.1 Filling gaps in real code</h3>
   <p>On held-out repositories, V2 writes the exact missing code more often than Qwen (115 wins to 72, p = 0.002). When it is not exact, it is closer: 72.4% edit similarity against 59.4%. On Real-FIM-Eval, which uses real commits from early 2025, V2 and Qwen are tied on exact match (p = 0.28). V2 is closer in edit similarity by 4.4 points [3.1–5.7], and Qwen is better on perplexity, the benchmark’s official measure.</p>
-  <div class="dz-table v2-results" tabindex="0" role="region" aria-label="Model table"><table>
+  <div class="dz-table v2-results" tabindex="0" role="region" aria-label="Filling gaps in real code table"><table>
 <thead><tr><th scope="col">Model</th><th scope="col" class="num">Held-out exact</th><th scope="col" class="num">Held-out similarity</th><th scope="col" class="num">Real-FIM exact</th><th scope="col" class="num">Real-FIM similarity</th><th scope="col" class="num">Real-FIM perplexity ↓</th></tr></thead>
 <tbody>
 <tr class=is-v2><th scope="row">CodeMind V2</th><td class="num">32.4% <small>[29.6–35.4]</small></td><td class="num">72.4%</td><td class="num">3.5% <small>[2.7–4.5]</small></td><td class="num">42.6%</td><td class="num">1.433</td></tr>
@@ -218,7 +221,7 @@
   <p class="cm-note">95% confidence intervals in brackets. Perplexity is per character; lower is better. The held-out repositories come from the same source as the training data and were also used to choose between V2 versions, so treat that column as a development result.</p>
   <h3 id="functions">3.2 Writing whole functions</h3>
   <p>This is where V2 falls short. On 400 KodCode problems, Qwen solved 133 that V2 missed, and V2 solved 8 that Qwen missed. The cause is visible in the answers: the correct solutions have a median of 9 lines and Qwen writes 8, while V1 and V2 write 1. V1 already had this habit, V2 was trained on top of V1, and most of V2’s training gaps were short too.</p>
-  <div class="dz-table v2-results" tabindex="0" role="region" aria-label="Model table"><table>
+  <div class="dz-table v2-results" tabindex="0" role="region" aria-label="Writing whole functions table"><table>
 <thead><tr><th scope="col">Model</th><th scope="col" class="num">KodCode held-out</th><th scope="col" class="num">HumanEval, 4 languages</th></tr></thead>
 <tbody>
 <tr class=is-v2><th scope="row">CodeMind V2</th><td class="num">12.8% <small>[9.8–16.4]</small></td><td class="num">14.3% <small>[11.8–17.3]</small></td></tr>
