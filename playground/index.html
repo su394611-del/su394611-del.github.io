@@ -7,19 +7,19 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#070e1c" name="theme-color"/>
 <meta content="Sudhanshu Shukla" name="author"/>
-<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs in Colab." name="description"/>
+<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind V2 code completion runs live on Hugging Face." name="description"/>
 <link href="https://su394611-del.github.io/playground/" rel="canonical"/>
 <title>Model Playground | Sudhanshu Shukla</title>
 <meta content="website" property="og:type"/>
 <meta content="Model Playground | Sudhanshu Shukla" property="og:title"/>
-<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs in Colab." property="og:description"/>
+<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind V2 code completion runs live on Hugging Face." property="og:description"/>
 <meta content="https://su394611-del.github.io/playground/" property="og:url"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Model Playground | Sudhanshu Shukla" name="twitter:title"/>
-<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind code completion runs in Colab." name="twitter:description"/>
+<meta content="Try five small language models trained from scratch, running entirely in your browser: MedSparse OncoTrace (DPO), MedSparse Healthcare, a sparse MoE (pretrained, medical SFT and MIRIAD SFT), and a tiny GPT-style model. CodeMind V2 code completion runs live on Hugging Face." name="twitter:description"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 
@@ -36,7 +36,7 @@
   <header class="standalone-only">
     <p class="kicker">MODEL PLAYGROUND</p>
     <h1>Run my models <span class="grad">in your browser.</span></h1>
-    <p class="lede">Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three checkpoints of the MedSparse model, or the separate Tiny GPT model in your browser. OncoTrace is the newest: a 40.6M-parameter MoE aligned with DPO for cancer-vaccine and tumour-immunology questions. The MedSparse checkpoints cover pretraining, medical fine-tuning, and fine-tuning on 5.8M MIRIAD medical Q&amp;A pairs. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind-v2">try CodeMind V2</a> or <a href="#codemind">CodeMind V1</a> in Colab.</p>
+    <p class="lede">Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three checkpoints of the MedSparse model, or the separate Tiny GPT model in your browser. OncoTrace is the newest: a 40.6M-parameter MoE aligned with DPO for cancer-vaccine and tumour-immunology questions. The MedSparse checkpoints cover pretraining, medical fine-tuning, and fine-tuning on 5.8M MIRIAD medical Q&amp;A pairs. Generation runs locally in JavaScript, and nothing you type into those models leaves your browser. For code completion, <a href="#codemind-v2">try CodeMind V2 live</a> on Hugging Face, or run <a href="#codemind">CodeMind V1</a> in Colab.</p>
   </header>
 <section class="standalone-only" aria-labelledby="playground-install-title" id="playground-install">
   <h2 id="playground-install-title">Run the playground on your computer</h2>
@@ -88,8 +88,26 @@ medsparse-playground</code></pre>
 <div class="model-head"><div><h2 id="codemind-v2-title">CodeMind V2 · Code completion</h2>
 <p>Give CodeMind V2 the code before and after your cursor, and it writes what is missing. It works in Python, Java, JavaScript and TypeScript.</p></div>
 <a class="model-card" href="https://huggingface.co/sudhanshu42844/codemind-v2-1.5b-dpo" target="_blank" rel="noopener noreferrer">Model weights ↗</a></div>
-<p>The model is too large for a browser tab, so it runs in a free Google Colab notebook. Choose a T4 GPU, run the cells in order, then edit the example. The first run downloads about 7.3 GB. Your code is sent to your Colab runtime.</p>
-<p><a class="btn" href="https://colab.research.google.com/github/su394611-del/su394611-del.github.io/blob/main/playground/codemind-v2-completion.ipynb" target="_blank" rel="noopener noreferrer">Run CodeMind V2 in Colab ↗</a></p>
+<div class="cm-demo" id="cm2-demo" data-api="https://sudhanshu42844-codemind-v2-demo.hf.space">
+  <p class="notice cm-notice" role="note"><strong>Runs on a server.</strong> CodeMind V2 is too large for a browser tab, so this demo runs it on a Hugging Face server. When you press Complete, the code in both boxes is sent to Hugging Face. Don't paste private code. If no free GPU is available, the demo uses a slower CPU.</p>
+  <div aria-label="Example code" class="examples" id="cm2-examples" role="group"></div>
+  <label class="field" for="cm2-prefix">Code before the cursor</label>
+  <textarea class="cm-code" id="cm2-prefix" maxlength="6000" rows="6" spellcheck="false"></textarea>
+  <label class="field cm-gap" for="cm2-suffix">Code after the cursor</label>
+  <textarea class="cm-code" id="cm2-suffix" maxlength="6000" rows="4" spellcheck="false"></textarea>
+  <details class="settings cm-gap">
+    <summary>Generation settings</summary>
+    <div class="grid">
+      <div><div class="setting-label"><label for="cm2-max">Max new tokens</label><output for="cm2-max" id="cm2-max-out"></output></div><input id="cm2-max" max="128" min="16" step="16" type="range" value="64"/></div>
+      <p class="hint">CodeMind V2 always picks the most likely token (greedy) and stops early when the gap is filled. It is best at short gaps and weak at writing whole functions.</p>
+    </div>
+  </details>
+  <div class="actions"><button class="btn" id="cm2-run" type="button">Complete</button><button class="btn secondary" hidden id="cm2-stop" type="button">Stop</button><span class="speed" id="cm2-time"></span></div>
+  <div class="loader cm-gap"><span aria-live="polite" class="status" id="cm2-status" role="status"></span></div>
+  <div aria-live="polite" class="output cm-code" id="cm2-output"><span class="placeholder">The completion appears here, highlighted between your code.</span></div>
+</div>
+<p>You can also run it on your own Colab runtime: choose a T4 GPU and run the cells in order. The first run downloads about 7.3 GB.</p>
+<p><a class="btn secondary" href="https://colab.research.google.com/github/su394611-del/su394611-del.github.io/blob/main/playground/codemind-v2-completion.ipynb" target="_blank" rel="noopener noreferrer">Run CodeMind V2 in Colab ↗</a></p>
 <p>For non-commercial use. To run it offline, see the <a href="/Code-Mind-V2/release/#use">setup steps</a>.</p>
 </section>
 <section class="card panel" id="codemind" aria-labelledby="codemind-title">
@@ -130,6 +148,7 @@ medsparse-playground</code></pre>
 
 <script src="/playground/page-behavior.js?v=20261220-fix1" defer></script>
 <script src="/playground/codemind-demo.js?v=20261221" defer></script>
+<script src="/playground/codemind-v2-demo.js?v=20261223" defer></script>
 
 </body>
 </html>
