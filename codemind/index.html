@@ -65,7 +65,7 @@
       <ul><li>DPO loss<strong>0.693 → 0.456</strong></li><li>Reward margin<strong>0.82</strong></li><li>Chance level<strong>50%</strong></li></ul></article>
       <article class="me-model"><div class="me-model-top"><span>Preference data</span><span>4 languages</span></div><h3>Test-verified pairs</h3><p class="me-size">8 sampled completions per problem</p><p class="me-big"><b>402</b><span>pairs</span></p>
       <ul><li>JavaScript<strong>154</strong></li><li>TypeScript<strong>146</strong></li><li>Java<strong>68</strong></li><li>Python<strong>34</strong></li></ul></article>
-      <article class="me-model"><div class="me-model-top"><span>Training run</span><span>Cloud TPU v6e</span></div><h3>Full 32-bit DPO</h3><p class="me-size">Dense transformer weights updated in FP32</p><p class="me-big"><b>27</b><span>minutes</span></p>
+      <article class="me-model"><div class="me-model-top"><span>Training run</span><span>Datacenter accelerators</span></div><h3>Full 32-bit DPO</h3><p class="me-size">Dense transformer weights updated in FP32</p><p class="me-big"><b>27</b><span>minutes</span></p>
       <ul><li>Training pairs<strong>381 · 1 epoch</strong></li><li>β · learning rate<strong>0.1 · 5e-6</strong></li><li>Reference model<strong>Frozen SFT</strong></li></ul></article>
     </div>
     <div class="cm-dpo-flow">
@@ -90,7 +90,7 @@
             <text x="288" y="44" fill="#7be2f0" font-size="15" font-weight="800">2 · Sample candidates</text>
             <text x="288" y="74" fill="#aabed5" font-size="13">8 completions per problem</text>
             <text x="288" y="96" fill="#aabed5" font-size="13">in 4 languages, on</text>
-            <text x="288" y="118" fill="#aabed5" font-size="13">8 Cloud TPU v6e chips</text>
+            <text x="288" y="118" fill="#aabed5" font-size="13">8 datacenter accelerators</text>
           </g>
           <g>
             <rect x="540" y="10" width="220" height="130" rx="12" fill="#122338" stroke="#3c5975"/>
@@ -173,7 +173,7 @@
       <p>Goals and constraints, the architecture diagram, components, data flow and key design decisions.</p>
       <iframe class="me-iframe cm-doc-iframe" src="/codemind/design/hld/" title="CodeMind high-level design" loading="lazy"></iframe></div>
     <div class="me-log"><div class="me-log-head"><h3>Low-level design (LLD)</h3><a href="/codemind/design/lld/" target="_blank" rel="noopener">Read the low-level design ↗</a></div>
-      <p>Model configuration, prompt format, the preference-training pipeline, execution reward, DPO settings and TPU engineering notes.</p>
+      <p>Model configuration, prompt format, the preference-training pipeline, execution reward, DPO settings and accelerator engineering notes.</p>
       <iframe class="me-iframe cm-doc-iframe" src="/codemind/design/lld/" title="CodeMind low-level design" loading="lazy"></iframe></div>
   </section>
   <div class="actions">
