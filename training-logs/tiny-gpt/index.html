@@ -6,25 +6,27 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; script-src-attr 'none'; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self'; form-action 'none'">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#0b1628" name="theme-color"/>
-<meta content="Training log of Tiny GPT, a 1.06M-parameter GPT-2-style model trained from scratch on TinyStories: loss per epoch, settings and an independent re-check." name="description"/>
+<meta content="Inspect training and validation loss, model settings and checkpoint verification for Sudhanshu Shukla’s 1.06M-parameter GPT trained on TinyStories." name="description"/>
 <link href="https://su394611-del.github.io/training-logs/tiny-gpt/" rel="canonical"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<title>Tiny GPT Training Log: GPT-2-Style Model from Scratch</title>
+<title>Tiny GPT Training Log on TinyStories | Sudhanshu Shukla</title>
+<meta name="author" content="Sudhanshu Shukla">
+<link rel="author" href="https://su394611-del.github.io/sudhanshu-shukla/">
 <meta content="website" property="og:type"/>
-<meta content="Tiny GPT Training Log: GPT-2-Style Model from Scratch" property="og:title"/>
-<meta content="Training log of Tiny GPT, a 1.06M-parameter GPT-2-style model trained from scratch on TinyStories: loss per epoch, settings and an independent re-check." property="og:description"/>
+<meta content="Tiny GPT Training Log on TinyStories | Sudhanshu Shukla" property="og:title"/>
+<meta content="Inspect training and validation loss, model settings and checkpoint verification for Sudhanshu Shukla’s 1.06M-parameter GPT trained on TinyStories." property="og:description"/>
 <meta content="https://su394611-del.github.io/training-logs/tiny-gpt/" property="og:url"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Tiny GPT Training Log: GPT-2-Style Model from Scratch" name="twitter:title"/>
-<meta content="Training log of Tiny GPT, a 1.06M-parameter GPT-2-style model trained from scratch on TinyStories." name="twitter:description"/>
+<meta content="Tiny GPT Training Log on TinyStories | Sudhanshu Shukla" name="twitter:title"/>
+<meta content="Inspect training and validation loss, model settings and checkpoint verification for Sudhanshu Shukla’s 1.06M-parameter GPT trained on TinyStories." name="twitter:description"/>
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
 
 <link rel="stylesheet" href="page.css">
-<meta property="og:site_name" content="Sudhanshu Shukla&#x27;s AI Lab">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI Lab", "item": "https://su394611-del.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tiny GPT training log", "item": "https://su394611-del.github.io/training-logs/tiny-gpt/"}]}]}</script>
+<meta property="og:site_name" content="Sudhanshu Shukla's AI Lab">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://su394611-del.github.io/#author","name":"Sudhanshu Shukla","url":"https://su394611-del.github.io/sudhanshu-shukla/","sameAs":["https://www.linkedin.com/in/sudhanshu4284","https://github.com/su394611-del","https://huggingface.co/sudhanshu42844","https://dev.to/sudhanshu_shukla_b32404a1","https://orcid.org/0009-0008-1660-1544"]},{"@type":"WebSite","@id":"https://su394611-del.github.io/#website","name":"Sudhanshu Shukla's AI Lab","url":"https://su394611-del.github.io/","inLanguage":"en","creator":{"@id":"https://su394611-del.github.io/#author"}},{"@type":"WebPage","@id":"https://su394611-del.github.io/training-logs/tiny-gpt/#webpage","url":"https://su394611-del.github.io/training-logs/tiny-gpt/","name":"Tiny GPT Training Log on TinyStories | Sudhanshu Shukla","description":"Inspect training and validation loss, model settings and checkpoint verification for Sudhanshu Shukla’s 1.06M-parameter GPT trained on TinyStories.","isPartOf":{"@id":"https://su394611-del.github.io/#website"},"author":{"@id":"https://su394611-del.github.io/#author"},"inLanguage":"en","mainEntity":{"@id":"https://su394611-del.github.io/training-logs/tiny-gpt/#article"},"breadcrumb":{"@id":"https://su394611-del.github.io/training-logs/tiny-gpt/#breadcrumb"}},{"@type":"TechArticle","name":"Tiny GPT Training Log on TinyStories","headline":"GPT-2-style model trained from random weights on TinyStories","url":"https://su394611-del.github.io/training-logs/tiny-gpt/","description":"Inspect training and validation loss, model settings and checkpoint verification for Sudhanshu Shukla’s 1.06M-parameter GPT trained on TinyStories.","inLanguage":"en","@id":"https://su394611-del.github.io/training-logs/tiny-gpt/#article","author":{"@id":"https://su394611-del.github.io/#author"},"mainEntityOfPage":{"@id":"https://su394611-del.github.io/training-logs/tiny-gpt/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Lab","item":"https://su394611-del.github.io/"},{"@type":"ListItem","position":2,"name":"Tiny GPT training log","item":"https://su394611-del.github.io/training-logs/tiny-gpt/"}],"@id":"https://su394611-del.github.io/training-logs/tiny-gpt/#breadcrumb"}]}</script>
 <!-- ailab:head:start --><script src="/assets/embed-mode.js"></script><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
 <meta property="og:image:alt" content="Sudhanshu Shukla's AI Lab — AI and Generative AI engineering and research">
 <meta name="twitter:image:alt" content="Sudhanshu Shukla's AI Lab — AI and Generative AI engineering and research">

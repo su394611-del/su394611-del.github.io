@@ -5,11 +5,28 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; script-src-attr 'none'; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self'; form-action 'none'">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#070e1c" name="theme-color"/>
-<meta content="noindex, follow" name="robots"/>
-<link href="https://su394611-del.github.io/codemind/" rel="canonical"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<link href="https://su394611-del.github.io/codemind/design/lld/" rel="canonical"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<title>CodeMind low-level design (LLD) | Sudhanshu Shukla's AI Lab</title>
-<meta name="description" content="Low-level design of CodeMind: model configuration, fill-in-the-middle prompt format, supervised fine-tuning settings and the preference-training modules behind the coding model."/>
+<title>CodeMind V1 Low-Level Design | Sudhanshu Shukla</title>
+<meta name="author" content="Sudhanshu Shukla">
+<meta property="og:site_name" content="Sudhanshu Shukla's AI Lab">
+<meta property="og:title" content="CodeMind V1 Low-Level Design | Sudhanshu Shukla">
+<meta property="og:description" content="Inspect the CodeMind V1 decoder, fill-in-the-middle prompts, supervised fine-tuning settings, test-based DPO pipeline and TPU implementation.">
+<meta name="twitter:title" content="CodeMind V1 Low-Level Design | Sudhanshu Shukla">
+<meta name="twitter:description" content="Inspect the CodeMind V1 decoder, fill-in-the-middle prompts, supervised fine-tuning settings, test-based DPO pipeline and TPU implementation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://su394611-del.github.io/codemind/design/lld/">
+<meta property="og:image" content="https://su394611-del.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sudhanshu Shukla's AI Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://su394611-del.github.io/assets/social-preview.png">
+<meta property="article:author" content="https://su394611-del.github.io/sudhanshu-shukla/">
+<link rel="author" href="https://su394611-del.github.io/sudhanshu-shukla/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://su394611-del.github.io/#author","name":"Sudhanshu Shukla","url":"https://su394611-del.github.io/sudhanshu-shukla/","sameAs":["https://www.linkedin.com/in/sudhanshu4284","https://github.com/su394611-del","https://huggingface.co/sudhanshu42844","https://dev.to/sudhanshu_shukla_b32404a1","https://orcid.org/0009-0008-1660-1544"]},{"@type":"WebSite","@id":"https://su394611-del.github.io/#website","name":"Sudhanshu Shukla's AI Lab","url":"https://su394611-del.github.io/","inLanguage":"en","creator":{"@id":"https://su394611-del.github.io/#author"}},{"@type":"WebPage","@id":"https://su394611-del.github.io/codemind/design/lld/#webpage","url":"https://su394611-del.github.io/codemind/design/lld/","name":"CodeMind V1 Low-Level Design | Sudhanshu Shukla","description":"Inspect the CodeMind V1 decoder, fill-in-the-middle prompts, supervised fine-tuning settings, test-based DPO pipeline and TPU implementation.","isPartOf":{"@id":"https://su394611-del.github.io/#website"},"author":{"@id":"https://su394611-del.github.io/#author"},"inLanguage":"en","mainEntity":{"@id":"https://su394611-del.github.io/codemind/design/lld/#article"},"breadcrumb":{"@id":"https://su394611-del.github.io/codemind/design/lld/#breadcrumb"}},{"@type":"TechArticle","name":"CodeMind V1 Low-Level Design","headline":"CodeMind low-level design","url":"https://su394611-del.github.io/codemind/design/lld/","description":"Inspect the CodeMind V1 decoder, fill-in-the-middle prompts, supervised fine-tuning settings, test-based DPO pipeline and TPU implementation.","inLanguage":"en","@id":"https://su394611-del.github.io/codemind/design/lld/#article","author":{"@id":"https://su394611-del.github.io/#author"},"mainEntityOfPage":{"@id":"https://su394611-del.github.io/codemind/design/lld/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Lab","item":"https://su394611-del.github.io/"},{"@type":"ListItem","position":2,"name":"CodeMind V1","item":"https://su394611-del.github.io/codemind/"},{"@type":"ListItem","position":3,"name":"Low-level design","item":"https://su394611-del.github.io/codemind/design/lld/"}],"@id":"https://su394611-del.github.io/codemind/design/lld/#breadcrumb"}]}</script>
+<meta name="description" content="Inspect the CodeMind V1 decoder, fill-in-the-middle prompts, supervised fine-tuning settings, test-based DPO pipeline and TPU implementation."/>
 <link rel="stylesheet" href="/codemind/page.css">
 <link rel="stylesheet" href="/codemind/design/design.css">
 <!-- ailab:head:start --><script src="/assets/embed-mode.js"></script><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
