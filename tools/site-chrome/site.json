@@ -71,6 +71,7 @@
     {"key": "codemind-v2", "label": "CodeMind V2", "href": "/Code-Mind-V2/"},
     {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/"},
     {"key": "about", "label": "About Sudhanshu Shukla", "href": "/sudhanshu-shukla/"},
+    {"key": "orcid", "label": "ORCID record", "href": "https://orcid.org/0009-0008-1660-1544"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"},
     {"key": "privacy", "label": "Privacy", "href": "/privacy/"},
     {"key": "sitemap", "label": "Sitemap", "href": "/sitemap.xml"}
