@@ -1,0 +1,26 @@
+# Tells Bing and other IndexNow search engines which pages exist, whenever the sitemap changes.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit the sitemap URLs
+        run: |
+          key=0d3abddd2eb4c6e2fd9689692708a6c3
+          for i in $(seq 30); do curl -fsS "https://su394611-del.github.io/$key.txt" | grep -qx "$key" && break; sleep 10; done
+          python3 - "$key" <<'PY'
+          import json, re, sys
+          urls = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          json.dump({"host": "su394611-del.github.io", "key": sys.argv[1], "urlList": urls}, open("body.json", "w"))
+          print(len(urls), "URLs")
+          PY
+          curl -sS --fail-with-body -w 'HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json
