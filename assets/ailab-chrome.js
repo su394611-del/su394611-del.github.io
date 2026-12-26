@@ -261,13 +261,22 @@
     link.parentNode.replaceChild(box, link);
   }
 
+  /* Pages stamped before the project was named MedSparse OncoTrace (the project sites) still say OncoTrace.
+   * Show the full name in their menus and footer, as tools/site-chrome/build.py writes it. */
+  function upgradeOncoTraceName() {
+    doc.querySelectorAll('.ailab-link[href="/oncotrace/"], .ailab-proj[href="/oncotrace/"], .ailab-col-projects a[href="/oncotrace/"], footer a[href="/oncotrace/"]').forEach(function (a) {
+      var text = a.firstChild;
+      if (text && text.nodeType === 3 && text.nodeValue.trim() === 'OncoTrace') text.nodeValue = text.nodeValue.replace('OncoTrace', 'MedSparse OncoTrace');
+    });
+  }
+
   /* Pages stamped before the directory reached 15 projects (the project sites) are missing entries.
    * Bring their Projects menu, phone menu and footer list up to what tools/site-chrome/build.py writes. */
   function upgradeProjectLists() {
     var hf = 'https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft';
     var extra = [
       [hf, 'MedSparse MIRIAD SFT', 'Medical Q&A checkpoint, on Hugging Face'],
-      ['/oncotrace/', 'OncoTrace', 'Launched on 7 December 2026'],
+      ['/oncotrace/', 'MedSparse OncoTrace', 'Launched on 7 December 2026'],
       ['/Code-Mind-V2/', 'CodeMind V2', 'Source-available, 23 December 2026'],
       ['/codemind/', 'CodeMind', 'Coding model']
     ];
@@ -366,6 +375,7 @@
     upgradeCodeMindLink(doc.querySelector('.ailab-nav'), false);
     upgradeCodeMindLink(doc.querySelector('.ailab-menu-links'), true);
     upgradeProjectLists();
+    upgradeOncoTraceName();
     mountNavigation();
     holdAnchor();
     focusScrollers();

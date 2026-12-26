@@ -19,7 +19,7 @@
       <link>https://su394611-del.github.io/research/</link>
       <guid isPermaLink="true">https://su394611-del.github.io/research/</guid>
       <pubDate>Thu, 24 Dec 2026 12:29:44 GMT</pubDate>
-      <description>Sudhanshu Shukla’s research index brings together the CodeMind, OncoTrace and MedSparse experiments. Compare training methods, benchmarks and limitations, then follow the links to the technical reports.</description>
+      <description>Sudhanshu Shukla’s research index brings together the CodeMind, MedSparse OncoTrace and MedSparse experiments. Compare training methods, benchmarks and limitations, then follow the links to the technical reports.</description>
     </item>
     <item>
       <title>How CodeMind V2 performs on missing code and whole functions</title>
@@ -43,7 +43,7 @@
       <description>CodeMind V2 fills in missing code offline in Python, Java, JavaScript and TypeScript. It adds Engram memory to Qwen2.5-Coder-1.5B and is source-available for non-commercial use.</description>
     </item>
     <item>
-      <title>OncoTrace technical report: a sparse MoE language model built from scratch</title>
+      <title>MedSparse OncoTrace technical report: a sparse MoE language model built from scratch</title>
       <link>https://su394611-del.github.io/oncotrace/report/</link>
       <guid isPermaLink="true">https://su394611-del.github.io/oncotrace/report/</guid>
       <pubDate>Mon, 07 Dec 2026 19:00:00 GMT</pubDate>

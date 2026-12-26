@@ -47,14 +47,14 @@
   ],
 
   "research_previews": [
-    {"key": "oncotrace", "name": "OncoTrace", "blurb": "Launched on 7 December 2026", "href": "/oncotrace/"},
+    {"key": "oncotrace", "name": "MedSparse OncoTrace", "blurb": "Launched on 7 December 2026", "href": "/oncotrace/"},
     {"key": "codemind-v2", "name": "CodeMind V2", "blurb": "Source-available, 23 December 2026", "href": "/Code-Mind-V2/"},
     {"key": "codemind", "name": "CodeMind", "blurb": "Coding model", "href": "/codemind/"}
   ],
 
   "header_links": [
     {"key": "research", "label": "Research", "href": "/research/"},
-    {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/", "mobile_note": "Launched"},
+    {"key": "oncotrace", "label": "MedSparse OncoTrace", "href": "/oncotrace/", "mobile_note": "Launched"},
     {"key": "codemind", "label": "CodeMind", "href": "/codemind/", "children": [
       {"key": "codemind-v2", "name": "CodeMind V2", "blurb": "Source-available, 23 December 2026", "href": "/Code-Mind-V2/"},
       {"key": "codemind", "name": "CodeMind", "blurb": "First release: overview and results", "href": "/codemind/"}
@@ -69,7 +69,7 @@
     {"key": "playground", "label": "Model playground", "href": "/playground/"},
     {"key": "codemind", "label": "CodeMind", "href": "/codemind/"},
     {"key": "codemind-v2", "label": "CodeMind V2", "href": "/Code-Mind-V2/"},
-    {"key": "oncotrace", "label": "OncoTrace", "href": "/oncotrace/"},
+    {"key": "oncotrace", "label": "MedSparse OncoTrace", "href": "/oncotrace/"},
     {"key": "about", "label": "About Sudhanshu Shukla", "href": "/sudhanshu-shukla/"},
     {"key": "orcid", "label": "ORCID record", "href": "https://orcid.org/0009-0008-1660-1544"},
     {"key": "contact", "label": "Contact", "href": "/contact.html"},

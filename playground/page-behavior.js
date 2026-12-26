@@ -2,7 +2,7 @@
   'use strict';
   var MODELS = {
     oncotrace: {
-      tab: 'OncoTrace', sub: '40.6M params · new', repo: 'sudhanshu42844/medsparse-oncotrace-dpo-v2', kind: 'medsparse-v2', mode: 'sft', size: '162 MB',
+      tab: 'MedSparse OncoTrace', sub: '40.6M params · new', repo: 'sudhanshu42844/medsparse-oncotrace-dpo-v2', kind: 'medsparse-v2', mode: 'sft', size: '162 MB',
       title: 'MedSparse OncoTrace · DPO v2',
       desc: 'A 40.6M-parameter sparse Mixture-of-Experts model (16 routed experts plus a shared expert, sliding-window and global attention), pre-trained on PubMed, fine-tuned on MIRIAD and aligned with DPO for cancer-vaccine and tumour-immunology questions. On held-out MIRIAD questions it matches the PubMed model\'s accuracy with 14% less repetition, but its answers are often wrong. The examples are real questions from papers held out of training; the OncoTrace page shows the published answer next to the model\'s.',
       label: 'Question', placeholder: "What role do dendritic cells (DCs) play in the immune response to tumors?",
