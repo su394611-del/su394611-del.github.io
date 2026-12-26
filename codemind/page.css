@@ -104,3 +104,29 @@
 .cm-roadmap .cm-roadmap-kicker { margin: 0 0 6px; font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; color: #87e4c7; }
 .cm-roadmap h2 { margin: 0 0 8px; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.25; letter-spacing: -.02em; }
 .cm-roadmap p:last-child { margin: 0; color: var(--muted, #aabed5); line-height: 1.65; }
+
+/* CodeMind overview and interactive example */
+.cm-byline { display: inline-block; font-size: 1.05rem; font-weight: 500; color: var(--muted); letter-spacing: 0; vertical-align: middle; }
+.cm-byline a, .cm-versions a { text-underline-offset: .2em; }
+.cm-versions h2, .cm-example h2 { margin: 0 0 .65rem; font-size: 1.25rem; line-height: 1.35; }
+.cm-versions ul { margin-bottom: .5rem; }
+.cm-versions li { display: flex; flex-direction: column; min-width: 0; }
+.cm-versions h3 { margin: 0; font-size: 1.05rem; }
+.cm-versions li p, .cm-example p { color: var(--muted); font-size: .94rem; margin: .35rem 0 .85rem; }
+.cm-versions li span { margin-top: auto; color: var(--green); font-size: .82rem; }
+.cm-versions li div { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding-top: .25rem; }
+.cm-versions li div a { display: inline-flex; align-items: center; min-height: 40px; font-size: .9rem; font-weight: 700; }
+.cm-versions .cm-note { margin-top: .5rem; color: var(--muted); }
+.cm-versions > p:last-child { color: var(--muted); }
+.cm-example { margin: 1.6rem 0 2.5rem; padding: clamp(.9rem, 3vw, 1.3rem); background: var(--panel); border: 1px solid var(--edge); border-radius: .75rem; }
+.cm-example pre { font-size: clamp(.78rem, 2.6vw, .92rem); white-space: pre-wrap; margin: 0; padding: .85rem; background: var(--bg); border-radius: .45rem; }
+.cm-example code { overflow-wrap: anywhere; color: var(--text); }
+.cm-example mark { color: var(--green); background: #153d41; }
+.cm-example summary { cursor: pointer; color: var(--cyan); padding: .75rem 0 .25rem; font-weight: 700; }
+.cm-example summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cm-example details > code { display: block; color: var(--green); margin: .7rem 0; }
+.cm-example details p { margin-bottom: 0; }
+@media (max-width: 480px) {
+  .cm-byline { display: block; margin: .65rem 0 1rem; }
+  .cm-example pre { padding: .65rem .5rem; }
+}
