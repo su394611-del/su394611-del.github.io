@@ -270,6 +270,14 @@
     });
   }
 
+  /* Pages stamped earlier label the footer link "ORCID record". Show the iD itself, as build.py writes it. */
+  function upgradeOrcidLabel() {
+    doc.querySelectorAll('footer a[href="https://orcid.org/0009-0008-1660-1544"]').forEach(function (a) {
+      var text = a.firstChild;
+      if (text && text.nodeType === 3 && text.nodeValue.trim() === 'ORCID record') text.nodeValue = text.nodeValue.replace('ORCID record', 'ORCID 0009-0008-1660-1544');
+    });
+  }
+
   /* Pages stamped before the directory reached 15 projects (the project sites) are missing entries.
    * Bring their Projects menu, phone menu and footer list up to what tools/site-chrome/build.py writes. */
   function upgradeProjectLists() {
@@ -376,6 +384,7 @@
     upgradeCodeMindLink(doc.querySelector('.ailab-menu-links'), true);
     upgradeProjectLists();
     upgradeOncoTraceName();
+    upgradeOrcidLabel();
     mountNavigation();
     holdAnchor();
     focusScrollers();
