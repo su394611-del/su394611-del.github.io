@@ -120,3 +120,37 @@
   .pg-jumps a { padding-inline:5px; text-align:center; font-size:13px; }
   .pg-guide dl div { grid-template-columns:1fr; gap:4px; }
 }
+
+.pg-author { margin:0 0 12px; color:var(--muted); font-size:14px; }
+.pg-author a { font-weight:650; text-underline-offset:3px; }
+.pg-jumps a[href="#compare-codemind"] { color:var(--cyan); }
+#compare-codemind, #code-demos { scroll-margin-top:84px; }
+.pg-compare-head { margin:36px 0 20px; color:var(--muted); }
+.pg-compare-title { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; }
+.pg-compare-title h2 { margin:0; font-size:clamp(22px,3vw,26px); line-height:1.22; letter-spacing:-.02em; color:var(--text); }
+.pg-compare-title a { display:none; align-items:center; border-radius:10px; padding:7px 15px; min-height:44px; background:var(--panel-2); border:1px solid #3c5975; color:var(--cyan); font-size:14px; font-weight:650; text-decoration:none; }
+.pg-compare-title a:hover, .pg-compare-title a:focus-visible { border-color:var(--cyan); }
+.pg-compare-head p { margin:12px 0; }
+.pg-compare-head table { width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums; }
+.pg-compare-head th, .pg-compare-head td { text-align:right; padding:9px 12px; color:var(--text); border-bottom:1px solid var(--edge); }
+.pg-compare-head thead th { background:var(--panel-2); }
+.pg-compare-head th:first-child { text-align:left; }
+.pg-compare-head th[scope=row] { font-weight:450; }
+.pg-compare-head td strong { color:var(--cyan); }
+.pg-compare-source, .pg-compare-head details p { font-size:14px; }
+.pg-compare-head details.settings summary { color:var(--cyan); }
+@media (max-width:620px) {
+  .pg-jumps a[href="#compare-codemind"] { grid-column:1 / -1; }
+  .pg-compare-head th, .pg-compare-head td { padding:8px 5px; font-size:14px; }
+}
+/* The comparison link changes the layout only. Keep embeds and individual demo links in a single column. */
+@media (min-width:900px) {
+  #compare-codemind:not(:target) .pg-pair-on, #compare-codemind:target .pg-pair-off { display:inline-flex; }
+  html:not(.is-embedded) #compare-codemind:target .pg-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+  #compare-codemind:target .pg-panels > .panel { min-width:0; padding:20px; overflow-wrap:anywhere; }
+  #compare-codemind:target .pg-panels .model-head { min-height:144px; flex-direction:column; gap:4px; }
+  #compare-codemind:target .pg-panels .model-card { padding-top:0; }
+  #compare-codemind:target .pg-panels .grid { grid-template-columns:1fr; }
+  #compare-codemind:target .pg-panels .chip { padding-inline:9px; }
+  #compare-codemind:target .pg-panels .cm-notice { min-height:159px; }
+}
