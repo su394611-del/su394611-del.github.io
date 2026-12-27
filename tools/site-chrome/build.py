@@ -197,7 +197,7 @@ def render_footer(site, page):
         ctas = "".join(f'<a class="ailab-invite-cta{" is-primary" if i == 0 else ""}" {link_attrs(l["href"])}>{esc(l["label"])} <span aria-hidden="true">→</span></a>'
                        for i, l in enumerate(inv["links"]))
         invite_html = (
-            '<section class="ailab-wrap ailab-invite" aria-labelledby="ailab-invite-title">'
+            '<section class="ailab-wrap ailab-invite" data-nosnippet aria-labelledby="ailab-invite-title">'
             '<div class="ailab-invite-copy">'
             f'<p class="ailab-group-label">{esc(inv["label"])}</p>'
             f'<h2 class="ailab-invite-title" id="ailab-invite-title">{esc(inv["title"])}</h2>'
@@ -208,7 +208,7 @@ def render_footer(site, page):
         '<footer class="ailab-footer">'
         f'{invite_html}'
         f'<div class="ailab-wrap ailab-footer-grid" data-columns="{small_cols}">'
-        '<div class="ailab-footer-brand">'
+        '<div class="ailab-footer-brand" data-nosnippet>'
         '<a class="ailab-wordmark" href="/" aria-label="SS AI Lab home">SS <span aria-hidden="true">✳</span></a>'
         f'<p class="ailab-footer-about">{esc(site["about"])}</p>{note_html}</div>'
         f'{"".join(cols)}</div>'

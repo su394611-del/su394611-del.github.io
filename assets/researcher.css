@@ -1,0 +1,12 @@
+/* The researcher profile and publication list share the AI Lab page styles. */
+.page { overflow-wrap: anywhere; }
+.page section[id], .page article[id] { scroll-margin-top: 6rem; }
+.page .lede { margin-bottom: 1rem; }
+.page .research-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: .75rem 0 1.4rem; }
+.page .research-links a { padding: .25rem 0; text-underline-offset: .2em; }
+.page .publication { padding: 1.25rem 0; border-top: 1px solid var(--edge); }
+.page .publication h3 { margin: .25rem 0 .6rem; font-size: 1.15rem; line-height: 1.4; }
+.page .publication time { color: var(--green); font-size: .9rem; font-weight: 600; }
+.page .publication .research-links { margin-bottom: 0; }
+.page .publication:target h3 { color: var(--cyan); }
+.page .bib-download { display: inline-block; padding: .55rem .95rem; border: 1px solid var(--edge); border-radius: .5rem; background: var(--panel-2); font-weight: 600; text-underline-offset: .2em; }
