@@ -4,7 +4,7 @@
     oncotrace: {
       tab: 'MedSparse OncoTrace', sub: '40.6M params · new', repo: 'sudhanshu42844/medsparse-oncotrace-dpo-v2', kind: 'medsparse-v2', mode: 'sft', size: '162 MB',
       title: 'MedSparse OncoTrace · DPO v2',
-      desc: 'A 40.6M-parameter sparse Mixture-of-Experts model (16 routed experts plus a shared expert, sliding-window and global attention), pre-trained on PubMed, fine-tuned on MIRIAD and aligned with DPO for cancer-vaccine and tumour-immunology questions. On held-out MIRIAD questions it matches the PubMed model\'s accuracy with 14% less repetition, but its answers are often wrong. The examples are real questions from papers held out of training; the OncoTrace page shows the published answer next to the model\'s.',
+      desc: 'MedSparse OncoTrace is a 40.6M-parameter sparse Mixture-of-Experts model trained on PubMed and MIRIAD, then aligned with DPO. On 200 held-out questions, the released model repeated about 14% fewer four-token sequences than the PubMed checkpoint. Token F1 was similar (0.353 versus 0.354). These scores measure text overlap and repetition. Answers can still be wrong.',
       label: 'Question', placeholder: "What role do dendritic cells (DCs) play in the immune response to tumors?",
       examples: ["What role do dendritic cells (DCs) play in the immune response to tumors?", "How can radiation therapy act as an in vivo vaccination event and stimulate the immune system?", "How do anti-PD-1 and anti-CTLA-4 agents work in immunotherapy?", "What is the role of PD-L1 in lung adenocarcinoma with EGFR mutations?", "How does the combination treatment of DAC and Quis affect CD8-positive T cells in the 5T33MM model?"],
       defaults: { maxNew: 160, temperature: 0, topK: 40, penalty: 1.2 }
@@ -187,6 +187,7 @@
 
   function select(key, focus) {
     if (busy) return;
+    var switching = current !== null;
     if (current) state[current].prompt = $('prompt').value;
     current = key;
     var m = MODELS[key], s = state[key];
@@ -206,7 +207,14 @@
     renderSettings(); renderLoader(); renderRun();
     $('speed').textContent = '';
     renderOutput(s.output, false);
-    if (!embedded) { try { var u = new URL(location.href); u.searchParams.set('model', key); history.replaceState(null, '', u); } catch (e) {} }
+    // Keep the entry URL and any demo anchor intact until a visitor selects a tab.
+    if (!embedded && switching) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('model', key);
+        history.replaceState(history.state, '', u);
+      } catch (e) {}
+    }
     if (m.kind === 'gpt2' && s.status === 'idle') load();  // 4 MB: load straight away
   }
 

@@ -99,3 +99,24 @@
 
 #codemind-v2 { margin-bottom: 22px; scroll-margin-top: 84px; }
 #codemind-v2 > p { color: var(--muted); }
+
+/* Routes to each demo remain visible before the models load. */
+.pg-jumps { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; }
+.pg-jumps a { display:inline-flex; align-items:center; justify-content:center; border:1px solid #3c5975; border-radius:10px; background:var(--panel-2); min-height:44px; padding:8px 15px; color:var(--text); font-size:14px; font-weight:650; text-decoration:none; }
+.pg-jumps a:hover, .pg-jumps a:focus-visible { border-color:var(--cyan); color:var(--cyan); }
+#browser-models, #playground-install, #codemind { scroll-margin-top:84px; }
+.pg-evidence { font-size:14px; color:var(--muted); margin:16px 2px 0; }
+.pg-guide, #playground-install { margin-block:32px; }
+.pg-guide h2, #playground-install h2 { line-height:1.25; letter-spacing:-.02em; }
+.pg-guide dl { margin:0; }
+.pg-guide dl div { display:grid; grid-template-columns:minmax(145px, 1fr) 3fr; gap:14px; padding:16px 0; border-top:1px solid var(--edge); }
+.pg-guide dt { font-weight:700; }
+.pg-guide dd { margin:0; color:var(--muted); }
+@media (min-width:621px) {
+  html:not(.is-embedded) #browser-models .tab { flex:1 1 auto; min-width:0; padding-inline:6px; white-space:normal; }
+}
+@media (max-width:620px) {
+  .pg-jumps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pg-jumps a { padding-inline:5px; text-align:center; font-size:13px; }
+  .pg-guide dl div { grid-template-columns:1fr; gap:4px; }
+}

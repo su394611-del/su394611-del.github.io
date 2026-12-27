@@ -5,8 +5,22 @@
     <link>https://su394611-del.github.io/</link>
     <description>Research notes, model releases, and project updates from Sudhanshu Shukla’s AI Lab.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 17:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 07:35:18 GMT</lastBuildDate>
     <atom:link href="https://su394611-del.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CodeMind V1 and V2 results across four code benchmarks</title>
+      <link>https://su394611-del.github.io/codemind/#release-results</link>
+      <guid isPermaLink="true">https://su394611-del.github.io/codemind/#release-results</guid>
+      <pubDate>Sun, 27 Dec 2026 07:35:18 GMT</pubDate>
+      <description>Compare both releases with Qwen2.5-Coder and the earlier V2 checkpoint. Download the scores for repository gaps, Real-FIM-Eval, KodCode and HumanEval as a CSV.</description>
+    </item>
+    <item>
+      <title>MedSparse OncoTrace results for six checkpoints</title>
+      <link>https://su394611-del.github.io/oncotrace/#checkpoint-results</link>
+      <guid isPermaLink="true">https://su394611-del.github.io/oncotrace/#checkpoint-results</guid>
+      <pubDate>Sun, 27 Dec 2026 07:35:18 GMT</pubDate>
+      <description>Compare reference-answer perplexity across oncology, cancer immunology and cancer vaccines. The CSV includes token overlap, repetition and answer completion for each checkpoint.</description>
+    </item>
     <item>
       <title>CodeMind V1 technical report published on Zenodo</title>
       <link>https://su394611-del.github.io/Code-Mind/</link>
@@ -33,7 +47,7 @@
       <link>https://su394611-del.github.io/codemind/v2/</link>
       <guid isPermaLink="true">https://su394611-del.github.io/codemind/v2/</guid>
       <pubDate>Thu, 24 Dec 2026 12:29:44 GMT</pubDate>
-      <description>On 1,000 development examples, CodeMind V2 filled 324 gaps exactly and Qwen2.5-Coder filled 281. The base model performed better on whole functions. Read the comparison and its limitations.</description>
+      <description>On 1,000 development examples, the released CodeMind V2 model filled 316 gaps exactly, its earlier supervised checkpoint filled 324 and Qwen2.5-Coder filled 281. The base model performed better on whole functions.</description>
     </item>
     <item>
       <title>Sudhanshu Shukla’s AI research and publications</title>
