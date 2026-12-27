@@ -1,0 +1,7 @@
+checkpoint,model,parameters,all_perplexity,oncology_perplexity,cancer_immunology_perplexity,cancer_vaccine_perplexity,token_f1,rouge_l,end_of_answer_fraction,repeated_four_gram_fraction,source_url
+v1_released,MedSparse Healthcare,38779008,11.526,11.477,10.675,15.047,0.3502,0.2741,1.0,0.1316,https://github.com/su394611-del/OncoTrace/blob/main/runs/aws-2026-12-07/reports/bench_medsparse/results.json
+pubmed_pt,PubMed pretraining,40566936,9.097,9.134,8.177,10.713,0.3542,0.2785,0.93,0.2261,https://github.com/su394611-del/OncoTrace/blob/main/runs/aws-2026-12-07/reports/bench_medsparse/results.json
+sft_best,SFT best,40566936,9.095,9.133,8.179,10.711,0.3506,0.2723,0.93,0.2306,https://github.com/su394611-del/OncoTrace/blob/main/runs/aws-2026-12-07/reports/bench_medsparse/results.json
+sft_final,SFT final,40566936,10.260,10.470,8.438,10.666,0.3607,0.2744,0.96,0.134,https://github.com/su394611-del/OncoTrace/blob/main/runs/aws-2026-12-07/reports/bench_medsparse/results.json
+dpo_v1,DPO v1,40566936,12.299,12.407,10.867,13.714,0.2721,0.2041,0.62,0.2897,https://github.com/su394611-del/OncoTrace/blob/main/runs/aws-2026-12-07/reports/bench_medsparse/results.json
+dpo_v2,OncoTrace DPO v2,40566936,9.281,9.325,8.328,10.833,0.3528,0.2745,0.915,0.1941,https://github.com/su394611-del/OncoTrace/blob/main/runs/aws-2026-12-07/reports/bench_medsparse/results.json

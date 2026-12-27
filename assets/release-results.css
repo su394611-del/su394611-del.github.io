@@ -1,0 +1,32 @@
+/* Measured results on the two model project pages. */
+.release-results { margin: 2.25rem 0; scroll-margin-top: 5rem; }
+.release-results h2 { margin: 0 0 .75rem; font-size: clamp(1.35rem, 3vw, 1.72rem); line-height: 1.22; }
+.release-results p { margin: .8rem 0; color: var(--muted); }
+.release-results strong { color: var(--text); }
+.release-results a { text-underline-offset: .2em; }
+.release-results .metrics-scroll { margin: 1rem 0; overflow-x: auto; border: 1px solid var(--edge); border-radius: .8rem; background: var(--panel); }
+.release-results .metrics-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.release-results table { width: 100%; border-collapse: collapse; font-size: .91rem; font-variant-numeric: tabular-nums; }
+.release-results caption { text-align: left; font-weight: 700; background: var(--panel-2); color: var(--text); padding: .85rem 1rem; }
+.release-results th, .release-results td { padding: .7rem .9rem; text-align: right; vertical-align: middle; border-top: 1px solid var(--edge); }
+.release-results th:first-child { text-align: left; }
+.release-results thead th { font-size: .82rem; line-height: 1.4; color: var(--muted); }
+.release-results tbody th { font-weight: 600; }
+.release-results .released { color: var(--green); background-color: rgba(75, 215, 183, .07); font-weight: 700; }
+.release-results .results-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.release-results .results-links a { font-size: .94rem; font-weight: 650; padding: .4rem 0; }
+@media (max-width: 550px) {
+  .release-results table { font-size: .83rem; line-height: 1.4; }
+  .release-results thead th { font-size: .77rem; }
+  .release-results th, .release-results td { padding: .65rem .42rem; }
+  .release-results .metrics-scroll { scrollbar-color: var(--muted) var(--panel-2); }
+  .release-results .results-links { gap: .2rem 1rem; }
+}
+@media (max-width: 550px) {
+  .release-results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .release-results table, .release-results caption, .release-results tbody, .release-results tr { display: block; }
+  .release-results tbody th { display: block; font-size: .95rem; padding: .8rem 1rem .4rem; }
+  .release-results td { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border: 0; padding: .26rem 1rem; }
+  .release-results td::before { content: attr(data-label); color: var(--muted); text-align: left; font-weight: 400; }
+  .release-results tr td:last-child { padding-bottom: .8rem; }
+}

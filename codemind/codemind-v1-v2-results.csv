@@ -1,0 +1,5 @@
+benchmark,items,metric,codemind_v1_pct,codemind_v2_released_dpo_pct,qwen2.5_coder_1.5b_pct,codemind_v2_sft_pct,interpretation,source_url
+Repository gaps,1000,exact match,10.4,31.6,28.1,32.4,Development set also used for model selection. Full attention used for all models.,https://su394611-del.github.io/codemind/v2/#evaluation
+Real-FIM-Eval,1600,exact match,1.8,3.6,4.1,3.5,Exact text on real commits.,https://su394611-del.github.io/codemind/v2/#evaluation
+KodCode,400,tests passed,15.2,13.5,44.0,12.8,Whole Python functions.,https://su394611-del.github.io/codemind/v2/#evaluation
+HumanEval (four languages),642,tests passed,17.8,16.7,29.6,14.3,Training overlap with CodeMind. Not independent evidence.,https://su394611-del.github.io/codemind/v2/#evaluation
