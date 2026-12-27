@@ -101,6 +101,18 @@
     <p class="oc-note">At 40.6M parameters, exam-style benchmarks stay at chance: MedMCQA 28.1%, MMLU-medical 26.7% (chance 25%) and PubMedQA 33.8%, below the always-“yes” baseline of 55.2%. Don't cite these as medical question-answering ability. Known failures include inverted findings and confused terms.</p>
   </section>
 
+  <section class="oc-section" id="questions" aria-labelledby="oc-questions">
+    <h2 id="oc-questions">Common questions about MedSparse OncoTrace</h2>
+    <h3>What is MedSparse OncoTrace?</h3>
+    <p>MedSparse OncoTrace is a small research language model for questions about cancer vaccines and tumor immunology. It has 40.6M parameters and was trained on PubMed abstracts and MIRIAD question-and-answer pairs.</p>
+    <h3>Does it cite its sources?</h3>
+    <p>No. The released model answers without citations. Tracing each claim to a paper is <a href="#preview">planned work</a>.</p>
+    <h3>Can I use it for medical decisions?</h3>
+    <p>No. It has had no clinical review, and its answers are often wrong.</p>
+    <h3>How is it different from MedSparse Healthcare?</h3>
+    <p><a href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare</a> is the earlier 38.8M-parameter general medical model. MedSparse OncoTrace expands it, with more training on oncology papers.</p>
+  </section>
+
   <section class="oc-play" aria-labelledby="oc-play-heading" id="playground">
     <div class="oc-section-head"><div><h2 id="oc-play-heading">Try the model</h2><p>Ask MedSparse OncoTrace about cancer vaccines and tumour immunology. It runs entirely in your browser after a one-time 162 MB download.</p></div>
       <a href="/oncotrace/playground/">Open the playground directly ↗</a></div>
