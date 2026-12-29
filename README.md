@@ -48,7 +48,7 @@ The repositories include practical examples of **retrieval-augmented generation 
 
 ### Transformers, inference, and model internals
 
-- [MedSparse Healthcare](https://github.com/su394611-del/MedSparse-Healthcare-LLM-From-Scratch) — a sparse Mixture-of-Experts decoder trained from scratch on healthcare text, with a [live site](https://su394611-del.github.io/MedSparse-Healthcare-LLM-From-Scratch/) and an in-browser [model playground](https://su394611-del.github.io/playground/).
+- [MedSparse Healthcare](https://github.com/su394611-del/MedSparse-Healthcare-LLM-From-Scratch) — a sparse Mixture-of-Experts decoder trained from scratch on healthcare text, with a [live site](https://su394611-del.github.io/MedSparse-Healthcare-LLM-From-Scratch/) and an in-browser [model playground](https://su394611-del.github.io/playground/) that runs on [WebGPU](https://su394611-del.github.io/playground/#webgpu).
 - [Transformer Encoder from Scratch](https://github.com/su394611-del/LLM-from-scratch) — multi-head self-attention, masking, positional encoding, normalization, and encoder blocks.
 - [Parallel LLM Inference](https://github.com/su394611-del/Parallel-LLM-Inference) — multi-process batch inference, model replicas, output ordering, and JSONL processing.
 
