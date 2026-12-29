@@ -5,8 +5,15 @@
     <link>https://su394611-del.github.io/</link>
     <description>Research notes, model releases, and project updates from Sudhanshu Shukla’s AI Lab.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 07:35:18 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:15:00 GMT</lastBuildDate>
     <atom:link href="https://su394611-del.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>MedSparse models now run on your graphics card with WebGPU</title>
+      <link>https://su394611-del.github.io/playground/#webgpu</link>
+      <guid isPermaLink="true">https://su394611-del.github.io/playground/#webgpu</guid>
+      <pubDate>Tue, 29 Dec 2026 12:15:00 GMT</pubDate>
+      <description>On one laptop with a consumer-grade GPU, MedSparse OncoTrace went from 9.1 to 80.8 tokens per second in the browser. The playground also shows token probabilities and expert routing for each answer.</description>
+    </item>
     <item>
       <title>CodeMind V1 and V2 results across four code benchmarks</title>
       <link>https://su394611-del.github.io/codemind/#release-results</link>
