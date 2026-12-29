@@ -122,6 +122,7 @@
     {"repo": "su394611-del.github.io", "file": "training-logs/tiny-gpt/index.html", "kind": "page", "skip_to": "ailab-content", "simple": true, "embeddable": true},
     {"repo": "su394611-del.github.io", "file": "404.html", "kind": "page", "skip_to": "ailab-content", "simple": true},
     {"repo": "Code-Mind", "file": "index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v1", "simple": true},
+    {"repo": "Code-Mind", "file": "design/flow/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v1", "simple": true},
     {"repo": "Code-Mind-V2", "file": "index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
     {"repo": "Code-Mind-V2", "file": "design/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
     {"repo": "Code-Mind-V2", "file": "design/flow/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
