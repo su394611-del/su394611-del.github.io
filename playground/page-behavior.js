@@ -45,14 +45,14 @@
   var ORDER = ['oncotrace', 'miriad', 'sft', 'pretrained', 'tiny'];
   var $ = function (id) { return document.getElementById(id); };
   var state = {};
-  ORDER.forEach(function (k) { state[k] = { status: 'idle', prompt: '', settings: Object.assign({}, MODELS[k].defaults), output: null }; });
+  ORDER.forEach(function (k) { state[k] = { status: 'idle', prompt: '', settings: Object.assign({}, MODELS[k].defaults), output: null, tokens: [], picked: 0 }; });
   var current = null, busy = false, reqId = 0, embedded = window.self !== window.top;
 
   // ---------------------------------------------------------------- worker
   var worker = null;
   function getWorker() {
     if (worker) return worker;
-    var instance = new Worker('worker-src.js?v=20261220-fix1');
+    var instance = new Worker('worker-src.js?v=20261229-inspect');
     worker = instance;
     instance.onmessage = function (e) { if (worker === instance) onWorkerMessage(e); };
     instance.onerror = function (e) { if (worker === instance) recoverWorker(e.message); };
@@ -114,6 +114,7 @@
       if (m.reqId !== reqId) return;
       state[current].output = m.text;
       renderOutput(m.text, true);
+      if (m.info) addToken(m.info);
     } else if (m.type === 'done') {
       if (m.reqId !== reqId) return;
       busy = false;
@@ -121,6 +122,7 @@
       $('speed').textContent = m.tokens ? m.tokens + ' tokens · ' + (m.tokens / Math.max(secs, 0.001)).toFixed(1) + ' tokens/s' + (m.stopped ? ' · stopped' : '') : (m.stopped ? 'Stopped' : 'The model ended its answer immediately. Try again or raise the temperature.');
       if (!m.tokens && !m.stopped) renderOutput('', false);
       renderRun();
+      renderInspector();
     } else if (m.type === 'error') {
       if (m.key) { state[m.key].status = 'error'; state[m.key].message = m.message; if (m.key === current) renderLoader(); }
       if (m.reqId === reqId && busy) { busy = false; $('speed').textContent = m.message; renderRun(); }
@@ -161,6 +163,81 @@
       out.appendChild(p);
     }
     out.appendChild(document.createTextNode(m.mode === 'sft' ? text.replace(/^\s+/, '') : text));
+  }
+
+  // ---------------------------------------------------------------- token inspector
+  // Shows real values from the run: next-token probabilities and mixture-of-experts routing.
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function shown(text) { return text.replace(/\n/g, '↵').replace(/ /g, '·') || '∅'; }
+  function pct(p) { return p >= 0.9995 ? '100%' : p < 0.001 ? '<0.1%' : (p * 100).toFixed(1) + '%'; }
+
+  function tokenButton(info, i) {
+    var b = el('button', 'tk', shown(info.text));
+    b.type = 'button'; b.dataset.i = i; b.tabIndex = -1;
+    b.classList.add(info.p >= 0.5 ? 'tk-hi' : info.p >= 0.1 ? 'tk-mid' : 'tk-lo');
+    b.setAttribute('aria-label', 'Token ' + (i + 1) + ', “' + info.text.trim() + '”, probability ' + pct(info.p));
+    return b;
+  }
+
+  function addToken(info) {
+    var s = state[current];
+    s.tokens.push(info);
+    $('inspector').hidden = false;
+    $('tokens').appendChild(tokenButton(info, s.tokens.length - 1));
+    pick(s.tokens.length - 1);
+  }
+
+  function renderInspector() {
+    var s = state[current], box = $('tokens');
+    $('inspector').hidden = !s.tokens.length;
+    $('copy').hidden = busy || !s.output;
+    box.textContent = '';
+    if (!s.tokens.length) return;
+    s.tokens.forEach(function (info, i) { box.appendChild(tokenButton(info, i)); });
+    pick(Math.min(busy ? s.tokens.length - 1 : s.picked, s.tokens.length - 1));
+  }
+
+  function pick(i, focus) {
+    var s = state[current], info = s.tokens[i], box = $('tokens');
+    if (!info) return;
+    var old = box.querySelector('[aria-pressed="true"]'), now = box.children[i];
+    if (old) { old.setAttribute('aria-pressed', 'false'); old.tabIndex = -1; }
+    now.setAttribute('aria-pressed', 'true'); now.tabIndex = 0;
+    if (focus) now.focus();
+    if (!busy) s.picked = i;
+
+    var probs = $('token-probs');
+    probs.textContent = '';
+    info.top.concat(info.top.some(function (t) { return t.chosen; }) ? [] : [{ text: info.text, p: info.p, chosen: true }]).forEach(function (t) {
+      var row = el('li', t.chosen ? 'is-chosen' : ''), bar = el('span', 'pb'), fill = el('i');
+      fill.style.width = Math.max(1, t.p * 100) + '%';
+      bar.appendChild(fill);
+      row.appendChild(el('code', '', shown(t.text)));
+      row.appendChild(bar);
+      row.appendChild(el('span', 'pv', pct(t.p) + (t.chosen ? ' ✓' : '')));
+      probs.appendChild(row);
+    });
+
+    var routes = $('token-routes');
+    routes.textContent = '';
+    $('routes-box').hidden = !info.routes;
+    if (!info.routes) return;
+    $('routes-hint').textContent = 'Each layer sends the token to ' + info.routes[0].length + ' of its ' + info.experts + ' experts. The percentages show how their outputs are mixed.';
+    var head = el('tr');
+    head.appendChild(el('th', '', 'Layer'));
+    for (var e = 0; e < info.experts; e++) head.appendChild(el('th', '', 'E' + (e + 1)));
+    routes.appendChild(head);
+    info.routes.forEach(function (layer, l) {
+      var tr = el('tr'), th = el('th', '', String(l + 1));
+      th.scope = 'row'; tr.appendChild(th);
+      for (var x = 0; x < info.experts; x++) {
+        var hit = layer.find(function (r) { return r[0] === x; });
+        var td = el('td', hit ? 'on' : '', hit ? Math.round(hit[1] * 100) + '%' : '–');
+        if (hit) td.style.setProperty('--w', hit[1].toFixed(2));
+        tr.appendChild(td);
+      }
+      routes.appendChild(tr);
+    });
   }
 
   function bindSlider(id, key, fmt) {
@@ -207,6 +284,7 @@
     renderSettings(); renderLoader(); renderRun();
     $('speed').textContent = '';
     renderOutput(s.output, false);
+    renderInspector();
     // Keep the entry URL and any demo anchor intact until a visitor selects a tab.
     if (!embedded && switching) {
       try {
@@ -230,8 +308,8 @@
     var text = $('prompt').value.trim() || m.placeholder;
     if (!$('prompt').value.trim()) $('prompt').value = text;
     busy = true; reqId += 1;
-    s.lastPrompt = text; s.output = '';
-    renderOutput('', true); renderRun();
+    s.lastPrompt = text; s.output = ''; s.tokens = []; s.picked = 0;
+    renderOutput('', true); renderRun(); renderInspector();
     $('speed').textContent = 'Reading the prompt…';
     sendToWorker({ type: 'generate', reqId: reqId, key: current, mode: m.mode, text: text,
       maxNew: s.settings.maxNew, temperature: s.settings.temperature, topK: s.settings.topK, penalty: s.settings.penalty });
@@ -263,6 +341,18 @@
   bindSlider('temperature', 'temperature', function (v) { return v.toFixed(2); });
   bindSlider('top-k', 'topK', String);
   bindSlider('penalty', 'penalty', function (v) { return v.toFixed(2); });
+  $('tokens').addEventListener('click', function (e) { var b = e.target.closest('.tk'); if (b && !busy) pick(Number(b.dataset.i)); });
+  $('tokens').addEventListener('keydown', function (e) {
+    var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], s = state[current];
+    if (!step || busy) return;
+    e.preventDefault();
+    pick(Math.max(0, Math.min(s.tokens.length - 1, s.picked + step)), true);
+  });
+  $('copy').addEventListener('click', function () {
+    var s = state[current], text = (MODELS[current].mode === 'raw' ? s.lastPrompt : '') + s.output;
+    navigator.clipboard.writeText(text.trim()).then(function () { $('copy').textContent = 'Copied'; }, function () { $('copy').textContent = 'Copy failed'; })
+      .then(function () { setTimeout(function () { $('copy').textContent = 'Copy output'; }, 1600); });
+  });
   $('load-btn').addEventListener('click', load);
   $('run').addEventListener('click', run);
   $('stop').addEventListener('click', function () { if (worker) sendToWorker({ type: 'stop' }); });

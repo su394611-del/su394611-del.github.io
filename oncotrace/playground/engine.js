@@ -378,6 +378,7 @@
         const chosen = order.slice(0, this.topK);
         let wsum = 0;
         for (const e of chosen) wsum += this.gl[e];
+        if (this.trace) this.trace[l] = chosen.map((e) => [e, this.gl[e] / wsum]);
         this.moe.fill(0);
         for (const e of chosen) {
           const w = (this.gl[e] / wsum) * this.scaling;

@@ -154,3 +154,34 @@
   #compare-codemind:target .pg-panels .chip { padding-inline:9px; }
   #compare-codemind:target .pg-panels .cm-notice { min-height:159px; }
 }
+
+/* Token inspector (2026-12-29) */
+.inspector { margin-top:18px; padding-top:18px; border-top:1px solid var(--edge); }
+.inspector h3 { margin:0 0 4px; font-size:16px; }
+.inspector h4 { margin:0 0 8px; font-size:13px; color:var(--muted); }
+.ins-help { margin:0 0 12px; font-size:13px; line-height:2; color:var(--muted); }
+.tokens { display:flex; flex-wrap:wrap; gap:4px; max-height:190px; overflow-y:auto; padding:4px; margin:0 -4px 18px; }
+.tk { border:1px solid transparent; border-radius:6px; padding:3px 6px; min-height:28px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--text); white-space:pre; }
+button.tk { cursor:pointer; }
+span.tk { padding-block:2px; font-size:12px; }
+.tk-hi { background:rgba(135,228,199,.17); border-color:rgba(135,228,199,.35); }
+.tk-mid { background:rgba(255,213,154,.13); border-color:rgba(255,213,154,.35); }
+.tk-lo { background:rgba(255,163,180,.14); border-color:rgba(255,163,180,.38); }
+button.tk:hover { border-color:var(--text); }
+.tk[aria-pressed="true"] { border-color:var(--cyan); box-shadow:0 0 0 1px var(--cyan); }
+.tk:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.ins-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.ins-grid .hint { margin-top:10px; }
+.probs { list-style:none; margin:0; padding:0; font-size:13px; }
+.probs li { display:grid; grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5em; align-items:center; gap:10px; padding:4px 0; color:var(--muted); }
+.probs code { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); }
+.probs .pb { height:8px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; }
+.probs .pb i { display:block; height:100%; background:#5b7ea3; }
+.probs .is-chosen .pb i { background:linear-gradient(90deg,var(--cyan),var(--violet)); }
+.probs .is-chosen .pv { color:var(--cyan); }
+.probs .pv { font-variant-numeric:tabular-nums; }
+.routes { width:100%; border-collapse:separate; border-spacing:3px; table-layout:fixed; font-size:12px; font-variant-numeric:tabular-nums; text-align:center; }
+.routes th { font-weight:650; color:var(--muted); }
+.routes td { padding:3px 0; border-radius:5px; color:var(--dim); background:rgba(255,255,255,.03); }
+.routes td.on { color:var(--text); background:rgba(123,226,240,calc(.08 + var(--w) * .38)); }
+@media (max-width:620px) { .ins-grid { grid-template-columns:1fr; } }

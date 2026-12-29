@@ -20,3 +20,11 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:poi
 
 /* Compact two-letter monogram, avoiding accidental second-row overflow */
 .brand-icon{letter-spacing:-.09em;font-size:17px}
+/* Hero (2026-12-29): even button grid, and heading spacing that keeps letters apart in Segoe UI as well as Inter. */
+.hero h1{font-size:clamp(44px,4.4vw,64px);letter-spacing:-.035em}
+.hero-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:595px}
+.hero-buttons .btn{justify-content:space-between;gap:10px;text-align:left;line-height:1.3}
+.hero-buttons .btn-wide{grid-column:1/-1}
+@media(max-width:1100px){.hero h1{font-size:clamp(40px,4.6vw,50px)}}
+@media(max-width:880px){.hero h1{font-size:clamp(46px,7vw,62px)}}
+@media(max-width:620px){.hero h1{font-size:clamp(31px,9.4vw,54px)}.hero-buttons{gap:10px}.hero-buttons .btn{padding:6px 12px}}
