@@ -1,0 +1,56 @@
+/* Interactive diagrams, shared by every AI Lab site. Used with view.js and diagrams.js. */
+.dia-set,.dia-box,.dia,.dia-full{--dia-edge:#2b4360;--dia-panel:#0e1c31;--dia-panel-2:#122338;--dia-text:#eef5ff;--dia-muted:#aabed5;--dia-fill:#7be2f0;--dia-focus:#95eaff}
+.dia-set{margin:36px 0 0;text-align:left}
+.dia-set *,.dia-box *{box-sizing:border-box}
+.dia-set .dia-heading{margin:0;font-size:22px;line-height:1.25;color:var(--dia-text)}
+.dia-set p.dia-lead,.dia-set p.dia-cap{margin:8px 0 0;max-width:70ch;font-size:15.5px;line-height:1.6;color:var(--dia-muted)}
+.dia-set .dia-lead a{color:var(--dia-fill);text-decoration:underline;text-underline-offset:3px}
+.dia-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.dia-tabs[hidden],.dia-panel[hidden]{display:none}
+.dia-set .dia-tabs button{min-height:44px;margin:0;padding:8px 16px;border:1px solid var(--dia-edge);border-radius:10px;background:var(--dia-panel);color:var(--dia-muted);font:700 14.5px/1.3 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.dia-set .dia-tabs button:hover{border-color:var(--dia-fill);color:var(--dia-text)}
+.dia-set .dia-tabs button[aria-selected=true]{border-color:var(--dia-fill);background:var(--dia-fill);color:#06111f}
+.dia-set .dia-tabs button:focus-visible{outline:3px solid var(--dia-focus);outline-offset:3px}
+.dia-set .dia-cap{padding-top:6px}
+.dia{margin:18px 0 0;padding:20px;border:1px solid var(--dia-edge);border-radius:14px;background:#0a1626;overflow-x:auto}
+.dia pre.mermaid{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;max-width:none;overflow:visible;text-align:center;font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif;color:var(--dia-text);letter-spacing:0}
+.dia pre.mermaid:not([data-processed]),.dia pre.is-source{text-align:left;white-space:pre;font:13px/1.6 ui-monospace,Consolas,monospace;color:#8ba3bd}
+.dia.is-waiting{display:grid;place-items:center;overflow:hidden}
+.dia.is-waiting pre.mermaid{display:none}
+.dia.is-waiting::before{content:"Drawing the diagram…";font:15px/1.5 Inter,"Segoe UI",sans-serif;color:var(--dia-muted)}
+/* Off-screen drawing area */
+.dia.dia-stage{position:absolute;top:0;left:-20000px;width:4000px;margin:0;overflow:visible;visibility:hidden}
+.dia svg foreignObject :is(p,span,div){margin:0;letter-spacing:0;text-transform:none}
+.dia.is-live>svg{display:block!important}
+.has-live-dia>ol.cm-flow,.has-live-dia>ol.oc-flow{display:none!important}
+.dia-box{margin:24px 0 0;border:1px solid var(--dia-edge);border-radius:14px;background:#0a1626;overflow:hidden}
+.dia-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--dia-edge);background:var(--dia-panel)}
+.dia-box p.dia-note{margin:0;text-align:left;max-width:none;font-size:14px;line-height:1.45;color:var(--dia-muted);overflow-wrap:anywhere}
+.dia-note strong{color:var(--dia-text)}
+.dia-tools{display:flex;flex:none;gap:6px}
+.dia-box .dia-btn{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--dia-edge);border-radius:10px;background:var(--dia-panel-2);color:var(--dia-text);cursor:pointer}
+.dia-box .dia-btn svg{display:block!important;width:18px;height:18px}
+.dia-box .dia-btn:hover{border-color:var(--dia-fill);color:var(--dia-fill)}
+.dia-box .dia-btn[aria-disabled=true]{opacity:.45;cursor:default}
+.dia-box .dia-btn:focus-visible{outline:3px solid var(--dia-focus);outline-offset:2px}
+.dia.is-live{position:relative;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;overflow:clip;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.dia.is-live.is-zoomed{touch-action:none}
+.dia.is-live.is-dragging,.dia.is-live.is-dragging *{cursor:grabbing}
+.dia-box .dia.is-live:focus-visible{outline-offset:-3px}
+.dia.is-live svg[id]{overflow:visible;position:absolute;top:0;left:0;transform-origin:0 0}
+.dia .is-box{cursor:pointer}
+.dia-box .dia .is-box:focus-visible{outline:3px solid var(--dia-focus);outline-offset:4px}
+.dia svg :is(.dia-item,.dia-line,g.node,g.cluster,path[data-edge],g.edgeLabel,[data-et],.actor-bottom,.messageText,.sequenceNumber,.note,.noteText){transition:opacity .15s}
+.dia svg.has-pick :is(.dia-item,.dia-line,g.node,path[data-edge],g.edgeLabel,[data-et=message],[data-et=participant],[data-et=life-line],.actor-bottom,.messageText,.sequenceNumber,.note,.noteText):not(.is-on,.is-on *){opacity:.16}
+.dia svg.has-pick :is(g.cluster,g.edgeTerminals,[data-et=control-structure]):not(.is-on){opacity:.45}
+.dia svg :is(path[data-edge],.dia-line).is-on{stroke-width:3px!important}
+.dia svg .is-picked :is(rect,polygon,circle,path,.basic){stroke:var(--dia-fill)!important;stroke-width:2.5px!important}
+.dia-gap{margin:24px 0 0}
+.dia-lock{overflow:hidden}
+.dia-full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a1626;color:var(--dia-text)}
+.dia-full .dia-box{display:flex;flex-direction:column;height:100%;margin:0;border:0;border-radius:0}
+.dia-full .dia{flex:1;min-height:0}
+@media (max-width:640px){.dia-bar{flex-direction:column;align-items:stretch;padding:12px 14px}.dia-tools{justify-content:flex-end}}
+@media (max-width:640px) and (max-height:480px),(max-height:480px){.dia-full .dia-bar{flex-direction:row;align-items:center;padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){.dia svg *{transition:none!important}}
+@media print{.dia-tools,.dia-note{display:none}}
