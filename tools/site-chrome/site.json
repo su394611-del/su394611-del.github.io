@@ -135,7 +135,7 @@
     {"repo": "Code-Mind-V2", "file": "design/hld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
     {"repo": "Code-Mind-V2", "file": "design/lld/index.html", "kind": "page", "skip_to": "ailab-content", "current": "codemind-v2", "simple": true},
 
-    {"repo": "MedSparse-Healthcare-LLM-From-Scratch", "file": "index.html", "kind": "project", "project": "medsparse",
+    {"repo": "MedSparse-Healthcare-LLM-From-Scratch", "file": "index.html", "kind": "project", "project": "medsparse", "hide": ["codemind", "codemind-v2"],
      "nav": [["Overview", "#overview"], ["Architecture", "#architecture"], ["Training", "#training"], ["Models", "#models"], ["Evaluation", "#evaluation"], ["Report", "#report", {"data-open-report": ""}], ["Documentation", "#resources"], ["Contact", "#contact"]]},
     {"repo": "RAG-service", "file": "docs/design/index.html", "kind": "page", "skip_to": "ailab-content", "current": "rag", "simple": true},
     {"repo": "RAG-service", "file": "docs/design/flow/index.html", "kind": "page", "skip_to": "ailab-content", "current": "rag", "simple": true},

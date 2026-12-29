@@ -129,8 +129,9 @@ def render_header(site, page):
     menu_lab += f'<a class="ailab-link" {link_attrs(site["github"])}>GitHub{arrow(site["github"])}</a>'
     menu_projects = "".join(f"<li>{project_link(p, current)}</li>" for p in site["projects"] + site.get("research_previews", []))
 
+    hidden = f' data-hide="{esc(" ".join(page["hide"]))}"' if page.get("hide") else ""
     header = (
-        f'{skip}<header class="ailab-header{" ailab-sticky" if sticky else ""}" id="{esc(top_id)}">'
+        f'{skip}<header class="ailab-header{" ailab-sticky" if sticky else ""}" id="{esc(top_id)}"{hidden}>'
         '<div class="ailab-wrap ailab-bar">'
         f'<a class="ailab-brand" href="/" aria-label="{esc(site["owner"])} {esc(site["tagline"])} home">'
         '<span class="ailab-mark" aria-hidden="true">SS</span>'
@@ -241,6 +242,14 @@ def stamp(text, name, content):
     return pattern.sub(lambda m: m.group(1) + content + m.group(3), text, count=1)
 
 
+def without(site, keys):
+    """Copy of the site config with the named projects left out of the header and footer."""
+    out = dict(site)
+    for name in ("projects", "research_previews", "header_links", "lab_links"):
+        out[name] = [x for x in site.get(name, []) if x["key"] not in keys]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=os.path.join(HERE, "..", "..", ".."), help="folder that holds the repository clones")
@@ -265,9 +274,10 @@ def main():
             original = fh.read()
         text = original
         text = text.replace('<script src="/assets/privacy.js" defer></script>', '')
-        text = stamp(text, "head", render_head(site, page))
-        text = stamp(text, "header", render_header(site, page))
-        text = stamp(text, "footer", render_footer(site, page))
+        view = without(site, page["hide"]) if page.get("hide") else site
+        text = stamp(text, "head", render_head(view, page))
+        text = stamp(text, "header", render_header(view, page))
+        text = stamp(text, "footer", render_footer(view, page))
         rel = f'{page["repo"]}/{page["file"]}'
         if text != original:
             stale.append(rel)

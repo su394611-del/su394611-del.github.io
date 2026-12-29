@@ -288,6 +288,10 @@
       ['/Code-Mind-V2/', 'CodeMind V2', 'Source-available, 23 December 2026'],
       ['/codemind/', 'CodeMind', 'Coding model']
     ];
+    // Pages stamped with "hide" in tools/site-chrome/site.json leave CodeMind out of the menus and footer.
+    if (doc.querySelector('.ailab-header[data-hide~="codemind"]')) {
+      extra = extra.filter(function (item) { return !/^\/code-?mind/i.test(item[0]); });
+    }
     function add(ul, item, cls, blurb) {
       if (!ul || ul.querySelector('a[href="' + item[0] + '"]')) return;
       var li = doc.createElement('li'), a = doc.createElement('a');
