@@ -2,7 +2,7 @@
 importScripts('/oncotrace/playground/engine.js?v=20261229-trace');
 const E2 = self.PlaygroundEngine;
 importScripts('engine-src.js?v=20261229-trace');
-try { importScripts('gpu-engine.js?v=20261229-gpu1'); } catch (e) { /* the processor engine still works */ }
+try { importScripts('gpu-engine.js?v=20261229-gpu2'); } catch (e) { /* the processor engine still works */ }
 
 /* Playground worker: downloads models from Hugging Face, caches them, and generates text. */
 const E = self.PlaygroundEngine;
