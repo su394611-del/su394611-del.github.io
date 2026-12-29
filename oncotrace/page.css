@@ -1,3 +1,4 @@
+:root{color-scheme:dark}
 /* The OncoTrace landing page, embed, and related-project notice. */
 .onco-page,.onco-preview{margin:0;background:#070e1c;color:#eaf4ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .onco-main{width:min(100% - 2rem,66rem);margin-inline:auto;padding-block:clamp(2rem,6vw,4.75rem) 3rem}

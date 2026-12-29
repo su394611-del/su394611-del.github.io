@@ -8,6 +8,8 @@
       category: card.dataset.category,
       title: card.dataset.title || link?.textContent.trim() || '',
       url: card.dataset.url || link?.href || '',
+      // Hugging Face refuses to load inside another site, so those cards preview the model in the playground.
+      previewUrl: card.dataset.previewUrl || card.dataset.url || link?.href || '',
       search: normalize([card.dataset.search, card.dataset.keywords, card.textContent].join(' ')),
       element: card
     };
@@ -147,16 +149,16 @@
       btn.setAttribute('aria-expanded','false');
       btn.addEventListener('click',()=>{
         const item=lookup.get(btn.dataset.preview);if(!item||!previewSection)return;
-        const destination=new URL(item.url,location.href);
-        if(!['https://su394611-del.github.io','https://huggingface.co'].includes(destination.origin))return;
+        const destination=new URL(item.previewUrl,location.href);
+        if(destination.origin!=='https://su394611-del.github.io')return;
         previewTrigger?.setAttribute('aria-expanded','false');
         previewTrigger=btn;
         btn.setAttribute('aria-expanded','true');
         previewSection.style.display='block';
         previewSection.querySelector('#preview-title').textContent=item.title;
-        previewSection.querySelector('#preview-url').textContent=item.url;
-        const link=previewSection.querySelector('#preview-open');link.href=item.url;
-        const iframe=previewSection.querySelector('#preview-frame');if(iframe){iframe.src=item.url;iframe.title='Website preview: '+item.title;}
+        previewSection.querySelector('#preview-url').textContent=item.previewUrl;
+        const link=previewSection.querySelector('#preview-open');link.href=item.previewUrl;
+        const iframe=previewSection.querySelector('#preview-frame');if(iframe){iframe.src=item.previewUrl;iframe.title='Website preview: '+item.title;}
         previewSection.querySelector('#preview-heading')?.focus({preventScroll:true});
         scrollToPreview();
       });
