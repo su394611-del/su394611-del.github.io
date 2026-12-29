@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; script-src-attr 'none'; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#070e1c"/>
+<meta name="author" content="Sudhanshu Shukla"/>
+<meta name="description" content="Low-level design of MedSparse OncoTrace: configuration, classes, attention, sparse experts, upcycling, training loops and file formats."/>
+<link rel="canonical" href="https://su394611-del.github.io/oncotrace/lld/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://su394611-del.github.io/oncotrace/lld/"/>
+<meta property="og:title" content="MedSparse OncoTrace Low-Level Design | Sudhanshu Shukla"/>
+<meta property="og:description" content="Low-level design of MedSparse OncoTrace: configuration, classes, attention, sparse experts, upcycling, training loops and file formats."/>
+<meta property="og:image" content="https://su394611-del.github.io/assets/social-preview.png"/>
+<title>MedSparse OncoTrace Low-Level Design | Sudhanshu Shukla</title>
+<meta property="article:author" content="https://su394611-del.github.io/sudhanshu-shukla/">
+<link rel="author" href="https://su394611-del.github.io/sudhanshu-shukla/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<meta property="og:site_name" content="Sudhanshu Shukla's AI Lab">
+<meta property="og:image:alt" content="Sudhanshu Shukla&#x27;s AI Lab: AI and generative AI engineering and research">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MedSparse OncoTrace Low-Level Design | Sudhanshu Shukla">
+<meta name="twitter:description" content="Low-level design of MedSparse OncoTrace: configuration, classes, attention, sparse experts, upcycling, training loops and file formats.">
+<meta name="twitter:image" content="https://su394611-del.github.io/assets/social-preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://su394611-del.github.io/#author","name":"Sudhanshu Shukla","url":"https://su394611-del.github.io/sudhanshu-shukla/","sameAs":["https://www.linkedin.com/in/sudhanshu4284","https://github.com/su394611-del","https://huggingface.co/sudhanshu42844","https://dev.to/sudhanshu_shukla_b32404a1","https://orcid.org/0009-0008-1660-1544","https://scholar.google.com/citations?user=NCgVQ3QAAAAJ"],"givenName":"Sudhanshu","familyName":"Shukla","identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0008-1660-1544","url":"https://orcid.org/0009-0008-1660-1544"},"mainEntityOfPage":{"@id":"https://su394611-del.github.io/sudhanshu-shukla/#webpage"},"jobTitle":"AI solutions architect"},{"@type":"WebSite","@id":"https://su394611-del.github.io/#website","name":"Sudhanshu Shukla's AI Lab","url":"https://su394611-del.github.io/","inLanguage":"en","creator":{"@id":"https://su394611-del.github.io/#author"}},{"@type":"WebPage","@id":"https://su394611-del.github.io/oncotrace/lld/#webpage","url":"https://su394611-del.github.io/oncotrace/lld/","name":"MedSparse OncoTrace Low-Level Design | Sudhanshu Shukla","description":"Low-level design of MedSparse OncoTrace: configuration, classes, attention, sparse experts, upcycling, training loops and file formats.","isPartOf":{"@id":"https://su394611-del.github.io/#website"},"author":{"@id":"https://su394611-del.github.io/#author"},"inLanguage":"en","mainEntity":{"@id":"https://su394611-del.github.io/oncotrace/lld/#article"},"breadcrumb":{"@id":"https://su394611-del.github.io/oncotrace/lld/#breadcrumb"}},{"@type":"TechArticle","name":"MedSparse OncoTrace Low-Level Design","url":"https://su394611-del.github.io/oncotrace/lld/","description":"Low-level design of MedSparse OncoTrace: configuration, classes, attention, sparse experts, upcycling, training loops and file formats.","inLanguage":"en","author":{"@id":"https://su394611-del.github.io/#author"},"headline":"MedSparse OncoTrace Low-Level Design","image":"https://su394611-del.github.io/assets/social-preview.png","@id":"https://su394611-del.github.io/oncotrace/lld/#article","mainEntityOfPage":{"@id":"https://su394611-del.github.io/oncotrace/lld/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Lab","item":"https://su394611-del.github.io/"},{"@type":"ListItem","position":2,"name":"MedSparse OncoTrace","item":"https://su394611-del.github.io/oncotrace/"},{"@type":"ListItem","position":3,"name":"Low-level design","item":"https://su394611-del.github.io/oncotrace/lld/"}],"@id":"https://su394611-del.github.io/oncotrace/lld/#breadcrumb"}]}</script>
+<!-- ailab:head:start --><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
+<link rel="stylesheet" href="/assets/diagrams/page.css?v=20261230-3">
+<link rel="stylesheet" href="/assets/diagrams/diagrams.css?v=20261230-1">
+<script defer src="/assets/diagrams/view.js?v=20261230-1"></script>
+<script defer src="/assets/diagrams/diagrams.js?v=20261230-1"></script>
+</head>
+<body class="ailab-page">
+<!-- ailab:header:start --><a class="ailab-skip" href="#ailab-content">Skip to content</a><header class="ailab-header ailab-sticky" id="ailab-top"><div class="ailab-wrap ailab-bar"><a class="ailab-brand" href="/" aria-label="Sudhanshu Shukla AI Lab · GenAI Engineering home"><span class="ailab-mark" aria-hidden="true">SS</span><span class="ailab-brand-text"><strong>Sudhanshu Shukla</strong> <small>AI Lab · GenAI Engineering</small></span></a><nav class="ailab-nav" aria-label="AI Lab"><details class="ailab-dd"><summary class="ailab-link">Projects<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="ailab-dd-panel"><div class="ailab-dd-grid"><div><div class="ailab-dd-group"><p class="ailab-group-label">Model training</p><ul><li><a class="ailab-proj" href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM<small>38.8M sparse MoE, trained from scratch</small></a></li><li><a class="ailab-proj" href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization<small>LoRA, SFT, DPO and ORPO</small></a></li><li><a class="ailab-proj" href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP<small>torchrun, Gloo/NCCL, LoRA</small></a></li><li><a class="ailab-proj" href="/LLM-from-scratch/">Transformer Encoder from Scratch<small>Hand-built attention in PyTorch</small></a></li><li><a class="ailab-proj" href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning<small>Full encoder vs head-only training</small></a></li><li><a class="ailab-proj" href="/Transformers-Training/">Transformer Training &amp; Model Evaluation<small>DistilBERT classification walkthrough</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span><small>1.06M parameters, on Hugging Face</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft" target="_blank" rel="noopener noreferrer">MedSparse MIRIAD SFT<span class="ailab-ext" aria-hidden="true"> ↗</span><small>Medical Q&amp;A checkpoint, on Hugging Face</small></a></li></ul></div></div><div><div class="ailab-dd-group"><p class="ailab-group-label">Retrieval &amp; RAG</p><ul><li><a class="ailab-proj" href="/RAG-service/">Multi-Tenant RAG Service<small>Qdrant, FastAPI, tenant isolation</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Research projects</p><ul><li><a class="ailab-proj" href="/oncotrace/" aria-current="page">MedSparse OncoTrace<small>Launched on 7 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind<small>Coding model</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Agents &amp; MCP</p><ul><li><a class="ailab-proj" href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph<small>StateGraph, reducers, subgraphs</small></a></li><li><a class="ailab-proj" href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation<small>MCP servers and a ReAct tool loop</small></a></li></ul></div><div class="ailab-dd-group"><p class="ailab-group-label">Inference &amp; scale</p><ul><li><a class="ailab-proj" href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference<small>Per-GPU replicas, ordered JSONL</small></a></li></ul></div></div></div><a class="ailab-dd-all" href="/#projects">Browse all 15 projects <span aria-hidden="true">→</span></a></div></details><a class="ailab-link" href="/research/">Research</a><a class="ailab-link" href="/oncotrace/" aria-current="page">MedSparse OncoTrace</a><details class="ailab-dd ailab-dd-sm" data-menu="codemind"><summary class="ailab-link">CodeMind<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="ailab-dd-panel"><ul><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind/">CodeMind V1<small>Offline completion, setup and results</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind overview<small>Compare V1 and V2</small></a></li></ul></div></details><a class="ailab-link" href="/playground/">Playground</a><a class="ailab-link" href="/contact.html">Contact</a><a class="ailab-gh" href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer"><svg class="ailab-ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9C5.86.9.9 5.88.9 12.03c0 4.92 3.19 9.1 7.62 10.57.56.1.76-.24.76-.54v-2.11c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.72-1.52-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.44-2.19 1.15-2.96-.12-.28-.5-1.4.11-2.91 0 0 .94-.3 3.06 1.13a10.67 10.67 0 0 1 5.58 0c2.12-1.44 3.05-1.13 3.05-1.13.61 1.51.23 2.63.11 2.91.72.77 1.15 1.75 1.15 2.97 0 4.26-2.6 5.21-5.08 5.49.4.35.75 1.04.75 2.1v3.12c0 .3.2.65.77.54 4.42-1.48 7.6-5.65 7.6-10.56C23.1 5.88 18.14.9 12 .9Z"/></svg><span>GitHub</span><span aria-hidden="true">↗</span></a></nav><details class="ailab-menu"><summary><svg class="ailab-menu-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="ailab-burger" d="M2 4h12M2 8h12M2 12h12"/><path class="ailab-x" d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Menu</span></summary><nav class="ailab-menu-panel" aria-label="AI Lab menu"><p class="ailab-group-label">AI Lab</p><div class="ailab-menu-links"><a class="ailab-link" href="/">AI Lab home</a><a class="ailab-link" href="/#projects">All projects</a><a class="ailab-link" href="/research/">Research</a><a class="ailab-link" href="/oncotrace/" aria-current="page">MedSparse OncoTrace</a><details class="ailab-sub" data-menu="codemind"><summary class="ailab-link">CodeMind<svg class="ailab-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="ailab-sub-panel"><ul><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind/">CodeMind V1<small>Offline completion, setup and results</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind overview<small>Compare V1 and V2</small></a></li></ul></div></details><a class="ailab-link" href="/playground/">Playground</a><a class="ailab-link" href="/contact.html">Contact</a><a class="ailab-link" href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><p class="ailab-group-label">Projects</p><ul><li><a class="ailab-proj" href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM<small>38.8M sparse MoE, trained from scratch</small></a></li><li><a class="ailab-proj" href="/RAG-service/">Multi-Tenant RAG Service<small>Qdrant, FastAPI, tenant isolation</small></a></li><li><a class="ailab-proj" href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph<small>StateGraph, reducers, subgraphs</small></a></li><li><a class="ailab-proj" href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization<small>LoRA, SFT, DPO and ORPO</small></a></li><li><a class="ailab-proj" href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP<small>torchrun, Gloo/NCCL, LoRA</small></a></li><li><a class="ailab-proj" href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference<small>Per-GPU replicas, ordered JSONL</small></a></li><li><a class="ailab-proj" href="/LLM-from-scratch/">Transformer Encoder from Scratch<small>Hand-built attention in PyTorch</small></a></li><li><a class="ailab-proj" href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning<small>Full encoder vs head-only training</small></a></li><li><a class="ailab-proj" href="/Transformers-Training/">Transformer Training &amp; Model Evaluation<small>DistilBERT classification walkthrough</small></a></li><li><a class="ailab-proj" href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation<small>MCP servers and a ReAct tool loop</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span><small>1.06M parameters, on Hugging Face</small></a></li><li><a class="ailab-proj" href="https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft" target="_blank" rel="noopener noreferrer">MedSparse MIRIAD SFT<span class="ailab-ext" aria-hidden="true"> ↗</span><small>Medical Q&amp;A checkpoint, on Hugging Face</small></a></li><li><a class="ailab-proj" href="/oncotrace/" aria-current="page">MedSparse OncoTrace<small>Launched on 7 December 2026</small></a></li><li><a class="ailab-proj" href="/Code-Mind-V2/">CodeMind V2<small>Source-available, 23 December 2026</small></a></li><li><a class="ailab-proj" href="/codemind/">CodeMind<small>Coding model</small></a></li></ul></nav></details></div></header><!-- ailab:header:end -->
+<main id="ailab-content" tabindex="-1" class="cv doc">
+<p class="crumb"><a href="/oncotrace/">MedSparse OncoTrace</a></p>
+<h1>MedSparse OncoTrace low-level design</h1>
+<nav class="tabs" aria-label="Design pages"><a href="/oncotrace/flow/">Flow diagrams</a><a href="/oncotrace/hld/">High-level design</a><a href="/oncotrace/lld/" aria-current=page>Low-level design</a></nav>
+<article>
+<p>Internals of the MedSparse model (<code>qa_tester/</code>), the upcycling transforms, the trainers' core loops and the file
+formats. Figures refer to the released configuration unless stated.</p>
+<h2 id="configuration-qa-tester-config-py-config-json">1. Configuration (<code>qa_tester/config.py</code> → <code>config.json</code>)</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Configuration table"><table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">Released value</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vocab_size</code>, <code>hidden_size</code>, <code>num_layers</code></td>
+<td>30,001 / 384 / 4</td>
+<td>BPE vocabulary, residual width, decoder blocks</td>
+</tr>
+<tr>
+<td><code>num_heads</code>, <code>num_kv_heads</code>, <code>head_dim</code></td>
+<td>6 / 2 / <code>null</code> (= 64)</td>
+<td>Grouped-query attention: 3 query heads share each KV head</td>
+</tr>
+<tr>
+<td><code>attention_mode</code>, <code>global_every</code>, <code>sliding_window</code></td>
+<td><code>hybrid</code> / 2 / 512</td>
+<td>Layers 0, 2 sliding; layers 1, 3 global</td>
+</tr>
+<tr>
+<td><code>attention_sinks</code>, <code>attention_chunk</code></td>
+<td><code>true</code> / 128</td>
+<td>One learned sink logit per head; query-chunk size for masked attention</td>
+</tr>
+<tr>
+<td><code>rope_theta</code>, <code>rope_local_theta</code>, <code>max_seq_len</code></td>
+<td>1e6 / <code>null</code> / 4,096</td>
+<td>One RoPE base on every layer (kept from v1)</td>
+</tr>
+<tr>
+<td><code>num_experts</code>, <code>intermediate_size</code>, <code>top_k</code></td>
+<td>16 / 192 / 8</td>
+<td>Fine-grained routed SwiGLU experts</td>
+</tr>
+<tr>
+<td><code>num_shared_experts</code>, <code>shared_intermediate_size</code></td>
+<td>1 / 384</td>
+<td>Always-on shared expert</td>
+</tr>
+<tr>
+<td><code>router</code>, <code>routed_scaling_factor</code></td>
+<td><code>softmax</code> / 4.0</td>
+<td>Gate type; multiplier on normalised top-k weights</td>
+</tr>
+<tr>
+<td><code>router_bias_update_rate</code>, <code>router_z_loss_coef</code>, <code>aux_loss_coef</code></td>
+<td>1e-3 / 1e-3 / 0.02</td>
+<td>Aux-free balancing bias step, z-loss weight, Switch aux loss weight</td>
+</tr>
+<tr>
+<td><code>moe_dispatch</code>, <code>moe_capacity_factor</code></td>
+<td><code>sparse</code> / 1.5</td>
+<td><code>sparse</code> (GPU/CPU), <code>capacity</code> (TPU), <code>dense</code> (tests)</td>
+</tr>
+<tr>
+<td><code>qk_norm</code>, <code>tie_embeddings</code>, <code>gradient_checkpointing</code></td>
+<td><code>false</code> / <code>false</code> / <code>false</code></td>
+<td>Off in the released model</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="class-structure">2. Class structure</h2>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Class structure"><pre class="mermaid" data-label="Class structure diagram" data-w="2576" data-h="1003">
+classDiagram
+    direction LR
+    class ModelConfig {
+        +int vocab_size, hidden_size, num_layers
+        +int num_heads, num_kv_heads
+        +str attention_mode
+        +int sliding_window, global_every
+        +bool attention_sinks
+        +int num_experts, top_k, num_shared_experts
+        +float routed_scaling_factor
+        +float router_bias_update_rate
+        +str moe_dispatch
+        +layer_is_sliding(i) bool
+        +layer_rope_theta(i) float
+        +from_json(path) ModelConfig
+    }
+    class MixtralLM {
+        +Embedding embed
+        +ModuleList~TransformerBlock~ layers
+        +RMSNorm norm
+        +Linear lm_head
+        +forward(input_ids, labels, offset, past_key_values, use_cache) dict
+        +update_router_biases(reduce_fn)
+        +layer_types() list
+    }
+    class TransformerBlock {
+        +RMSNorm attn_norm, ffn_norm
+        +GQAAttention attn
+        +SparseMoE moe
+        +forward(x, offset, past, use_cache)
+    }
+    class GQAAttention {
+        +Linear q_proj, k_proj, v_proj, o_proj
+        +Parameter sinks [heads]
+        +bool is_sliding
+        +int window
+        +forward(x, offset, past, use_cache) (out, cache)
+    }
+    class SparseMoE {
+        +Linear gate [hidden to experts]
+        +ModuleList~SwiGLUExpert~ experts
+        +SwiGLUExpert shared_expert
+        +buffer expert_bias [experts]
+        +forward(x) (out, aux, z)
+        +update_bias(reduce_fn)
+    }
+    class SwiGLUExpert {
+        +Linear w1, w3 [hidden to inner]
+        +Linear w2 [inner to hidden]
+        +forward(x) = w2(silu(w1 x) * w3 x)
+    }
+    class RMSNorm
+    class MedicalQAEngine {
+        +MixtralLM model
+        +Tokenizer tokenizer
+        +from_directory(dir, device) MedicalQAEngine
+        +build_prompt(question) str
+        +answer(question, max_new_tokens, temperature, top_k, top_p) GenerationResult
+    }
+    class MedSparseGQASlidingMoEWrapper {
+        +from_pretrained(src, gqa, sliding, moe)
+        +from_spec(src, spec)
+        +save_pretrained(out)
+        +update_router_biases()
+    }
+    MixtralLM *-- &quot;4&quot; TransformerBlock
+    MixtralLM *-- RMSNorm
+    TransformerBlock *-- GQAAttention
+    TransformerBlock *-- SparseMoE
+    TransformerBlock *-- &quot;2&quot; RMSNorm
+    SparseMoE *-- &quot;16 routed + 1 shared&quot; SwiGLUExpert
+    MixtralLM --&gt; ModelConfig
+    MedicalQAEngine o-- MixtralLM
+    MedSparseGQASlidingMoEWrapper o-- MixtralLM
+</pre></div>
+<h2 id="forward-pass">3. Forward pass</h2>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Forward pass"><pre class="mermaid" data-label="Forward pass diagram" data-w="547" data-h="1303">
+flowchart TB
+    IN[&quot;input_ids [B, T]&quot;] --&gt; EMB[&quot;embed → x [B, T, 384]&quot;]
+    EMB --&gt; L0
+    subgraph BLOCK[&quot;TransformerBlock (×4; layers 0, 2 sliding · 1, 3 global)&quot;]
+        L0[&quot;x&quot;] --&gt; N1[&quot;RMSNorm&quot;] --&gt; ATT[&quot;GQAAttention&lt;br/&gt;RoPE θ=1e6 · 6 Q / 2 KV heads&lt;br/&gt;sinks · window 512 on sliding layers&quot;]
+        ATT --&gt; ADD1((&quot;+&quot;))
+        L0 --&gt; ADD1
+        ADD1 --&gt; N2[&quot;RMSNorm&quot;] --&gt; MOE[&quot;SparseMoE&lt;br/&gt;16 routed experts, top-8, ×4&lt;br/&gt;+ shared expert&quot;]
+        MOE --&gt; ADD2((&quot;+&quot;))
+        ADD1 --&gt; ADD2
+    end
+    ADD2 --&gt; FN[&quot;final RMSNorm&quot;] --&gt; HEAD[&quot;lm_head → logits [B, T, 30001]&quot;]
+    MOE -. &quot;aux, z per layer (averaged)&quot; .-&gt; LOSS
+    HEAD --&gt; LOSS[&quot;loss = CE(labels, ignore -100)&lt;br/&gt;+ 0.02 · aux + 0.001 · z&quot;]
+</pre></div>
+<p>Each block is pre-norm with residual connections. The returned dictionary holds <code>logits</code>, <code>loss</code>, <code>ce_loss</code>,
+<code>aux_loss</code>, <code>router_z_loss</code> and, with <code>use_cache=True</code>, <code>past_key_values</code>.</p>
+<h2 id="attention">4. Attention</h2>
+<p><code>GQAAttention.forward</code> projects Q (6 heads) and K/V (2 heads, head size 64), applies RoPE at absolute positions
+<code>offset … offset+T−1</code>, appends any cached K/V, and then takes one of three paths:</p>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Attention"><pre class="mermaid" data-label="Attention diagram" data-w="1076" data-h="1217">
+flowchart TB
+    A[&quot;q, k, v after RoPE&lt;br/&gt;(+ cached k, v if past)&quot;] --&gt; D1{&quot;past is None&lt;br/&gt;and no sinks&lt;br/&gt;and T ≤ window?&quot;}
+    D1 -- yes --&gt; FAST[&quot;Fast path&lt;br/&gt;SDPA is_causal=True&lt;br/&gt;native enable_gqa (FlashAttention-capable)&quot;]
+    D1 -- no --&gt; D2{&quot;past given?&lt;br/&gt;(decoding)&quot;}
+    D2 -- yes --&gt; CACHED[&quot;Cached path&lt;br/&gt;_attend(q, k, v, qpos, kpos, window, sinks)&lt;br/&gt;absolute-position mask&quot;]
+    D2 -- no --&gt; CHUNK[&quot;Chunked path&lt;br/&gt;query chunks of 128;&lt;br/&gt;keys from max(0, qs − window + 1)&lt;br/&gt;O(T · (window + chunk)) on sliding layers&quot;]
+    FAST &amp; CACHED &amp; CHUNK --&gt; O[&quot;o_proj → [B, T, 384]&quot;]
+    O --&gt; C{&quot;use_cache?&quot;}
+    C -- &quot;sliding layer&quot; --&gt; R[&quot;keep last window − 1 = 511 K/V&quot;]
+    C -- &quot;global layer&quot; --&gt; F[&quot;keep all K/V&quot;]
+</pre></div>
+<p><strong>Mask.</strong> A key at position <code>j</code> is allowed for a query at position <code>i</code> when <code>j ≤ i</code> (causal) and, on sliding
+layers, <code>i − j &lt; 512</code>.</p>
+<p><strong>Attention sinks.</strong> Each head has one learned scalar <code>s_h</code>. <code>_attend</code> appends a virtual key with K = 0 and V = 0
+whose attention logit is <code>s_h</code>. It adds <code>exp(s_h)</code> to the softmax denominator and nothing to the output, so a head can
+"attend to nothing" instead of being forced onto real tokens. The wrapper initialises sinks at −3, where their effect
+is almost zero.</p>
+<p><strong>GQA on TPU.</strong> XLA's SDPA lowering has no <code>enable_gqa</code>, so on <code>xla</code> devices K and V are repeated
+<code>num_heads / num_kv_heads = 3</code> times explicitly.</p>
+<p><strong>KV cache size.</strong> At 2,048 tokens in fp16: 4.0 MiB for v1 (all-global) and 2.5 MiB for the released hybrid model.</p>
+<h2 id="sparse-moe">5. Sparse MoE</h2>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Sparse MoE"><pre class="mermaid" data-label="Sparse MoE diagram" data-w="1370" data-h="1162">
+flowchart TB
+    X[&quot;tokens x [N, 384]&quot;] --&gt; G[&quot;gate: logits [N, 16] (fp32)&quot;]
+    G --&gt; P[&quot;affinity = softmax(logits)&quot;]
+    P --&gt; S[&quot;select = affinity + expert_bias&quot;]
+    S --&gt; K[&quot;top-8 indices per token&quot;]
+    P --&gt; W[&quot;weights = affinity at those indices&lt;br/&gt;÷ their sum × 4 (routed_scaling_factor)&quot;]
+    K &amp; W --&gt; DSP{&quot;moe_dispatch&quot;}
+    DSP -- &quot;sparse (GPU/CPU)&quot; --&gt; SP[&quot;argsort expert ids (stable)&lt;br/&gt;bincount per expert&lt;br/&gt;run each expert on its contiguous slice&lt;br/&gt;index_add weighted outputs back&quot;]
+    DSP -- &quot;capacity (TPU)&quot; --&gt; CP[&quot;cap = ceil(1.5 · N · 8 / 16) slots per expert&lt;br/&gt;slot = arrival order; overflow → dummy row (dropped, logged as drop_frac)&lt;br/&gt;batched bmm over stacked expert weights&quot;]
+    DSP -- &quot;dense (tests)&quot; --&gt; DN[&quot;every expert on every token,&lt;br/&gt;weighted by gates (0 if not selected)&quot;]
+    SP &amp; CP &amp; DN --&gt; SUM((&quot;+&quot;))
+    X --&gt; SH[&quot;shared expert (width 384)&quot;] --&gt; SUM
+    SUM --&gt; OUT[&quot;output [N, 384]&quot;]
+    G --&gt; Z[&quot;z = mean(logsumexp(logits)²)&quot;]
+    P &amp; K --&gt; AUX[&quot;aux = 16 · Σ_e mean_prob_e · token_fraction_e&quot;]
+</pre></div>
+<p><strong>Balancing.</strong> The <code>expert_bias</code> buffer only changes <strong>which</strong> experts are selected; the mixing weights still come
+from the un-biased softmax. During training each layer accumulates per-expert token counts. After every
+<code>optimizer.step()</code>, trainers call <code>model.update_router_biases()</code>, which all-reduces the counts across replicas and
+applies <code>bias += 0.001 · sign(mean_load − load)</code>. Under-used experts move up and over-used experts move down.</p>
+<p><strong>Why <code>sparse</code> is a loop.</strong> The per-expert slices have data-dependent sizes. That's efficient on GPU but would make XLA
+recompile every step, which is why TPU uses <code>capacity</code> (static shapes; identical to <code>sparse</code> when nothing overflows).</p>
+<h2 id="function-preserving-upcycling-qa-tester-medsparse-wrapper-py">6. Function-preserving upcycling (<code>qa_tester/medsparse_wrapper.py</code>)</h2>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: Function-preserving upcycling"><pre class="mermaid" data-label="Function-preserving upcycling diagram" data-w="2149" data-h="296">
+flowchart LR
+    subgraph V1[&quot;v1 layer (38.78M model)&quot;]
+        G1[&quot;gate [4 × 384]&quot;]
+        E1[&quot;4 experts × 768, top-2&quot;]
+    end
+    subgraph T[&quot;Transforms&quot;]
+        TG[&quot;apply_gqa&lt;br/&gt;keep 2 KV heads → exact&quot;]
+        TS[&quot;apply_sliding_window&lt;br/&gt;hybrid, window 512, global_every 2&lt;br/&gt;sinks = −3&quot;]
+        TM[&quot;apply_moe (granularity 4)&lt;br/&gt;split w1/w3 rows and w2 columns into 4 × 192&lt;br/&gt;repeat each gate row 4×&lt;br/&gt;top_k 2 → 8, scaling ×4&lt;br/&gt;shared expert: w2 = 0&lt;br/&gt;expert_bias = 0&quot;]
+    end
+    subgraph V2[&quot;v2 layer (40.57M model)&quot;]
+        G2[&quot;gate [16 × 384]&quot;]
+        E2[&quot;16 experts × 192, top-8&lt;br/&gt;+ shared expert 384&quot;]
+    end
+    V1 --&gt; TG --&gt; TS --&gt; TM --&gt; V2
+</pre></div>
+<p><strong>Why the output doesn't change:</strong></p>
+<ul>
+<li><strong>Probabilities split evenly.</strong> Repeating a gate row 4 times turns each original probability <code>p</code> into four
+  sub-expert probabilities of <code>p/4</code>.</li>
+<li><strong>The same experts are chosen.</strong> Top-8 selects all four copies of each of the original top-2 experts.</li>
+<li><strong>The weights come back.</strong> Normalising gives <code>p/(4·(p_a + p_b))</code> per sub-expert, and the ×4 scaling restores
+  <code>p/(p_a + p_b)</code>, the original weight.</li>
+<li><strong>The outputs add up.</strong> SwiGLU sums over its hidden units, so the 4 sub-experts' outputs add up to the original
+  expert's output.</li>
+<li><strong>The new parts start silent.</strong> The shared expert's output projection is zero, so it adds nothing. A sink logit of
+  −3 contributes about e⁻³ to a softmax denominator that already contains all real keys.</li>
+</ul>
+<p><strong>Measured on the real checkpoint:</strong></p>
+<ul>
+<li><strong>Largest logit difference:</strong> 1.8e-5.</li>
+<li><strong>Answer perplexity</strong> on the 20-question check: 12.938 before, 12.939 after.</li>
+</ul>
+<p>Every transform returns a new config and state dict, and the wrapped folder records its spec in <code>wrapper.json</code>.</p>
+<h2 id="training-loops">7. Training loops</h2>
+<h3>SFT (<code>full_sft_miriad.py</code>): sequence format</h3>
+<pre tabindex="0"><code>&lt;bos&gt;? ### System:\nProvide accurate educational medical information, and acknowledge uncertainty.\n\n### User:\n{question}\n\n### Assistant:\n{answer}&lt;eos&gt;
+</code></pre>
+<p><strong>How a sequence is built:</strong></p>
+<ul>
+<li><strong>Labels:</strong> only the answer tokens and <code>&lt;eos&gt;</code> are supervised. Every prompt token gets label −100.</li>
+<li><strong>Long sequences:</strong> if a sequence is longer than <code>--seq-len</code>, the prompt keeps up to half the window and the answer
+  is truncated, but <code>&lt;eos&gt;</code> is always kept.</li>
+<li><strong>Batches:</strong> micro-batch <code>--batch-size</code> × <code>--grad-accum</code>, AdamW, warm-up then constant LR.</li>
+<li><strong>Bias updates:</strong> after each step, <code>update_router_biases()</code>.</li>
+<li><strong>Checkpoints:</strong> <code>step_*/</code> holds the model plus <code>optimizer.pt</code> for resuming (the last 2 are kept). <code>best/</code> has the
+  lowest completion cross-entropy on the held-out sample.</li>
+</ul>
+<h3>PubMed continued pre-training (<code>pubmed/train_pubmed.py</code>)</h3>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: PubMed continued pre-training"><pre class="mermaid" data-label="PubMed continued pre-training diagram" data-w="1709" data-h="1365">
+flowchart TB
+    W[&quot;--wrap-from v1 folder&lt;br/&gt;→ init_wrapped/ (pubmed preset)&quot;] --&gt; LOOP
+    subgraph LOOP[&quot;Every step&quot;]
+        Q{&quot;step % 5 == 0?&quot;}
+        Q -- no --&gt; PB[&quot;PubMed batch: 16 × 1,024 tokens&lt;br/&gt;tier chosen by weighted sampling&lt;br/&gt;cancer_vaccine ×4, immunology ×3,&lt;br/&gt;oncology ×2, vaccinology ×2, general ×1&quot;]
+        Q -- yes --&gt; QB[&quot;MIRIAD Q&amp;A replay batch&lt;br/&gt;32 × 256, completion-only loss&quot;]
+        PB &amp; QB --&gt; FW[&quot;forward + CE + aux + z (bf16)&quot;]
+        FW --&gt; OPT[&quot;AdamW, LR 2e-4, cosine&lt;br/&gt;router-only for first 500 steps (gate LR ×5, rest LR 0)&quot;]
+        OPT --&gt; BIAS[&quot;update_router_biases()&quot;]
+    end
+    LOOP --&gt; EV{&quot;every 1,000 steps&quot;}
+    EV --&gt; VAL[&quot;held-out PubMed CE per tier&lt;br/&gt;+ MIRIAD Q&amp;A CE&quot;]
+    VAL --&gt; BEST{&quot;oncology CE improved&lt;br/&gt;and Q&amp;A CE within 5% of step 0?&quot;}
+    BEST -- yes --&gt; SB[&quot;save best/&quot;]
+    LOOP --&gt; TB[&quot;time budget: after steps 30–80 measure s/step,&lt;br/&gt;fit total steps into --max-hours&quot;]
+</pre></div>
+<h3>DPO (<code>dpo/dpo_medsparse.py</code>)</h3>
+<div class="dia" tabindex="0" role="region" aria-label="Diagram: DPO"><pre class="mermaid" data-label="DPO diagram" data-w="1939" data-h="1071">
+sequenceDiagram
+    autonumber
+    participant C as Curriculum (training papers)
+    participant P as Policy (start checkpoint)
+    participant R as Reference (frozen copy)
+    participant G as Quality gate (200 held-out Qs)
+
+    Note over C,P: build-pairs
+    C-&gt;&gt;P: up to 60k unique questions (de-duplicated, tier-ordered)
+    P--&gt;&gt;C: own answer per question (T 0.9, top-p 0.95, ≤192 tokens, batched by prompt length)
+    C-&gt;&gt;C: chosen = reference answer, rejected = own answer&lt;br/&gt;drop if word-F1 &gt; 0.5 or unencodable, unfinished ones dropped at load
+
+    Note over P,G: train
+    P-&gt;&gt;R: deep copy, freeze
+    R--&gt;&gt;P: reference log-probs for every pair (computed once)
+    G-&gt;&gt;P: step 0: F1, EOS rate, repetition (baseline, saved as best)
+    loop 32 pairs per step, 1 epoch
+        P-&gt;&gt;P: log π(chosen), log π(rejected) (the end token never scored in rejected)
+        P-&gt;&gt;P: loss = −log σ(β·[(π_c − r_c) − (π_r − r_r)]) + α·NLL(chosen) + aux + z
+        P-&gt;&gt;P: AdamW, LR 1e-6 cosine, clip 1.0, update_router_biases()
+        alt every 200 steps
+            G-&gt;&gt;P: answer 200 held-out questions greedily
+            G--&gt;&gt;P: save best/ only if F1 rises, EOS rate ≥ start − 0.05, repetition ≤ start + 0.03
+        end
+    end
+</pre></div>
+<p>The released DPO v2 run used β = 0.3, α = 1.0 and LR 1e-6. It ran 1,840 steps on 58,872 pairs and selected step
+1,000. The <code>dpo_medsparse_fixed.py</code> variant instead freezes the router during DPO and adds a DPOP anchor that penalises
+any drop in the chosen answer's log-prob.</p>
+<h2 id="files-and-formats">8. Files and formats</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Files and formats table"><table>
+<thead>
+<tr>
+<th scope="col">Artifact</th>
+<th scope="col">Files</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model folder</td>
+<td><code>model.safetensors</code>, <code>config.json</code> or <code>model_config.json</code>, <code>tokenizer.json</code></td>
+<td><code>resolve_artifacts</code> prefers <code>model_config.json</code>. Loading builds the model on the meta device and then calls <code>load_state_dict(strict=True, assign=True)</code>, so any missing or extra key fails loudly.</td>
+</tr>
+<tr>
+<td>Wrapped model</td>
+<td>+ <code>wrapper.json</code></td>
+<td>Records the transforms, parameter counts and layer types</td>
+</tr>
+<tr>
+<td>SFT checkpoint</td>
+<td><code>step_XXXXXXXXX/</code> + <code>optimizer.pt</code>, <code>trainer_state.json</code></td>
+<td>Resumable; settings changes on resume must be allowed explicitly</td>
+</tr>
+<tr>
+<td>PubMed run</td>
+<td><code>init_wrapped/</code>, <code>best/</code>, <code>last/</code> (+ optimizer), <code>run_summary.json</code>, <code>&lt;run&gt;.log</code></td>
+<td><code>last/</code> is published atomically from <code>last.staging/</code></td>
+</tr>
+<tr>
+<td>DPO run</td>
+<td><code>best/</code> (+ <code>dpo_eval.json</code>), <code>last/</code>, <code>dpo_summary.json</code></td>
+<td><code>best/</code> always exists: it starts as the input model</td>
+</tr>
+<tr>
+<td>PubMed tokens</td>
+<td><code>train/&lt;tier&gt;/&lt;file&gt;.bin</code>, <code>val/&lt;tier&gt;/&lt;file&gt;.bin</code>, <code>done/&lt;file&gt;.json</code>, <code>manifest.json</code></td>
+<td>uint16 streams, documents <code>title\ncontent&lt;eos&gt;</code> packed</td>
+</tr>
+<tr>
+<td>DPO pairs</td>
+<td><code>pairs_train.jsonl</code>, <code>pairs_val.jsonl</code>, <code>stats.json</code></td>
+<td>Fields: <code>question</code>, <code>chosen</code>, <code>rejected</code>, <code>rejected_eos</code>, <code>tier</code>, <code>qa_id</code>, <code>paper_id</code>, <code>overlap_f1</code></td>
+</tr>
+<tr>
+<td>Benchmark report</td>
+<td><code>report.md</code>, <code>results.json</code>, <code>miriad_answers.jsonl</code></td>
+<td>One row per checkpoint; answers side by side</td>
+</tr>
+</tbody>
+</table></div>
+<p>Research use only. MedSparse OncoTrace has had no clinical review and its answers are often wrong.</p>
+<p>This page follows the <a target="_blank" rel="noopener noreferrer" href="https://github.com/su394611-del/OncoTrace/wiki/Low-Level-Design">OncoTrace wiki</a>.</p>
+</article>
+</main>
+<!-- ailab:footer:start --><footer class="ailab-footer"><section class="ailab-wrap ailab-invite" data-nosnippet aria-labelledby="ailab-invite-title"><div class="ailab-invite-copy"><p class="ailab-group-label">Open to collaboration</p><h2 class="ailab-invite-title" id="ailab-invite-title">Let’s build the next experiment together</h2><p class="ailab-invite-text">I invite researchers, engineers, and open-source contributors worldwide to collaborate on AI research, from sparse Mixture-of-Experts models and retrieval to agents and efficient training on consumer-grade and cloud GPUs.</p><p class="ailab-invite-text">I welcome inquiries about AI/ML engineering and research roles.</p></div><div class="ailab-invite-actions"><a class="ailab-invite-cta is-primary" href="/contact.html">Propose a collaboration <span aria-hidden="true">→</span></a><a class="ailab-invite-cta" href="/contact.html">Recruiter inquiries <span aria-hidden="true">→</span></a></div></section><div class="ailab-wrap ailab-footer-grid" data-columns="2"><div class="ailab-footer-brand" data-nosnippet><a class="ailab-wordmark" href="/" aria-label="SS AI Lab home">SS <span aria-hidden="true">✳</span></a><p class="ailab-footer-about">Sudhanshu Shukla&#x27;s AI Lab: hands-on engineering and research on language models, retrieval, agents, training and inference.</p></div><nav class="ailab-footer-col ailab-col-projects" aria-label="Projects"><p class="ailab-group-label">Projects</p><ul><li><a href="/MedSparse-Healthcare-LLM-From-Scratch/">MedSparse Healthcare LLM</a></li><li><a href="/RAG-service/">Multi-Tenant RAG Service</a></li><li><a href="/Multi-agents-using-LangGraph/">Multi-Agent Workflows with LangGraph</a></li><li><a href="/Pre-training-and-Fine-tuning/">LLM Fine-Tuning &amp; Preference Optimization</a></li><li><a href="/Distributed-Data-Parallel-Processing/">Distributed LLM Training with PyTorch DDP</a></li><li><a href="/Parallel-LLM-Inference/">Parallel LLM Batch Inference</a></li><li><a href="/LLM-from-scratch/">Transformer Encoder from Scratch</a></li><li><a href="/Full-Fine-Training-Pre-Training-Mid-Training/">DistilBERT Full vs. Frozen Fine-Tuning</a></li><li><a href="/Transformers-Training/">Transformer Training &amp; Model Evaluation</a></li><li><a href="/Stock-market-trading-Application-using-MCP-langchain-langgraph/">MCP &amp; LangGraph Market Simulation</a></li><li><a href="https://huggingface.co/sudhanshu42844/my-tiny-llm" target="_blank" rel="noopener noreferrer">Tiny GPT-Style Language Model<span class="ailab-ext" aria-hidden="true"> ↗</span></a></li><li><a href="https://huggingface.co/sudhanshu42844/medsparse-healthcare-miriad-sft" target="_blank" rel="noopener noreferrer">MedSparse MIRIAD SFT<span class="ailab-ext" aria-hidden="true"> ↗</span></a></li><li><a href="/oncotrace/">MedSparse OncoTrace</a></li><li><a href="/Code-Mind-V2/">CodeMind V2</a></li><li><a href="/codemind/">CodeMind</a></li></ul></nav><nav class="ailab-footer-col ailab-col-lab" aria-label="AI Lab pages"><p class="ailab-group-label">AI Lab</p><ul><li><a href="/">AI Lab home</a></li><li><a href="/research/">Research</a></li><li><a href="/playground/">Model playground</a></li><li><a href="/codemind/">CodeMind</a></li><li><a href="/Code-Mind-V2/">CodeMind V2</a></li><li><a href="/oncotrace/" aria-current="page">MedSparse OncoTrace</a></li><li><a href="/sudhanshu-shukla/">About Sudhanshu Shukla</a></li><li><a href="/orcid/">ORCID and publications</a></li><li><a href="https://orcid.org/0009-0008-1660-1544" target="_blank" rel="noopener noreferrer">ORCID 0009-0008-1660-1544 <span aria-hidden="true">↗</span></a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></nav><nav class="ailab-footer-col" aria-label="Elsewhere"><p class="ailab-group-label">Elsewhere</p><ul><li><a href="https://github.com/su394611-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li><li><a href="https://huggingface.co/sudhanshu42844" target="_blank" rel="noopener noreferrer">Hugging Face <span aria-hidden="true">↗</span></a></li><li><a href="https://pypi.org/project/medsparse-playground/" target="_blank" rel="noopener noreferrer">PyPI: medsparse-playground <span aria-hidden="true">↗</span></a></li></ul></nav></div><div class="ailab-wrap ailab-footer-bottom"><p>© 2026 Sudhanshu Shukla. Source code is Apache-2.0 unless a repository says otherwise; see each repository for third-party notices.</p><div class="ailab-footer-actions"><span class="ailab-privacy-slot" data-privacy-settings></span><a class="ailab-top-link" href="/feed.xml" type="application/rss+xml"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M3 10a11 11 0 0 1 11 11M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> RSS Feed</a><a class="ailab-top-link" href="#ailab-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer><!-- ailab:footer:end -->
+</body>
+</html>
