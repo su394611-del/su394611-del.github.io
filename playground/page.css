@@ -183,5 +183,12 @@ button.tk:hover { border-color:var(--text); }
 .routes { width:100%; border-collapse:separate; border-spacing:3px; table-layout:fixed; font-size:12px; font-variant-numeric:tabular-nums; text-align:center; }
 .routes th { font-weight:650; color:var(--muted); }
 .routes td { padding:3px 0; border-radius:5px; color:var(--dim); background:rgba(255,255,255,.03); }
-.routes td.on { color:var(--text); background:rgba(123,226,240,calc(.08 + var(--w) * .38)); }
+.routes td.on { color:var(--text); background:rgba(123,226,240,calc(.1 + var(--w) * .3)); }
 @media (max-width:620px) { .ins-grid { grid-template-columns:1fr; } }
+/* Models with many experts (OncoTrace has 16) get the full width; on phones the colour alone shows the mix. */
+.ins-grid.is-dense { grid-template-columns:1fr; }
+.is-dense .routes th:first-child { width:3.6em; }
+@media (max-width:620px) {
+  .is-dense .routes { border-spacing:2px; font-size:10px; }
+  .is-dense .routes td { font-size:0; height:20px; }
+}

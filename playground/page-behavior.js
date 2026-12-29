@@ -221,19 +221,21 @@
     var routes = $('token-routes');
     routes.textContent = '';
     $('routes-box').hidden = !info.routes;
-    if (!info.routes) return;
+    if (!info.routes) { $('routes-box').parentNode.classList.remove('is-dense'); return; }
     $('routes-hint').textContent = 'Each layer sends the token to ' + info.routes[0].length + ' of its ' + info.experts + ' experts. The percentages show how their outputs are mixed.';
-    var head = el('tr');
+    var dense = info.experts > 8, head = el('tr');
+    $('routes-box').parentNode.classList.toggle('is-dense', dense);
     head.appendChild(el('th', '', 'Layer'));
-    for (var e = 0; e < info.experts; e++) head.appendChild(el('th', '', 'E' + (e + 1)));
+    for (var e = 0; e < info.experts; e++) head.appendChild(el('th', '', (dense ? '' : 'E') + (e + 1)));
     routes.appendChild(head);
     info.routes.forEach(function (layer, l) {
+      var most = Math.max.apply(null, layer.map(function (r) { return r[1]; }));
       var tr = el('tr'), th = el('th', '', String(l + 1));
       th.scope = 'row'; tr.appendChild(th);
       for (var x = 0; x < info.experts; x++) {
         var hit = layer.find(function (r) { return r[0] === x; });
         var td = el('td', hit ? 'on' : '', hit ? Math.round(hit[1] * 100) + '%' : '–');
-        if (hit) td.style.setProperty('--w', hit[1].toFixed(2));
+        if (hit) { td.style.setProperty('--w', (hit[1] / most).toFixed(2)); td.title = 'Layer ' + (l + 1) + ', expert ' + (x + 1) + ': ' + Math.round(hit[1] * 100) + '%'; }
         tr.appendChild(td);
       }
       routes.appendChild(tr);
