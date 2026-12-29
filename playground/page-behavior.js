@@ -52,7 +52,7 @@
   var worker = null;
   function getWorker() {
     if (worker) return worker;
-    var instance = new Worker('worker-src.js?v=20261229-gpu1');
+    var instance = new Worker('worker-src.js?v=20261229-gpu2');
     worker = instance;
     instance.onmessage = function (e) { if (worker === instance) onWorkerMessage(e); };
     instance.onerror = function (e) { if (worker === instance) recoverWorker(e.message); };
@@ -125,6 +125,7 @@
       if (m.reqId !== reqId) return;
       busy = false;
       var secs = m.ms / 1000;
+      if (state[current].perf && m.tokens >= 20) state[current].perf[state[current].device] = m.tokens / secs;   // show the real speed
       $('speed').textContent = m.tokens ? m.tokens + ' tokens · ' + (m.tokens / Math.max(secs, 0.001)).toFixed(1) + ' tokens/s' + (state[current].perf ? (state[current].device === 'gpu' ? ' · graphics card' : ' · processor') : '') + (m.stopped ? ' · stopped' : '') : (m.stopped ? 'Stopped' : 'The model ended its answer immediately. Try again or raise the temperature.');
       if (!m.tokens && !m.stopped) renderOutput('', false);
       renderRun();
@@ -150,7 +151,7 @@
       var b = $('device-' + d);
       b.setAttribute('aria-pressed', String(s.device === d));
       b.disabled = busy;
-      b.lastElementChild.textContent = 'tested at ' + Math.round(s.perf[d]) + ' tokens/s';
+      b.lastElementChild.textContent = 'about ' + Math.round(s.perf[d]) + ' tokens/s';
     });
   }
 

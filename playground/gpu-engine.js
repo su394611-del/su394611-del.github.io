@@ -363,7 +363,7 @@ fn expert(slot: u32) -> u32 { if (P.a == 1u) { return P.w + u32(S[P.b + slot] + 
 
   /** Run the same tokens on both engines. The GPU is only trusted when its logits match the CPU's. */
   async function compare(cpu, gpu, ids) {
-    let worst = 0, cpuMs = 0, gpuMs = 0;
+    let worst = 0, cpuMs = 0;
     const warm = 3;
     cpu.reset(); gpu.reset();
     for (let i = 0; i < ids.length; i++) {
@@ -371,13 +371,18 @@ fn expert(slot: u32) -> u32 { if (P.a == 1u) { return P.w + u32(S[P.b + slot] + 
       const a = cpu.step(ids[i], true);
       const t1 = performance.now();
       const b = await gpu.step(ids[i], true);
-      const t2 = performance.now();
-      if (i >= warm) { cpuMs += t1 - t0; gpuMs += t2 - t1; }
+      if (i >= warm) cpuMs += t1 - t0;
       for (let j = 0; j < a.length; j++) { const d = Math.abs(a[j] - b[j]); if (!(d <= worst)) worst = d; }
     }
-    const n = ids.length - warm;
+    cpuMs /= ids.length - warm;
+    // Time the graphics card on its own: it slows its clock while waiting for the processor's turns above.
+    gpu.reset();
+    const run = Math.min(48, gpu.maxLen), half = run >> 1;
+    let t0 = 0;
+    for (let i = 0; i < run; i++) { if (i === half) t0 = performance.now(); await gpu.step(ids[i % ids.length], true); }
+    const gpuMs = (performance.now() - t0) / (run - half);
     cpu.reset(); gpu.reset();
-    return { match: worst < 0.05, worst, cpuMs: cpuMs / n, gpuMs: gpuMs / n };
+    return { match: worst < 0.05, worst, cpuMs, gpuMs };
   }
 
   root.PlaygroundGPU = { GPUMixtral, compare };
