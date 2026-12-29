@@ -1,7 +1,7 @@
 // The OncoTrace engine adds MedSparse v2 (sliding-window attention with sinks, shared expert); the other models keep engine-src.js.
-importScripts('/oncotrace/playground/engine.js');
+importScripts('/oncotrace/playground/engine.js?v=20261229-trace');
 const E2 = self.PlaygroundEngine;
-importScripts('engine-src.js');
+importScripts('engine-src.js?v=20261229-trace');
 
 /* Playground worker: downloads models from Hugging Face, caches them, and generates text. */
 const E = self.PlaygroundEngine;
@@ -109,6 +109,29 @@ function penalize(logits, generated, penalty) {
   return l;
 }
 
+/** What the model considered for one token: its five likeliest options and the chosen token's own probability. */
+function inspect(logits, chosen, tok, routes, experts) {
+  let max = -Infinity;
+  for (let i = 0; i < logits.length; i++) if (logits[i] > max) max = logits[i];
+  let sum = 0;
+  const best = [];
+  for (let i = 0; i < logits.length; i++) {
+    const v = Math.exp(logits[i] - max);
+    sum += v;
+    if (best.length < 5 || v > best[4][1]) {
+      best.push([i, v]);
+      best.sort((a, b) => b[1] - a[1]);
+      if (best.length > 5) best.pop();
+    }
+  }
+  return {
+    text: tok.decode([chosen], false), p: Math.exp(logits[chosen] - max) / sum,
+    top: best.map(([id, v]) => ({ text: tok.decode([id], false), p: v / sum, chosen: id === chosen })),
+    routes: routes && routes.length ? routes.map((layer) => layer.slice()) : null,
+    experts,
+  };
+}
+
 async function generate(msg) {
   const entry = models.get(msg.key);
   if (!entry) { post({ type: 'error', reqId: msg.reqId, message: 'Load the model first.' }); return; }
@@ -124,6 +147,7 @@ async function generate(msg) {
   if (ids.length + maxNew > model.maxLen) { ids = ids.slice(ids.length - (model.maxLen - maxNew)); truncated = true; }
   const eos = tok.tokenToId('<eos>');
   model.reset();
+  model.trace = [];
   post({ type: 'start', reqId: msg.reqId, promptTokens: ids.length, truncated });
   let logits = null;
   for (let i = 0; i < ids.length; i++) {
@@ -134,10 +158,12 @@ async function generate(msg) {
   const t0 = performance.now();
   for (let i = 0; i < maxNew; i++) {
     if (stopFlag) break;
-    const next = E.sample(penalize(logits, gen, msg.penalty), msg.temperature, msg.topK);
+    const scored = penalize(logits, gen, msg.penalty);
+    const next = E.sample(scored, msg.temperature, msg.topK);
     if (next === eos) break;
+    const info = inspect(scored, next, tok, model.trace, model.E);
     gen.push(next);
-    post({ type: 'token', reqId: msg.reqId, text: tok.decode(gen) });
+    post({ type: 'token', reqId: msg.reqId, text: tok.decode(gen), info });
     if (i === maxNew - 1 || model.pos >= model.maxLen) break;
     logits = model.step(next, true);
     await tick();

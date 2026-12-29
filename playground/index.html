@@ -23,7 +23,7 @@
 <meta content="https://su394611-del.github.io/assets/social-preview.png" name="twitter:image"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 
-<link rel="stylesheet" href="/playground/page.css?v=20261227-compare">
+<link rel="stylesheet" href="/playground/page.css?v=20261229-inspect">
 <meta property="og:site_name" content="Sudhanshu Shukla's AI Lab">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://su394611-del.github.io/#author","name":"Sudhanshu Shukla","url":"https://su394611-del.github.io/sudhanshu-shukla/","sameAs":["https://www.linkedin.com/in/sudhanshu4284","https://github.com/su394611-del","https://huggingface.co/sudhanshu42844","https://dev.to/sudhanshu_shukla_b32404a1","https://orcid.org/0009-0008-1660-1544","https://scholar.google.com/citations?user=NCgVQ3QAAAAJ"],"givenName":"Sudhanshu","familyName":"Shukla","jobTitle":"AI solutions architect","disambiguatingDescription":"Bengaluru-based researcher who develops language models for code completion and biomedical research at Sudhanshu Shukla’s AI Lab.","identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0008-1660-1544","url":"https://orcid.org/0009-0008-1660-1544"},"mainEntityOfPage":{"@id":"https://su394611-del.github.io/sudhanshu-shukla/#webpage"}},{"@type":"WebSite","@id":"https://su394611-del.github.io/#website","name":"Sudhanshu Shukla's AI Lab","url":"https://su394611-del.github.io/","inLanguage":"en","creator":{"@id":"https://su394611-del.github.io/#author"}},{"@type":"WebPage","@id":"https://su394611-del.github.io/playground/#webpage","url":"https://su394611-del.github.io/playground/","name":"AI Model Playground by Sudhanshu Shukla | CodeMind & MedSparse","description":"Compare CodeMind V1 and V2 on the same code completion task. Run MedSparse OncoTrace, three MedSparse Healthcare checkpoints and Tiny GPT in your browser.","isPartOf":{"@id":"https://su394611-del.github.io/#website"},"author":{"@id":"https://su394611-del.github.io/#author"},"inLanguage":"en","mainEntity":{"@id":"https://su394611-del.github.io/playground/#app"},"breadcrumb":{"@id":"https://su394611-del.github.io/playground/#breadcrumb"},"mentions":[{"@type":"CreativeWorkSeries","@id":"https://su394611-del.github.io/codemind/#project","name":"CodeMind","url":"https://su394611-del.github.io/codemind/"},{"@type":"SoftwareSourceCode","@id":"https://su394611-del.github.io/Code-Mind/#software","name":"CodeMind V1","url":"https://su394611-del.github.io/Code-Mind/"},{"@type":"SoftwareSourceCode","@id":"https://su394611-del.github.io/Code-Mind-V2/#software","name":"CodeMind V2","url":"https://su394611-del.github.io/Code-Mind-V2/"},{"@type":"SoftwareSourceCode","@id":"https://su394611-del.github.io/oncotrace/#software","name":"MedSparse OncoTrace","url":"https://su394611-del.github.io/oncotrace/"}],"dateModified":"2026-12-27"},{"@type":"WebApplication","name":"AI Model Playground","url":"https://su394611-del.github.io/playground/","description":"Compare CodeMind V1 and V2 on the same code completion task. Run MedSparse OncoTrace, three MedSparse Healthcare checkpoints and Tiny GPT in your browser.","inLanguage":"en","author":{"@id":"https://su394611-del.github.io/#author"},"applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"@id":"https://su394611-del.github.io/playground/#app","alternateName":"AI Lab Model Playground","mainEntityOfPage":{"@id":"https://su394611-del.github.io/playground/#webpage"},"featureList":["Run MedSparse OncoTrace, MedSparse Healthcare checkpoints and Tiny GPT in the browser","Try CodeMind V1 and V2 with Python, Java, JavaScript and TypeScript examples","Compare CodeMind V1 and V2 on the same Python example, adjust generation settings and check published benchmark scores"],"browserRequirements":"JavaScript enabled. Internet access for the first model download and for hosted CodeMind demos.","creator":{"@id":"https://su394611-del.github.io/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Lab","item":"https://su394611-del.github.io/"},{"@type":"ListItem","position":2,"name":"Model Playground","item":"https://su394611-del.github.io/playground/"}],"@id":"https://su394611-del.github.io/playground/#breadcrumb"}]}</script>
 <!-- ailab:head:start --><script src="/assets/embed-mode.js"></script><script defer src="/assets/vue-3.5.13.global.prod.js"></script><link rel="stylesheet" href="/assets/ailab-chrome.css?v=20261223-p16"><script src="/assets/ailab-chrome.js?v=20261223-p16" defer></script><script defer src="/assets/privacy.js?v=20261124-consent2"></script><link rel="alternate" type="application/rss+xml" title="Sudhanshu Shukla’s AI Lab" href="https://su394611-del.github.io/feed.xml"><!-- ailab:head:end -->
@@ -38,7 +38,7 @@
     <p class="kicker">5 LOCAL MODELS · 2 HOSTED DEMOS</p>
     <h1>AI Model <span class="grad">Playground</span></h1>
     <p class="pg-author">Built by <a href="/sudhanshu-shukla/" rel="author">Sudhanshu Shukla</a>, an independent AI researcher in Bengaluru, India.</p>
-    <p class="lede">Compare <a href="/codemind/">CodeMind</a> V1 and V2 on the same code completion task using Hugging Face. Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three MedSparse Healthcare checkpoints or Tiny GPT on your device.</p>
+    <p class="lede">Compare <a href="/codemind/">CodeMind</a> V1 and V2 on the same code completion task using Hugging Face. Run <a href="/oncotrace/">MedSparse OncoTrace</a>, three MedSparse Healthcare checkpoints or Tiny GPT on your device, then look inside each answer to see token probabilities and expert routing.</p>
     <nav class="pg-jumps" aria-label="Choose a playground demo">
       <a href="#browser-models">Browser models</a>
       <a href="#codemind-v2">CodeMind V2</a>
@@ -77,9 +77,21 @@
       <div class="actions">
         <button class="btn" disabled id="run" type="button">Generate</button>
         <button class="btn secondary" hidden id="stop" type="button">Stop</button>
+        <button class="btn secondary" hidden id="copy" type="button">Copy output</button>
         <span class="speed" id="speed"></span>
       </div>
       <div aria-live="polite" class="output" id="output"><span class="placeholder">Output appears here.</span></div>
+      <section class="inspector" hidden id="inspector" aria-labelledby="inspector-title">
+        <h3 id="inspector-title">Look inside the model</h3>
+        <p class="ins-help">Select a token to see what else the model considered. Colour shows how likely it was: <span class="tk tk-hi">50% or more</span> <span class="tk tk-mid">10–50%</span> <span class="tk tk-lo">under 10%</span></p>
+        <div class="tokens" id="tokens" role="group" aria-label="Generated tokens"></div>
+        <div class="ins-grid">
+          <div><h4>Top choices for this token</h4><ol class="probs" id="token-probs"></ol>
+            <p class="hint">Probabilities include the repetition penalty and are shown before temperature and top-k.</p></div>
+          <div id="routes-box"><h4>Experts used for this prediction</h4><table class="routes" id="token-routes"></table>
+            <p class="hint" id="routes-hint"></p></div>
+        </div>
+      </section>
     </section>
   </div>
 
@@ -187,7 +199,7 @@ medsparse-playground</code></pre>
 
 
 
-<script src="/playground/page-behavior.js?v=20261227-oncotrace" defer></script>
+<script src="/playground/page-behavior.js?v=20261229-inspect" defer></script>
 <script src="/playground/codemind-demo.js?v=20261223-v1" defer></script>
 
 </body>

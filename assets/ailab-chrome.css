@@ -94,7 +94,7 @@
   color: #102134; font-size: 17px; font-weight: 900; letter-spacing: -.09em; line-height: 1;
 }
 .ailab-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-.ailab-brand-text strong { font-size: 14px; font-weight: 800; letter-spacing: -.02em; color: var(--ailab-text); white-space: nowrap; }
+.ailab-brand-text strong { font-size: 14px; font-weight: 800; letter-spacing: normal; color: var(--ailab-text); white-space: nowrap; }
 .ailab-brand-text small { margin-top: 3px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ailab-label); white-space: nowrap; }
 
 .ailab-nav { display: flex; align-items: center; gap: 4px; }
