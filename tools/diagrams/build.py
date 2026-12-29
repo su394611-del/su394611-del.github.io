@@ -67,12 +67,23 @@ SITES = {
 }
 
 
+def more(repo):
+    wiki = f'<a href="{GH}{repo}/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>'
+    if repo == 'Code-Mind':
+        return f'More in the {wiki}.'
+    d = f'/{repo}/design/'
+    return (f'For more, see the <a href="{d}">system diagram</a>, <a href="{d}flow/">flow diagrams</a>, '
+            f'<a href="{d}hld/">high-level design</a>, <a href="{d}lld/">low-level design</a> and {wiki}.')
+
+
 def wiki_diagram(wikis, repo, page, nth):
     text = (wikis / repo / f'{page}.md').read_text(encoding='utf-8').replace('\r', '')
     code = re.findall(r'```mermaid\s*\n(.*?)```', text, re.S)[nth].rstrip()
     if code.lstrip().startswith('sequenceDiagram'):
         code = code.replace('; ', ', ')  # Mermaid reads a semicolon in a message as a new line
     # The wiki has a light theme. Its custom colours are hard to read on these dark pages.
+    if 'classDiagram' in code:  # otherwise __len__ is shown as bold "len"
+        code = re.sub(r'__(\w+?)__', r'\\_\\_\1\\_\\_', code)
     return '\n'.join(l for l in code.split('\n') if not re.match(r'\s*(style|classDef|linkStyle) ', l))
 
 
@@ -87,7 +98,7 @@ def block(repo, tabs, wikis, sizes):
                       f'<div class="dia" tabindex="0" role="region" aria-label="Diagram: {html.escape(tab)}"><pre class="mermaid" data-label="{html.escape(tab)} diagram"{dims}>\n{code}\n</pre></div>\n</div>')
     return ('<!-- diagrams:start · from the project wiki, by su394611-del.github.io/tools/diagrams/build.py -->\n<div class="dia-set" v-pre>\n'
             '<h3 class="dia-heading">Interactive diagrams</h3>\n'
-            f'<p class="dia-lead">Zoom in, drag around, or select a box to see what it connects to. More in the <a href="{GH}{repo}/wiki" target="_blank" rel="noopener noreferrer">project wiki</a>.</p>\n'
+            f'<p class="dia-lead">Zoom in, drag around, or select a box to see what it connects to. {more(repo)}</p>\n'
             '<div class="dia-tabs" role="tablist" aria-label="Diagrams" hidden>' + ''.join(names) + '</div>\n' + '\n'.join(panels) + '\n</div>\n<!-- diagrams:end -->')
 
 
