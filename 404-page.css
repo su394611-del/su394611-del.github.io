@@ -6,3 +6,5 @@
   h1 { margin: 6px 0 12px; font-size: 34px; line-height: 1.15; }
   p { color: #b6c0d6; }
   a { color: #7dd3fc; }
+  /* The footer form is added by script; keep the footer below the fold so nothing visibly jumps. */
+  body.ailab-page > main { min-height: calc(100vh - 64px); box-sizing: border-box; }
