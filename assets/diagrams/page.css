@@ -1,0 +1,31 @@
+/* Standalone flow diagram pages. Loads before diagrams.css. */
+:root{--bg:#070e1c;--panel:#0e1c31;--panel-2:#122338;--edge:#2b4360;--text:#eef5ff;--muted:#aabed5;--dim:#8ba3bd;--fill:#7be2f0;--warn:#ffd37a;--focus:#95eaff;
+--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.cv{max-width:1080px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 40px}
+.cv a{color:var(--fill)}
+.cv a:focus-visible,.cv [tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.cv h1,.cv h2,.cv h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.cv h2{font-size:clamp(26px,3.6vw,38px)}
+.cv h3{font-size:18px;letter-spacing:-.01em}
+.cv p{margin:0;color:var(--muted)}
+.cv strong{color:var(--text)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Design pages */
+.doc{max-width:980px}
+.doc .crumb{font-size:14.5px}
+.doc h1{margin-top:14px;font-size:clamp(34px,5vw,54px)}
+.doc h2{margin-top:clamp(46px,6vw,72px);font-size:clamp(24px,3vw,32px)}
+.doc h3{margin-top:34px;font-size:19px}
+.doc article p,.doc article ul{margin-top:14px;max-width:48em;color:var(--muted)}
+.doc article li{margin:8px 0}
+.doc article code{font:.92em var(--mono);color:var(--text);overflow-wrap:anywhere}
+.doc article pre:not(.mermaid){margin:20px 0 0;padding:18px 20px;border:1px solid var(--edge);border-radius:12px;background:#0a1626;overflow-x:auto;font:14px/1.7 var(--mono);color:#c9d8e8}
+.doc article pre:not(.mermaid) code{font:inherit;color:inherit;overflow-wrap:normal}
+.doc .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cv.doc .tabs a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border:1px solid var(--edge);border-radius:10px;color:var(--muted);font-size:14.5px;font-weight:700;text-decoration:none}
+.cv.doc .tabs a:hover{border-color:var(--fill);color:var(--text)}
+.cv.doc .tabs a[aria-current]{background:var(--fill);border-color:var(--fill);color:#06111f}
+.dia{margin:24px 0 0;padding:20px;border:1px solid var(--edge);border-radius:14px;background:#0a1626;overflow-x:auto}
