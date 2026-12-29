@@ -52,7 +52,7 @@
   var worker = null;
   function getWorker() {
     if (worker) return worker;
-    var instance = new Worker('worker-src.js?v=20261229-inspect');
+    var instance = new Worker('worker-src.js?v=20261229-gpu1');
     worker = instance;
     instance.onmessage = function (e) { if (worker === instance) onWorkerMessage(e); };
     instance.onerror = function (e) { if (worker === instance) recoverWorker(e.message); };
@@ -97,12 +97,18 @@
       var s = state[m.key];
       s.status = 'loading';
       s.progress = m.total ? m.got / m.total : 0;
-      s.message = m.preparing ? 'Preparing the model…' : m.cached ? 'Loading from your browser cache…' : 'Downloading ' + mb(m.got) + ' of ' + mb(m.total) + ' MB…';
+      s.message = m.checking ? 'Checking your graphics card…' : m.preparing ? 'Preparing the model…' : m.cached ? 'Loading from your browser cache…' : 'Downloading ' + mb(m.got) + ' of ' + mb(m.total) + ' MB…';
       if (m.key === current) renderLoader();
     } else if (m.type === 'ready') {
       state[m.key].status = 'ready';
-      state[m.key].message = 'Ready · runs locally in your browser';
+      state[m.key].perf = m.perf || null;
+      state[m.key].device = m.perf && m.perf.gpu > m.perf.cpu ? 'gpu' : 'cpu';
+      state[m.key].message = readyText(state[m.key]);
       if (m.key === current) { renderLoader(); renderRun(); }
+    } else if (m.type === 'gpu-lost') {
+      state[m.key].perf = null; state[m.key].device = 'cpu';
+      state[m.key].message = 'The graphics card stopped responding. The model now runs on your processor.';
+      if (m.key === current) renderLoader();
     } else if (m.type === 'unloaded') {
       state[m.key].status = 'idle';
       state[m.key].message = 'Unloaded to save memory · loads again from your browser cache';
@@ -119,7 +125,7 @@
       if (m.reqId !== reqId) return;
       busy = false;
       var secs = m.ms / 1000;
-      $('speed').textContent = m.tokens ? m.tokens + ' tokens · ' + (m.tokens / Math.max(secs, 0.001)).toFixed(1) + ' tokens/s' + (m.stopped ? ' · stopped' : '') : (m.stopped ? 'Stopped' : 'The model ended its answer immediately. Try again or raise the temperature.');
+      $('speed').textContent = m.tokens ? m.tokens + ' tokens · ' + (m.tokens / Math.max(secs, 0.001)).toFixed(1) + ' tokens/s' + (state[current].perf ? (state[current].device === 'gpu' ? ' · graphics card' : ' · processor') : '') + (m.stopped ? ' · stopped' : '') : (m.stopped ? 'Stopped' : 'The model ended its answer immediately. Try again or raise the temperature.');
       if (!m.tokens && !m.stopped) renderOutput('', false);
       renderRun();
       renderInspector();
@@ -133,6 +139,21 @@
   // ---------------------------------------------------------------- rendering
   function setStatus(key, text, cls) { if (key !== current) return; var el = $('load-status'); el.textContent = text || ''; el.className = 'status' + (cls ? ' ' + cls : ''); }
 
+  function readyText(s) { return 'Ready · runs in your browser on your ' + (s.device === 'gpu' ? 'graphics card (WebGPU)' : 'processor'); }
+
+  // Offered only when the graphics card passed its test, so visitors can compare both.
+  function renderDevice() {
+    var s = state[current], show = s.status === 'ready' && s.perf;
+    $('device').hidden = !show;
+    if (!show) return;
+    ['gpu', 'cpu'].forEach(function (d) {
+      var b = $('device-' + d);
+      b.setAttribute('aria-pressed', String(s.device === d));
+      b.disabled = busy;
+      b.lastElementChild.textContent = 'tested at ' + Math.round(s.perf[d]) + ' tokens/s';
+    });
+  }
+
   function renderLoader() {
     var s = state[current], m = MODELS[current], btn = $('load-btn');
     btn.hidden = s.status === 'ready' || s.status === 'loading';
@@ -140,6 +161,7 @@
     $('progress').hidden = s.status !== 'loading';
     $('progress-bar').style.width = Math.round((s.progress || 0) * 100) + '%';
     setStatus(current, s.message || (s.status === 'idle' ? 'Downloads ' + m.size + ' once, then runs entirely in your browser.' : ''), s.status === 'ready' ? 'ok' : s.status === 'error' ? 'err' : '');
+    renderDevice();
   }
 
   function renderRun() {
@@ -147,6 +169,7 @@
     $('run').disabled = busy || s.status !== 'ready';
     $('run').textContent = s.status === 'ready' ? 'Generate' : 'Load the model to generate';
     $('stop').hidden = !busy;
+    renderDevice();
     document.querySelectorAll('.tab').forEach(function (t) { t.disabled = busy && t.dataset.key !== current; });
   }
 
@@ -313,7 +336,7 @@
     s.lastPrompt = text; s.output = ''; s.tokens = []; s.picked = 0;
     renderOutput('', true); renderRun(); renderInspector();
     $('speed').textContent = 'Reading the prompt…';
-    sendToWorker({ type: 'generate', reqId: reqId, key: current, mode: m.mode, text: text,
+    sendToWorker({ type: 'generate', reqId: reqId, key: current, mode: m.mode, text: text, device: s.device,
       maxNew: s.settings.maxNew, temperature: s.settings.temperature, topK: s.settings.topK, penalty: s.settings.penalty });
   }
 
@@ -354,6 +377,14 @@
     var s = state[current], text = (MODELS[current].mode === 'raw' ? s.lastPrompt : '') + s.output;
     navigator.clipboard.writeText(text.trim()).then(function () { $('copy').textContent = 'Copied'; }, function () { $('copy').textContent = 'Copy failed'; })
       .then(function () { setTimeout(function () { $('copy').textContent = 'Copy output'; }, 1600); });
+  });
+  ['gpu', 'cpu'].forEach(function (d) {
+    $('device-' + d).addEventListener('click', function () {
+      var s = state[current];
+      if (busy || !s.perf) return;
+      s.device = d; s.message = readyText(s);
+      renderLoader();
+    });
   });
   $('load-btn').addEventListener('click', load);
   $('run').addEventListener('click', run);

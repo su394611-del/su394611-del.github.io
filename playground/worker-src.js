@@ -2,6 +2,7 @@
 importScripts('/oncotrace/playground/engine.js?v=20261229-trace');
 const E2 = self.PlaygroundEngine;
 importScripts('engine-src.js?v=20261229-trace');
+try { importScripts('gpu-engine.js?v=20261229-gpu1'); } catch (e) { /* the processor engine still works */ }
 
 /* Playground worker: downloads models from Hugging Face, caches them, and generates text. */
 const E = self.PlaygroundEngine;
@@ -20,6 +21,33 @@ async function resolveRevision(repo) {
     if (r.ok) { const j = await r.json(); if (j.sha) return j.sha; }
   } catch (e) { /* offline or blocked: fall back to main */ }
   return 'main';
+}
+
+/** Set up the graphics card for a model. Returns null unless it reproduces the processor's results on a short test. */
+async function setUpGpu(key, model, tok) {
+  if (!self.PlaygroundGPU || !self.navigator.gpu) return null;
+  let gpu = null;
+  try {
+    gpu = await PlaygroundGPU.GPUMixtral.create(model);
+    const ids = tok.encode('Randomized controlled trials compare outcomes between patient groups over time.').slice(0, 11);
+    const test = await PlaygroundGPU.compare(model, gpu, ids);
+    if (!test.match) throw new Error(`Graphics card results differ by ${test.worst}`);
+    gpu.onlost = () => {
+      const entry = models.get(key);
+      if (entry && entry.gpu === gpu) { entry.gpu = null; entry.perf = null; post({ type: 'gpu-lost', key }); }
+    };
+    return { gpu, perf: { gpu: 1000 / test.gpuMs, cpu: 1000 / test.cpuMs } };
+  } catch (error) {
+    console.info('Playground: using the processor. ' + ((error && error.message) || error));
+    if (gpu) gpu.dispose();
+    return null;
+  }
+}
+function unload(key) {
+  const entry = models.get(key);
+  models.delete(key);
+  if (entry && entry.gpu) entry.gpu.dispose();
+  post({ type: 'unloaded', key });
 }
 
 async function fetchCached(url, onProgress, cacheable) {
@@ -70,11 +98,11 @@ async function dropOldRevisions(repo, base) {
 
 let wanted = null;  // the large model asked for most recently
 async function load({ key, repo, kind }) {
-  if (models.has(key)) { const m = models.get(key); post({ type: 'ready', key, ctx: m.model.maxLen, cached: true }); return; }
+  if (models.has(key)) { const m = models.get(key); post({ type: 'ready', key, ctx: m.model.maxLen, cached: true, perf: m.perf }); return; }
   if (kind !== 'gpt2') {
     // Keep at most one 155-162 MB MedSparse model in memory.
     wanted = key;
-    for (const [k, m] of models) if (m.kind !== 'gpt2') { models.delete(k); post({ type: 'unloaded', key: k }); }
+    for (const [k, m] of models) if (m.kind !== 'gpt2') unload(k);
   }
   const rev = await resolveRevision(repo);
   const cacheable = rev !== 'main';
@@ -98,8 +126,15 @@ async function load({ key, repo, kind }) {
   if (cacheable) await dropOldRevisions(repo, base);
   // Another large model was requested while this one was downloading: leave this one in the browser cache only.
   if (kind !== 'gpt2' && wanted !== key) { post({ type: 'unloaded', key }); return; }
-  models.set(key, { kind, model, tok, cfg, rev });
-  post({ type: 'ready', key, ctx: model.maxLen, cached: fromCache, rev });
+  let fast = null;
+  if (kind !== 'gpt2') {   // Tiny GPT is already quick on the processor
+    if (self.navigator.gpu) post({ type: 'progress', key, got: 1, total: 1, checking: true });
+    fast = await setUpGpu(key, model, tok);
+    if (wanted !== key) { if (fast) fast.gpu.dispose(); post({ type: 'unloaded', key }); return; }
+  }
+  const perf = fast && !fast.gpu.lost ? fast.perf : null;
+  models.set(key, { kind, model, tok, cfg, rev, gpu: perf ? fast.gpu : null, perf });
+  post({ type: 'ready', key, ctx: model.maxLen, cached: fromCache, rev, perf });
 }
 
 function penalize(logits, generated, penalty) {
@@ -136,7 +171,9 @@ async function generate(msg) {
   const entry = models.get(msg.key);
   if (!entry) { post({ type: 'error', reqId: msg.reqId, message: 'Load the model first.' }); return; }
   stopFlag = false;
-  const { model, tok, kind } = entry;
+  const { tok, kind } = entry;
+  const onGpu = msg.device === 'gpu' && !!entry.gpu;
+  const model = onGpu ? entry.gpu : entry.model;
   let text = String(msg.text || '').replace(/\t/g, ' ');
   if (msg.mode === 'sft') text = `### System:\n${SFT_SYSTEM}\n\n### User:\n${text}\n\n### Assistant:\n`;
   const bos = kind !== 'gpt2' ? tok.tokenToId('<bos>') : null;  // same as the published load_model.py
@@ -151,7 +188,7 @@ async function generate(msg) {
   post({ type: 'start', reqId: msg.reqId, promptTokens: ids.length, truncated });
   let logits = null;
   for (let i = 0; i < ids.length; i++) {
-    logits = model.step(ids[i], i === ids.length - 1);
+    logits = await model.step(ids[i], i === ids.length - 1);
     if (i % 8 === 7) { await tick(); if (stopFlag) { post({ type: 'done', reqId: msg.reqId, tokens: 0, ms: 0, stopped: true }); return; } }
   }
   const gen = [];
@@ -165,8 +202,8 @@ async function generate(msg) {
     gen.push(next);
     post({ type: 'token', reqId: msg.reqId, text: tok.decode(gen), info });
     if (i === maxNew - 1 || model.pos >= model.maxLen) break;
-    logits = model.step(next, true);
-    await tick();
+    logits = await model.step(next, true);
+    if (!onGpu) await tick();   // reading back from the graphics card already lets a Stop message through
   }
   post({ type: 'done', reqId: msg.reqId, tokens: gen.length, ms: performance.now() - t0, stopped: stopFlag });
 }
