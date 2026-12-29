@@ -192,3 +192,13 @@ button.tk:hover { border-color:var(--text); }
   .is-dense .routes { border-spacing:2px; font-size:10px; }
   .is-dense .routes td { font-size:0; height:20px; }
 }
+
+/* Graphics card / processor switch (2026-12-29) */
+.device { display:inline-flex; gap:4px; padding:4px; margin:0 0 18px; border:1px solid var(--edge); border-radius:12px; max-width:100%; }
+.device button { border:1px solid transparent; border-radius:9px; background:none; color:var(--muted); font:inherit; font-size:13px; font-weight:700; line-height:1.4; padding:7px 14px; min-height:44px; cursor:pointer; }
+.device small { display:block; font-size:11.5px; font-weight:500; font-variant-numeric:tabular-nums; }
+.device button:hover { color:var(--text); }
+.device button[aria-pressed="true"] { color:var(--text); background:rgba(123,226,240,.1); border-color:rgba(123,226,240,.4); }
+.device button:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.device button[disabled] { cursor:not-allowed; }
+.device button[disabled]:not([aria-pressed="true"]) { opacity:.55; }
