@@ -110,7 +110,9 @@
     all(svg, 'g.node').forEach(function (g) {
       var id = g.id.replace(svg.id + '-', ''), title = g.querySelector('.label-group, .name');
       var key = id.replace(/^(flowchart|classId)-(.+)-\d+$/, '$2');
-      boxes[key] = { name: words(title || g), hit: g, els: [g] };
+      boxes[key] = { name: words(title || g) || (/_start/.test(id) ? 'Start' : /_end/.test(id) ? 'End' : 'Unnamed box'), hit: g, els: [g] };
+      /* The start and end dots of a state diagram have no text of their own. */
+      if (!words(title || g)) g.setAttribute('aria-label', boxes[key].name);
     });
     var groups = {};
     all(svg, 'g.cluster').forEach(function (g) {
