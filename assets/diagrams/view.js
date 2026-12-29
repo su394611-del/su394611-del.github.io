@@ -195,7 +195,7 @@
         first = null;
         if (svg.getAttribute('aria-roledescription') === 'sequence') return;
         keys.forEach(function (k) {
-          if (graph.boxes[k].group || into.indexOf(k) >= 0) return;
+          if (graph.boxes[k].group || into.indexOf(k) >= 0 || !graph.links.some(function (l) { return l.a === k; })) return;
           var b = graph.boxes[k].hit.getBoundingClientRect();
           if (b.top < top - 2 || (b.top < top + 2 && b.left < left)) { top = b.top; left = b.left; first = (b.left + b.width / 2 - r.left) / r.width * W; }
         });
