@@ -29,3 +29,11 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-s
 .cv.doc .tabs a:hover{border-color:var(--fill);color:var(--text)}
 .cv.doc .tabs a[aria-current]{background:var(--fill);border-color:var(--fill);color:#06111f}
 .dia{margin:24px 0 0;padding:20px;border:1px solid var(--edge);border-radius:14px;background:#0a1626;overflow-x:auto}
+.cv table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl{margin-top:26px;overflow-x:auto}
+.cv th,.cv td{padding:13px 14px 13px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--edge)}
+.cv thead th{font-size:13.5px;color:var(--dim);font-weight:650}
+.cv td{color:var(--muted)}
+.cv td code{font:13.5px var(--mono);color:var(--text);overflow-wrap:anywhere}
+.doc td,.doc th{min-width:7em}
+.doc article :is(p,li,td) code{overflow-wrap:anywhere}
